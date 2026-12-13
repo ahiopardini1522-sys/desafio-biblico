@@ -2125,7 +2125,7 @@ V.famePublic=()=>{const d=UI.fameDoc;const back=`<button class="btn ghost" data-
    ${v==='mes'&&d.leaders?`<div class="card small">${Object.entries(d.leaders).filter(([,n])=>n).map(([b,n])=>`${BADGES[b].i} ${BADGES[b].n}: <b>${esc(n)}</b>`).join('<br>')}</div>`:''}</section>`};
 function fameLive(v){const L=v==='general'?Fame.general():Fame.month();return{mode:'fame',dynName:v==='general'?'Ranking general':'Campeonato mensual',fameTitle:v==='general'?'Ranking general':ymLabel(ym()),scores:L.slice(0,10).map(a=>({n:Fame.disp(a),av:db.fame.opt.initials?'':a.avatar,p:a.pts}))}}
 
-function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+RULES.slice(i)}
+function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+'\n'+REMOTE_RULES+RULES.slice(i)}
 var ACT_F={
   fameTab(t){UI.fameTab=t;render()},famePub(t){UI.famePubTab=t;render()},
   fameProfile(k){UI.pkey=Fame.root(k);UI.screen='profile';render();scrollTo(0,0)},
@@ -4463,6 +4463,80 @@ var ACT_FAM={
     const go=()=>{if(FamLock.check($('#fpu',m).value)){FamLock.unlock();close();UI.screen=PLAYER_ONLY?'join':'menu';toast('Bloqueo desactivado.');render()}else $('#fpe',m).textContent='PIN incorrecto.'};$('[data-y]',m).onclick=go;$('#fpu',m).onkeydown=e=>{if(e.key==='Enter')go()}})}
 };
 setInterval(()=>{if(UI.screen!=='familia'||!UI.fam||UI.fam.phase!=='q')return;const F=UI.fam;const t=$('[data-fend]');if(!t)return;const left=Math.max(0,+t.dataset.fend-Date.now());t.querySelector('i').style.width=(left/F.tsec/10)+'%';t.querySelector('span').textContent=Math.ceil(left/1000)+' s';t.classList.toggle('low',left<5000);if(left<=0&&F.ans===undefined)ACT_FAM.fAns(-1)},250);
+/* ===================== PANTALLA REMOTA (tablet conductor → celular que transmite) =====================
+   El panel del conductor publica el estado de la pantalla LIVE en Firestore (live_remote/{código}).
+   El otro equipo abre «…#remota=CÓDIGO» y muestra solo la pantalla LIVE, sin controles.
+   El código es largo y al azar: solo lo conoce quien tiene el enlace. Solo el dueño puede escribir.
+   La respuesta correcta sigue sin viajar hasta que el conductor la revela (igual que la pantalla LIVE). */
+const IS_REMOTE=/^#remota=[A-Za-z0-9]{12,40}$/.test(location.hash);
+const REMOTE_RULES=`
+    // ===== Pantalla remota (tablet del conductor → celular que transmite) =====
+    match /live_remote/{code} {
+      allow get: if signedIn();
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.owner == request.auth.uid
+        && request.resource.data.keys().hasOnly(['owner','j','cl','srv'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 900000
+        && request.resource.data.srv == request.time;
+      allow update: if signedIn() && resource.data.owner == request.auth.uid
+        && request.resource.data.owner == request.auth.uid
+        && request.resource.data.keys().hasOnly(['owner','j','cl','srv'])
+        && request.resource.data.j is string && request.resource.data.j.size() < 900000
+        && request.resource.data.srv == request.time;
+      allow delete: if signedIn() && resource.data.owner == request.auth.uid;
+    }`;
+function rmCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';const b=new Uint8Array(16);crypto.getRandomValues(b);return[...b].map(x=>A[x%A.length]).join('')}
+/* Quita lo que no debe verse antes de revelar (el orden correcto en «Ordenar») */
+function rmClean(S){const j=JSON.parse(JSON.stringify(S||{}));(function w(o){if(!o||typeof o!=='object')return;if(o.orderAns&&o.phase!=='revealed'){delete o.orderAns;delete o.orderLet}for(const k in o)w(o[k])})(j);return j}
+/* Ajusta las horas del conductor al reloj de este equipo */
+function rmShift(S,d){if(!d)return S;(function w(o){if(!o||typeof o!=='object')return;for(const k in o){const v=o[k];if(typeof v==='number'&&v>1e12&&['end','cdEnd','at','t0','changed','endS','start'].includes(k))o[k]=v+d;else w(v)}})(S);return S}
+function rmLink(code){const base=pubBase()||location.origin+location.pathname;let u=base;const c=Fb.cfg();if(c&&!FIREBASE_CONFIG){const mini={apiKey:c.apiKey,authDomain:c.authDomain,projectId:c.projectId,appId:c.appId};u+='?fb='+encodeURIComponent(btoa(unescape(encodeURIComponent(JSON.stringify(mini)))))}return u+'#remota='+code}
+const Remote={t:0,timer:null,last:'',err:'',ok:0,
+  on(){return!!(db.settings.remote&&Fb.cfg())},
+  push(){if(!this.on()||PLAYER_ONLY||IS_LIVE||IS_REMOTE)return;clearTimeout(this.timer);const wait=Math.max(0,300-(Date.now()-this.t));this.timer=setTimeout(()=>this.send(),wait)},
+  async send(){this.t=Date.now();const S=rmClean(liveState.cache||liveState());const j=JSON.stringify(S);if(j===this.last)return;
+    try{await Fb.init();const m=Fb.m;await m.setDoc(m.doc(Fb.fs,'live_remote',db.settings.remote),{owner:Fb.uid,j,cl:Date.now(),srv:m.serverTimestamp()});this.last=j;this.ok=Date.now();this.err='';paintRmStatus()}
+    catch(e){this.err=(e.code==='permission-denied'?'Las reglas no lo permiten: vuelve a publicar firestore.rules.':(e.code?e.code+' · ':'')+(e.message||e));paintRmStatus()}},
+  start(){if(!db.settings.remote)db.settings.remote=rmCode();this.last='';commit();this.send()},
+  async stop(){const c=db.settings.remote;delete db.settings.remote;commit();if(c&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',c))}catch(e){}},
+  renew(){this.stop().then(()=>{this.start();Remote.menu()})},
+  menu(){if(!Fb.cfg()){modal(`<h3 class="gold-t" style="margin-bottom:10px">Pantalla en otro celular</h3><p>Para manejar la pantalla LIVE desde este equipo y mostrarla en otro, primero configura Firebase en <b>Configuración → Sala interactiva</b>.</p><div class="row" style="justify-content:flex-end"><button class="btn gold" data-x>Entendido</button></div>`,(m,c)=>{$('[data-x]',m).onclick=c});return}
+    if(!db.settings.remote)this.start();const url=rmLink(db.settings.remote);
+    modal(`<h3 class="gold-t" style="margin-bottom:6px">📱 Pantalla en otro celular</h3>
+      <p class="small mut" style="margin-top:0">Abre este enlace en el celular con el que transmites. Ese celular muestra solo la pantalla LIVE y tú controlas todo desde aquí: preguntas, respuestas, puntos y escenas.</p>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div id="rmQR" style="background:#fff;padding:8px;border-radius:10px;width:196px;height:196px" aria-label="Código QR del enlace"></div>
+      <div style="flex:1;min-width:200px"><ol class="small" style="padding-left:18px;margin:0"><li>En el celular, escanea el QR o abre el enlace.</li><li>Toca «Activar sonido» y pon la pantalla completa.</li><li>Inicia tu transmisión compartiendo la pantalla de ese celular.</li></ol>
+      <p id="rmSt" class="small" style="margin:8px 0 0"></p></div></div>
+      <input readonly value="${esc(url)}" aria-label="Enlace de la pantalla remota" style="margin-top:10px;font-size:12px">
+      <div class="row" style="margin-top:10px"><button class="btn gold sm" data-c>Copiar enlace</button><button class="btn sm" data-r>Cambiar código</button><button class="btn bad sm" data-s>Desactivar</button><button class="btn ghost sm" data-x>Cerrar</button></div>
+      <p class="tiny mut" style="margin:8px 0 0">Quien tenga el enlace puede ver la pantalla LIVE, igual que tu público. «Cambiar código» deja sin acceso al enlace anterior.</p>`,(m,c)=>{
+      setTimeout(()=>drawQR($('#rmQR'),url),30);paintRmStatus();
+      $('[data-c]',m).onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>toast('Enlace copiado.'),()=>textOut('Pantalla remota','enlace.txt',url,'text/plain'))}catch(e){textOut('Pantalla remota','enlace.txt',url,'text/plain')}};
+      $('[data-r]',m).onclick=()=>{c();Remote.renew()};
+      $('[data-s]',m).onclick=()=>{c();Remote.stop().then(()=>toast('Pantalla remota desactivada.'))};
+      $('[data-x]',m).onclick=c})}
+};
+function paintRmStatus(){const el=$('#rmSt');if(!el)return;el.innerHTML=Remote.err?'❌ '+esc(Remote.err):Remote.ok?'✅ Enviando la pantalla en vivo.':'⏳ Conectando…'}
+/* Cada vez que cambia la pantalla LIVE, también se envía al otro celular */
+{const _pub=pub;pub=function(){_pub();Remote.push()}}
+/* ---------- Equipo que muestra la pantalla remota ---------- */
+function bootRemote(){document.title='Pantalla LIVE remota – Desafío Bíblico';PLAYER_ONLY=true;const code=location.hash.slice(8);
+  const r=document.createElement('div');r.id='liveRoot';r.innerHTML=`<button class="btn sm Lfs" aria-label="Pantalla completa">⛶ Pantalla completa</button><div class="rmMsg" role="status" style="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:40;max-width:90vw;text-align:center;color:#f3d88a;font-size:18px">Conectando con el conductor…</div>`;
+  r.appendChild(LIVEEL);document.body.appendChild(r);const app=$('#app');app&&app.remove();const msg=$('.rmMsg',r);
+  let S=null,d=null,soundOn=false;const ds=[];
+  const apply=(s,snd)=>{S=s;const o=s.orient;r.className=o==='auto'||!o?'':'frame'+(o==='h'?' h':'');paintLive(LIVEEL,S,{sound:snd&&soundOn})};
+  const u=document.createElement('button');u.className='btn gold';u.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50';u.textContent='🔊 Toca para activar el sonido';u.onclick=()=>{Snd.resume();soundOn=true;u.remove()};r.appendChild(u);
+  const fs=$('.Lfs',r);fs.onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen()).catch(()=>{})}catch(e){}};
+  let hide;const show=()=>{fs.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>fs.classList.remove('show'),2500)};addEventListener('mousemove',show);addEventListener('touchstart',show);
+  addEventListener('resize',()=>{if(S){LIVEEL._sig=null;paintLive(LIVEEL,S)}});
+  (function f(){if(S)tickLive(LIVEEL,S);requestAnimationFrame(f)})();
+  if(!Fb.cfg()){msg.textContent='Este enlace no trae la configuración de Firebase. Pide al conductor que lo copie otra vez desde «Pantalla LIVE → Otro celular».';return}
+  Fb.init().then(()=>{const m=Fb.m;m.onSnapshot(m.doc(Fb.fs,'live_remote',code),snap=>{
+    if(!snap.exists()){S=null;LIVEEL.innerHTML='';msg.style.display='';msg.textContent='El conductor desactivó esta pantalla o cambió el código. Pídele el enlace nuevo.';return}
+    const v=snap.data(),fc=!!(snap.metadata&&snap.metadata.fromCache);if(fc&&!S)return;let s;try{s=JSON.parse(v.j)}catch(e){return}
+    if(!fc&&v.cl){ds.push(Date.now()-v.cl);if(ds.length>12)ds.shift();d=Math.min(...ds)}
+    msg.style.display='none';apply(rmShift(s,d||0),true)},e=>{msg.style.display='';msg.textContent='❌ No se pudo conectar: '+(e.code==='permission-denied'?'las reglas de Firebase no lo permiten (el conductor debe publicar firestore.rules actualizado).':(e.code||e.message||e))})})
+  .catch(e=>{msg.textContent='❌ No se pudo conectar con Firebase: '+((e.code?e.code+' · ':'')+(e.message||e))})}
 /* ===================== PARTICIPANTES ===================== */
 function addPlayer(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name){toast('Escribe un nombre.');return null}if(name.length>40){toast('Máximo 40 caracteres.');return null}
   if(db.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ya existe un participante con ese nombre.');return null}
@@ -4559,7 +4633,7 @@ const ACT={
   enter(){try{sessionStorage.setItem('dbfe_w','1')}catch(e){}Snd.resume();UI.screen='menu';render()},
   toMenu(){UI.screen='menu';render()},
   openLive:openLiveWindow,liveHere,
-  liveMenu(){modal(`<h3 class="gold-t" style="margin-bottom:10px">Pantalla LIVE</h3><p class="small mut">Muestra solo el juego, sin controles. Compártela en tu transmisión.</p><div class="grid"><button class="btn gold" data-a="w">Abrir en otra ventana (computadora)</button><button class="btn" data-a="h">Ver aquí en pantalla completa (celular)</button><button class="btn ghost" data-a="x">Cerrar</button></div>`,(m,c)=>{$('[data-a=w]',m).onclick=()=>{c();openLiveWindow()};$('[data-a=h]',m).onclick=()=>{c();liveHere()};$('[data-a=x]',m).onclick=c})},
+  liveMenu(){modal(`<h3 class="gold-t" style="margin-bottom:10px">Pantalla LIVE</h3><p class="small mut">Muestra solo el juego, sin controles. Compártela en tu transmisión.</p><div class="grid"><button class="btn gold" data-a="w">Abrir en otra ventana (computadora)</button><button class="btn" data-a="h">Ver aquí en pantalla completa (celular)</button><button class="btn" data-a="r">📱 En otro celular (manejado desde aquí)</button><button class="btn ghost" data-a="x">Cerrar</button></div>`,(m,c)=>{$('[data-a=w]',m).onclick=()=>{c();openLiveWindow()};$('[data-a=h]',m).onclick=()=>{c();liveHere()};$('[data-a=r]',m).onclick=()=>{c();Remote.menu()};$('[data-a=x]',m).onclick=c})},
   setDyn(id){const c=UI.setup;const old=c.dyn;c.dyn=id;if(id==='relampago')c.time=10;else if(old==='relampago')c.time=db.settings.time;render()},
   setSrc(s){UI.setup.src=s;render()},togCat(k){const a=UI.setup.cats;const i=a.indexOf(k);i<0?a.push(k):a.splice(i,1);render()},
   togDiff(n){n=+n;const a=UI.setup.diffs;const i=a.indexOf(n);if(i<0)a.push(n);else if(a.length>1)a.splice(i,1);else toast('Deja al menos una dificultad.');render()},
@@ -4680,7 +4754,7 @@ function bootLive(){document.title='Pantalla LIVE – Desafío Bíblico';const r
   if(S&&S.snd){const u=document.createElement('button');u.className='btn gold';u.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50';u.textContent='🔊 Toca para activar el sonido';u.onclick=()=>{Snd.resume();u.remove()};r.appendChild(u)}
   addEventListener('resize',()=>{LIVEEL._sig=null;paintLive(LIVEEL,S)});
   (function f(){tickLive(LIVEEL,S);requestAnimationFrame(f)})()}
-function boot(){if(IS_LIVE)return bootLive();
+function boot(){if(IS_REMOTE){const qs=new URLSearchParams(location.search);const fb=qs.get('fb');if(fb&&!FIREBASE_CONFIG&&!db.settings.fbConfig){try{const c=parseFbConfig(JSON.parse(decodeURIComponent(escape(atob(fb)))));if(c)localStorage.setItem('dbfe_fbcfg',JSON.stringify(c))}catch(e){}}return bootRemote()}if(IS_LIVE)return bootLive();
   const qs=new URLSearchParams(location.search);const fb=qs.get('fb');if(fb&&!FIREBASE_CONFIG&&!db.settings.fbConfig){try{const c=parseFbConfig(JSON.parse(decodeURIComponent(escape(atob(fb)))));if(c)localStorage.setItem('dbfe_fbcfg',JSON.stringify(c))}catch(e){}}
   if(location.hash==='#edicion'){UI.screen='edicion';PLAYER_ONLY=true}
   if(location.hash==='#familia'){UI.screen='familia';PLAYER_ONLY=true}
