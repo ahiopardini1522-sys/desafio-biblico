@@ -20,6 +20,26 @@ body{margin:0;background:radial-gradient(1200px 700px at 50% -10%,#16245a 0%,#0a
 h1,h2,h3,.cz{font-family:Cinzel,Georgia,serif;letter-spacing:.02em;line-height:1.1;margin:0}
 button,input,select,textarea{font:inherit;color:inherit}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ===== LOGROS Y RECONOCIMIENTOS (etapa 13) ===== */
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:14px}
+.achcard{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;padding:12px 8px;border-radius:14px;border:1px solid #2a3a78;background:linear-gradient(180deg,#14214f,#0a1230);color:var(--ink,#fff);cursor:pointer;font:inherit;min-height:44px}
+.achcard b{font-size:14px;line-height:1.2}.achcard:hover,.achcard:focus-visible{border-color:var(--gold);box-shadow:0 0 0 2px rgba(246,215,123,.35)}
+.achcard.off{opacity:.78}.achcard.off b{color:#c9d1e8}
+.achic{display:inline-block;filter:drop-shadow(0 4px 10px rgba(0,0,0,.45))}.achic.lock svg{filter:grayscale(1) brightness(.75)}
+.achtiers{display:flex;gap:4px}.achtiers i{width:12px;height:12px;border-radius:50%;border:1px solid #556;background:#1a2550}
+.achtiers i.on.t0{background:#cd7f32}.achtiers i.on.t1{background:#d8dee9}.achtiers i.on.t2{background:#f3c64e}.achtiers i.on.t3{background:#8fe3ff}
+.achhead{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.achpop{position:relative;text-align:center;padding:10px 6px;overflow:hidden}
+.achpop .achic{animation:achIn .9s cubic-bezier(.2,1.4,.4,1) both}
+.achray{position:absolute;left:50%;top:70px;width:340px;height:340px;margin-left:-170px;margin-top:-170px;background:conic-gradient(from 0deg,transparent 0 10deg,rgba(246,215,123,.18) 10deg 20deg,transparent 20deg 40deg,rgba(246,215,123,.18) 40deg 50deg,transparent 50deg 70deg,rgba(246,215,123,.18) 70deg 80deg,transparent 80deg);border-radius:50%;animation:achSpin 12s linear infinite;pointer-events:none;z-index:-1}
+.achpop.still .achic,.achpop.still .achray,.a-rm .achpop .achic,.a-rm .achray{animation:none}
+.achnote{position:fixed;right:14px;bottom:14px;z-index:60;width:min(360px,calc(100vw - 28px));padding:12px 14px;border-radius:16px;border:1px solid var(--gold);background:linear-gradient(180deg,#16245a,#0a1230);box-shadow:0 12px 40px rgba(0,0,0,.55);animation:achUp .45s ease-out both}
+.achnote.out{opacity:0;transform:translateY(20px);transition:.3s}.achnl>div{display:flex;gap:8px;align-items:center;margin:4px 0;font-size:13px}
+.a-rm .achnote{animation:none}@keyframes achUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:none}}
+@keyframes achIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes achSpin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.achpop .achic,.achray{animation:none}}
 </style>
 </head>
 <body>
@@ -1155,7 +1175,7 @@ function shell(title,body,back='menu'){return`<header class="top"><button class=
 const V={};
 V.welcome=()=>`<section class="welcome"><div class="rays"></div><div style="position:relative"><div class="logo shine" style="margin:0 auto">${LOGO}</div><h1>Desafío Bíblico</h1><h2>Unidos en Fe</h2><p>«Bienvenidos a Desafío Bíblico – Unidos en Fe. ¡Aprendamos jugando y creciendo en la Palabra de Dios!»</p><button class="btn gold" style="min-height:58px;padding:14px 34px;font-size:19px" data-act="enter">Comenzar</button></div></section>`;
 V.menu=()=>{const g=db.game,active=g&&g.phase!=='finished';
-  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['remota','tv','Ver pantalla remota','Este equipo muestra el LIVE con un PIN'] ,['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
+  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['logros','trophy','Logros y Mi colección','Medallas, insignias, títulos y rankings'],['remota','tv','Ver pantalla remota','Este equipo muestra el LIVE con un PIN'] ,['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
   return`<main class="wrap"><div class="hero"><div class="logo">${LOGO}</div><div><h1>Desafío Bíblico – Unidos en Fe</h1><p class="mut" style="margin:6px 0 0">Programa de concursos bíblicos para TikTok LIVE · Reina-Valera 1960</p></div></div>
   ${active?`<div class="banner"><span>Hay una partida guardada: <b>${esc(DYNM[g.dyn].name)}</b>, pregunta ${g.idx+1} de ${g.slots.length}.</span><button class="btn gold sm" data-go="game">Continuar</button></div>`:''}
   ${Store.ok?'':`<div class="banner">El navegador bloquea el guardado local: la app funciona, pero no recordará los datos al cerrar.</div>`}
@@ -1337,7 +1357,7 @@ V.help=()=>shell('Ayuda y publicación',`<div class="grid g2"><section class="ca
  <section class="card"><h3 class="gold-t">Publicarla gratis en internet</h3><ol class="small"><li>Descarga el archivo <b>index.html</b>.</li><li>Para probar localmente: ábrelo con doble clic en Chrome o Edge.</li><li>GitHub Pages: crea un repositorio, sube index.html, entra a Settings → Pages, elige la rama «main» y guarda. En un minuto tendrás una dirección del tipo usuario.github.io/repositorio.</li><li>Alternativa: arrastra la carpeta a app.netlify.com/drop.</li></ol>
  <h3 class="gold-t">Texto bíblico</h3><p class="small">Referencias y citas breves de la Reina-Valera 1960 © Sociedades Bíblicas en América Latina, © renovado 1988 Sociedades Bíblicas Unidas. Las preguntas son originales. Para reproducir grandes porciones del texto se requiere permiso de SBU.</p></section></div>`);
 
-const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access','remota'];
+const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access','remota','logros'];
 function pinHash(p){let h=2166136261;for(const ch of String(p)+'|dbfe'){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function unlocked(){if(!db.settings.pin)return true;try{return sessionStorage.getItem('dbfe_unlock')===db.settings.pin}catch(e){return UI.unlocked===db.settings.pin}}
 V.lock=()=>`<section class="pw"><div class="logo" style="width:110px;margin:20px auto 6px">${LOGO}</div><h1 class="cz gold-t" style="text-align:center;font-size:26px">Panel del conductor</h1><p class="mut" style="text-align:center">Este panel está protegido. Solo el conductor autorizado puede controlar partidas y campeonatos.</p>
@@ -1572,7 +1592,7 @@ function renderPlayer(){const app=$('#app');if(!app)return;let h='';const r=P.ro
     <form class="card grid" data-form="pjoin"><label class="f">Tu nombre o apodo<input type="text" name="name" maxlength="30" value="${esc(s.name||pName())}" autocomplete="nickname"></label><label class="f">Código de sala<input type="text" name="code" maxlength="6" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px;text-align:center" autocomplete="off"></label>
     ${P.err?`<p role="alert" style="color:var(--bad);margin:0">${esc(P.err)}</p>`:''}<button class="btn gold" style="min-height:54px;font-size:18px" ${P.busy?'disabled':''}>${P.busy?'Entrando…':'Entrar a la sala'}</button></form>
     <p class="small mut" style="text-align:center">${Sala.kind()==='firebase'?'Conexión en línea activa.':'Sin conexión en línea configurada: solo funcionan salas de prueba en este mismo navegador.'}</p>
-    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn" data-go="remota">📺 Ver pantalla remota</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn gold" data-go="logros">🏅 Mi colección</button><button class="btn" data-go="remota">📺 Ver pantalla remota</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
     app.innerHTML=h;return}
   if(r.banned&&r.banned[P.be.uid]){app.innerHTML=`<section class="pw"><div class="card" style="text-align:center"><h2 class="gold-t">Fuiste retirado de la sala</h2><p>El conductor quitó tu participación.</p><button class="btn" data-act="pLeave">Salir</button></div></section>`;return}
   const q=r.q||{},rv=r.reveal&&r.reveal.qn===q.qn?r.reveal:null,sent=P.sent[q.qn],me=r.rank&&r.rank[P.be.uid];let body='';
@@ -2126,7 +2146,7 @@ V.famePublic=()=>{const d=UI.fameDoc;const back=`<button class="btn ghost" data-
    ${v==='mes'&&d.leaders?`<div class="card small">${Object.entries(d.leaders).filter(([,n])=>n).map(([b,n])=>`${BADGES[b].i} ${BADGES[b].n}: <b>${esc(n)}</b>`).join('<br>')}</div>`:''}</section>`};
 function fameLive(v){const L=v==='general'?Fame.general():Fame.month();return{mode:'fame',dynName:v==='general'?'Ranking general':'Campeonato mensual',fameTitle:v==='general'?'Ranking general':ymLabel(ym()),scores:L.slice(0,10).map(a=>({n:Fame.disp(a),av:db.fame.opt.initials?'':a.avatar,p:a.pts}))}}
 
-function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+'\n'+REMOTE_RULES+RULES.slice(i)}
+function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+'\n'+REMOTE_RULES+'\n'+ACH_RULES+RULES.slice(i)}
 var ACT_F={
   fameTab(t){UI.fameTab=t;render()},famePub(t){UI.famePubTab=t;render()},
   fameProfile(k){UI.pkey=Fame.root(k);UI.screen='profile';render();scrollTo(0,0)},
@@ -4560,6 +4580,295 @@ V.remota=()=>{const has=!!Fb.cfg();return shell('Ver pantalla remota',`<section 
   <p class="tiny mut" style="margin-bottom:0">Para salir de la pantalla remota, toca la pantalla y luego «Salir».</p></section>`)};
 var ACT_RM={async rvGo(){const i=$('#rvPin'),er=$('#rvErr');const v=(i&&i.value||'').trim();if(!rmPinOk(v)){er&&(er.textContent='El PIN debe tener de 4 a 8 números.');return}
   try{localStorage.setItem('dbfe_rvpin',v)}catch(e){}const id=await rmPinId(v);location.hash='#remota='+id;location.reload()}};
+/* =====================================================================
+   ETAPA 13 · LOGROS, MEDALLAS, INSIGNIAS, TÍTULOS Y RECONOCIMIENTOS
+   Todo se DERIVA del libro inmutable del Salón de la Fama (Prog) y de los
+   registros que ya existen: nadie se otorga reconocimientos a sí mismo.
+   El catálogo y los requisitos se editan desde administración (sin código).
+   ===================================================================== */
+const ACH_TIERS=[{id:0,n:'Bronce',c1:'#f0b27a',c2:'#8a4b1c'},{id:1,n:'Plata',c1:'#f2f5fb',c2:'#8a94aa'},{id:2,n:'Oro',c1:'#ffe08a',c2:'#b07d12'},{id:3,n:'Diamante',c1:'#d9f7ff',c2:'#3aa7d6'}];
+/* Métricas disponibles para los requisitos. local:true = solo se mide en este dispositivo (privacidad). */
+const ACH_METRICS={
+  games:{n:'Partidas completadas',f:(P)=>P.games},
+  wins:{n:'Partidas ganadas',f:(P)=>P.wins},
+  c:{n:'Respuestas correctas',f:(P)=>P.c},
+  best:{n:'Mejor racha de aciertos en una partida',f:(P)=>P.best},
+  fast:{n:'Respuestas rápidas',f:(P)=>P.fast},
+  perfect:{n:'Partidas perfectas (sin errores)',f:(P,X)=>X.perfect},
+  tour:{n:'Campeonatos bíblicos ganados',f:(P)=>P.tourWins},
+  month:{n:'Campeonatos mensuales ganados',f:(P)=>P.monthChamp},
+  streak:{n:'Mejor racha de días seguidos',f:(P)=>Math.max(P.dBest|0,P.edBest|0,P.acBest|0)},
+  dDays:{n:'Desafíos diarios respondidos',f:(P)=>P.dDays},
+  edDays:{n:'Participaciones en el Desafío Bíblico del Día',f:(P)=>P.edDays},
+  edPerfect:{n:'Desafíos del Día perfectos (10 de 10)',f:(P,X)=>X.edPerfect},
+  wFull:{n:'Semanas completas del versículo',f:(P)=>P.wFull},
+  wMemo:{n:'Versículos memorizados',f:(P)=>P.wMemo},
+  acCourses:{n:'Cursos de la Academia terminados',f:(P)=>P.acCourses},
+  acExams:{n:'Evaluaciones de la Academia aprobadas',f:(P)=>P.acExams},
+  acRoutes:{n:'Itinerarios de la Academia terminados',f:(P)=>P.acRoutes},
+  level:{n:'Nivel de experiencia alcanzado',f:(P)=>P.level.lv},
+  xp:{n:'Experiencia (XP) total',f:(P)=>P.xp},
+  active:{n:'Actividades registradas (partidas, desafíos y estudios)',f:(P,X)=>X.active},
+  books:{n:'Libros bíblicos con respuestas correctas (este dispositivo)',f:(P,X)=>X.books,local:true},
+  learnN:{n:'Preguntas repasadas en modo aprendizaje (este dispositivo)',f:(P,X)=>X.learnN,local:true},
+  evals:{n:'Evaluaciones de aprendizaje hechas (este dispositivo)',f:(P,X)=>X.evals,local:true},
+  fam:{n:'Partidas en modo familiar (este dispositivo)',f:(P,X)=>X.fam,local:true},
+  event:{n:'Actividades dentro del período del reconocimiento',f:(P,X,it)=>X.win(it)}
+};
+const ACH_DEF={
+  medals:{
+    maestro:{n:'Maestro de la Palabra',i:'📖',d:'Respuestas correctas acumuladas en todas las partidas.',m:'c',t:[50,200,500,1500]},
+    persev:{n:'Perseverancia',i:'🔥',d:'Días seguidos participando (desafío diario, Desafío del Día o Academia).',m:'streak',t:[3,7,30,100]},
+    campeon:{n:'Campeón bíblico',i:'🏆',d:'Partidas ganadas.',m:'wins',t:[1,10,30,100]},
+    familia:{n:'Unidos en Familia',i:'👨‍👩‍👧',d:'Partidas jugadas en el modo familiar.',m:'fam',t:[1,5,15,40]},
+    discipulo:{n:'Discípulo del Aprendizaje',i:'🎓',d:'Cursos terminados en la Academia Bíblica.',m:'acCourses',t:[1,3,8,15]},
+    explorador:{n:'Explorador de las Escrituras',i:'🧭',d:'Libros de la Biblia en los que respondiste bien.',m:'books',t:[5,15,35,66]},
+    sabiduria:{n:'Sabiduría bíblica',i:'💡',d:'Partidas perfectas, sin ningún error.',m:'perfect',t:[1,5,15,40]},
+    especial:{n:'Participación especial',i:'⭐',d:'Actividades registradas en la app.',m:'active',t:[10,50,150,400]}},
+  badges:{
+    first:{n:'Primera participación',i:'🌱',d:'Participar por primera vez.',hint:'Juega una partida o responde un desafío.',m:'active',v:1},
+    perfect:{n:'Respuestas perfectas',i:'💯',d:'Completar una partida sin errores.',hint:'Responde bien todas las preguntas de una partida.',m:'perfect',v:1},
+    consec:{n:'Participación consecutiva',i:'📅',d:'Participar 7 días seguidos.',hint:'Vuelve cada día una semana entera.',m:'streak',v:7},
+    books:{n:'Conocedor de libros bíblicos',i:'📚',d:'Responder bien preguntas de 10 libros distintos.',hint:'Practica preguntas de muchos libros.',m:'books',v:10},
+    hard:{n:'Desafío superado',i:'⛰️',d:'Hacer 10 de 10 en el Desafío Bíblico del Día.',hint:'Busca el puntaje perfecto en el Desafío del Día.',m:'edPerfect',v:1},
+    family:{n:'Familia en la Palabra',i:'🏡',d:'Jugar una partida en el modo familiar.',hint:'Prueba el modo familiar.',m:'fam',v:1},
+    learn:{n:'Aprendiz atento',i:'🔎',d:'Repasar 50 preguntas en modo aprendizaje.',hint:'Lee las explicaciones después de responder.',m:'learnN',v:50},
+    tour:{n:'Campeón de torneo',i:'🏆',d:'Ganar un campeonato bíblico.',hint:'Inscríbete en un campeonato.',m:'tour',v:1},
+    evento:{n:'Evento especial',i:'🎉',d:'Participar durante un evento especial.',hint:'Atento a los anuncios de eventos.',m:'event',v:1,on:false,from:'',to:''},
+    relampago:{n:'Relámpago',i:'⚡',d:'Responder bien 50 veces con bonificación por rapidez.',hint:'Algo que ver con la velocidad…',m:'fast',v:50,secret:true},
+    imparable:{n:'Imparable',i:'🌪️',d:'Lograr 20 aciertos seguidos en una partida.',hint:'Una racha muy, muy larga…',m:'best',v:20,secret:true},
+    anio:{n:'Un año en la Palabra',i:'👑',d:'Participar 365 días seguidos en el Desafío del Día.',hint:'Solo para los más constantes…',m:'streak',v:365,secret:true}},
+  titles:{
+    estudiante:{n:'Estudiante de la Palabra',d:'Participar por primera vez.',m:'active',v:1},
+    explorador:{n:'Explorador Bíblico',d:'Responder bien en 10 libros distintos.',m:'books',v:10},
+    conocedor:{n:'Conocedor de las Escrituras',d:'Acumular 300 respuestas correctas.',m:'c',v:300},
+    discipulo:{n:'Discípulo del Aprendizaje',d:'Terminar 3 cursos de la Academia.',m:'acCourses',v:3},
+    maestro:{n:'Maestro Bíblico',d:'Llegar al nivel 4 de experiencia (Maestro).',m:'level',v:4},
+    campeon:{n:'Campeón de la Fe',d:'Ganar un campeonato bíblico.',m:'tour',v:1}}
+};
+function achDB(){if(!db.ach)db.ach={cat:JSON.parse(JSON.stringify(ACH_DEF)),got:{},rev:{},sel:{},log:[],init:false};const A=db.ach;['got','rev','sel'].forEach(k=>A[k]=A[k]||{});A.log=A.log||[];
+  /* catálogo nuevo en una actualización: se agregan los que falten sin tocar los editados */
+  ['medals','badges','titles'].forEach(g=>{A.cat[g]=A.cat[g]||{};Object.entries(ACH_DEF[g]).forEach(([k,v])=>{if(!A.cat[g][k])A.cat[g][k]=JSON.parse(JSON.stringify(v))})});return A}
+const achOn=it=>it&&it.on!==false;
+function achMyKey(){return Fame.root('u:'+dUid())}
+/* Libro a partir de una referencia («1 Juan 2:3» → «1 Juan») */
+function achBook(ref){const R=String(ref||'').split(/[;,]/)[0].trim();const m=R.match(/^(.+?)\s+\d+/);return m?m[1].trim():''}
+/* Métricas extra calculadas del libro (perfectas, actividades, ventanas) y del dispositivo */
+let ACH_IX={sig:'',m:{}};
+function achIndex(){const sg=Prog.sig();if(ACH_IX.sig===sg)return ACH_IX.m;const F=db.fame;const annulled=new Set(F.ledger.filter(e=>e.annul).map(e=>e.ref));const m={};F.ledger.forEach(e=>{if(e.annul||(e.t==='game'&&annulled.has(e.gid)))return;const r=Fame.root(e.key);(m[r]=m[r]||[]).push(e)});ACH_IX={sig:sg,m};return m}
+function achExtra(key){Fame.ensure();const k=Fame.root(key);
+  const mine=achIndex()[k]||[];
+  const X={perfect:mine.filter(e=>e.t==='game'&&(e.nq|0)>=3&&(e.w|0)===0&&(e.c|0)>=(e.nq|0)).length,
+    edPerfect:mine.filter(e=>e.t==='edition'&&(e.c|0)>=10).length,
+    active:mine.filter(e=>['game','daily','weekly','academy','edition','tour'].includes(e.t)).length,
+    books:0,learnN:0,evals:0,fam:0,
+    win(it){const a=it&&it.from?new Date(it.from+'T00:00:00').getTime():0,b=it&&it.to?new Date(it.to+'T23:59:59').getTime():0;if(!a||!b)return 0;return mine.filter(e=>e.at>=a&&e.at<=b&&['game','daily','weekly','academy','edition','tour'].includes(e.t)).length}};
+  if(k===achMyKey()){try{const L=Learn.get();X.learnN=L.hist.length;X.evals=(L.evals||[]).length;X.books=new Set(L.hist.filter(h=>h.ok).map(h=>achBook(h.ref)).filter(Boolean)).size}catch(e){}try{X.fam=famDB().history.length}catch(e){}}
+  return X}
+function achVal(m,P,X,it){const M=ACH_METRICS[m];if(!M)return 0;try{return M.f(P,X,it)|0}catch(e){return 0}}
+const Ach={_t:null,queue:[],
+  /* Todos los reconocimientos que corresponden a un participante según sus registros */
+  earned(key){const A=achDB(),C=A.cat,k=Fame.root(key);const P=Prog.of(k),X=achExtra(k);const out={},prog={};
+    Object.entries(C.medals).forEach(([id,it])=>{if(!achOn(it))return;const v=achVal(it.m,P,X,it);prog['m:'+id]=v;it.t.forEach((th,ti)=>{if(v>=th)out['m:'+id+':'+ti]=1})});
+    Object.entries(C.badges).forEach(([id,it])=>{if(!achOn(it))return;const v=achVal(it.m,P,X,it);prog['b:'+id]=v;if(v>=it.v)out['b:'+id]=1});
+    Object.entries(C.titles).forEach(([id,it])=>{if(!achOn(it))return;const v=achVal(it.m,P,X,it);prog['t:'+id]=v;if(v>=it.v)out['t:'+id]=1});
+    const rv=A.rev[k]||{};Object.keys(rv).forEach(id=>delete out[id]);return{out,prog,P,X}},
+  keys(){const s=new Set(Object.keys(Prog.all()));Object.keys(achDB().got).forEach(k=>s.add(k));const me=achMyKey();const X=achExtra(me);if(X.learnN||X.fam||X.evals)s.add(me);return[...s]},
+  name(k){const p=db.fame.profiles[k];if(p)return Fame.disp?Fame.disp({key:k,name:p.name,anon:p.anon}):p.name;return k===achMyKey()?(dName()||'Este dispositivo'):'Participante'},
+  /* Motor: detecta, registra una sola vez con fecha y guarda historial. */
+  sync(silent){if(PLAYER_ONLY)return[];const A=achDB(),now=Date.now(),fresh=[];
+    this.keys().forEach(k=>{const{out}=this.earned(k);const g=A.got[k]=A.got[k]||{};Object.keys(out).forEach(id=>{if(g[id])return;g[id]={at:now};A.log.push({at:now,k,id,a:'unlock'});fresh.push({k,id})});if(!Object.keys(g).length)delete A.got[k]});
+    if(A.log.length>3000)A.log=A.log.slice(-3000);
+    if(!A.init){A.init=true;save();return[]}
+    if(fresh.length){save();if(Fb.cfg())try{Fame.sync()}catch(e){}if(!silent)this.notify(fresh)}return fresh},
+  tick(){clearTimeout(this._t);this._t=setTimeout(()=>{try{this.sync()}catch(e){console.warn(e)}},600)},
+  has(k,id){const g=achDB().got[Fame.root(k)]||{};return!!g[id]&&!(achDB().rev[Fame.root(k)]||{})[id]},
+  item(id){const C=achDB().cat,[g,x,t]=id.split(':');if(g==='m'){const it=C.medals[x];return it&&{...it,kind:'Medalla',tier:+t,full:it.n+' · '+ACH_TIERS[+t].n,goal:it.t[+t]}}if(g==='b'){const it=C.badges[x];return it&&{...it,kind:it.secret?'Insignia secreta':'Insignia',full:it.n,goal:it.v}}if(g==='t'){const it=C.titles[x];return it&&{...it,i:'🏷️',kind:'Título',full:it.n,goal:it.v}}return null},
+  /* Colección completa de un participante */
+  collection(key){const A=achDB(),C=A.cat,k=Fame.root(key);const{prog}=this.earned(k);const g=A.got[k]||{},rv=A.rev[k]||{};const ok=id=>!!g[id]&&!rv[id];
+    const medals=Object.entries(C.medals).filter(([,it])=>achOn(it)).map(([id,it])=>{const tiers=it.t.map((th,ti)=>({ti,th,at:ok('m:'+id+':'+ti)?g['m:'+id+':'+ti].at:0}));const cur=tiers.filter(t=>t.at).length-1;const next=tiers.find(t=>!t.at);return{id,it,v:prog['m:'+id]|0,tiers,cur,next}});
+    const badges=Object.entries(C.badges).filter(([,it])=>achOn(it)).map(([id,it])=>({id,it,v:prog['b:'+id]|0,at:ok('b:'+id)?g['b:'+id].at:0}));
+    const titles=Object.entries(C.titles).filter(([,it])=>achOn(it)).map(([id,it])=>({id,it,v:prog['t:'+id]|0,at:ok('t:'+id)?g['t:'+id].at:0}));
+    const total=medals.length*4+badges.length+titles.length,have=medals.reduce((a,m)=>a+m.tiers.filter(t=>t.at).length,0)+badges.filter(b=>b.at).length+titles.filter(t=>t.at).length;
+    let sel=A.sel[k];if(sel&&!(titles.find(t=>t.id===sel)||{}).at)sel='';
+    return{k,name:this.name(k),medals,badges,titles,total,have,pct:total?Math.round(have/total*100):0,sel}},
+  rankings(){const rows=this.keys().map(k=>{const c=this.collection(k);const P=Prog.of(k),X=achExtra(k);
+      return{k,name:c.name,title:c.sel?(achDB().cat.titles[c.sel]||{}).n:'',medals:c.medals.reduce((a,m)=>a+m.tiers.filter(t=>t.at).length,0),badges:c.badges.filter(b=>b.at).length,pct:c.pct,persev:achVal('streak',P,X),learn:(P.acXp|0)+(P.wXp|0),fam:X.fam|0}}).filter(r=>r.medals||r.badges||r.pct||r.persev||r.learn||r.fam);
+    const R={};ACH_RANKS.forEach(([id,,f])=>{R[id]=rows.filter(r=>r[f]>0).sort((a,b)=>b[f]-a[f]||a.name.localeCompare(b.name)).slice(0,50).map((r,i)=>({pos:i+1,n:r.name,t:r.title||'',v:r[f],k:r.k}))});return R},
+  /* Corrección administrativa: quitar o devolver un reconocimiento (queda registrado) */
+  revoke(k,id,why){const A=achDB();k=Fame.root(k);(A.rev[k]=A.rev[k]||{})[id]={at:Date.now(),why};A.log.push({at:Date.now(),k,id,a:'revoke',why});if(Fb.cfg())try{Fame.sync()}catch(e){}try{Fame.audit('Logro retirado',this.name(k)+' · '+(this.item(id)||{}).full,why)}catch(e){}commit()},
+  restore(k,id,why){const A=achDB();k=Fame.root(k);if(A.rev[k])delete A.rev[k][id];A.log.push({at:Date.now(),k,id,a:'restore',why});if(Fb.cfg())try{Fame.sync()}catch(e){}try{Fame.audit('Logro restituido',this.name(k)+' · '+(this.item(id)||{}).full,why)}catch(e){}commit()},
+  setTitle(k,id){const A=achDB();k=Fame.root(k);if(id&&!this.has(k,'t:'+id))return false;if(id)A.sel[k]=id;else delete A.sel[k];A.log.push({at:Date.now(),k,id:'t:'+(id||'-'),a:'title'});if(Fb.cfg())try{Fame.sync()}catch(e){}commit();return true},
+  edit(group,id,data,what){const A=achDB();const old=A.cat[group][id]?JSON.stringify(A.cat[group][id]):'';A.cat[group][id]=data;A.log.push({at:Date.now(),k:'admin',id:group+':'+id,a:what||'edit'});try{Fame.audit('Catálogo de logros: '+(what==='create'?'creado':what==='delete'?'eliminado':'editado'),(data&&data.n||id)+(old?' (antes: '+old.slice(0,160)+')':''),'')}catch(e){}if(what==='delete')delete A.cat[group][id];this.sync(true);if(Fb.cfg())try{Fame.sync()}catch(e){}commit()},
+  notify(fresh){const me=achMyKey();const mine=fresh.filter(f=>f.k===me);if(mine.length){mine.forEach(f=>this.queue.push(f));this.pop()}
+    const others=fresh.filter(f=>f.k!==me);if(others.length){this.pend=(this.pend||[]).concat(others).slice(-60);this.showPend()}},
+  showPend(){if(!this.pend||!this.pend.length||$('.lvov')||UI.screen==='game'||PLAYER_ONLY)return;const L=this.pend;this.pend=[];const old=$('.achnote');old&&old.remove();
+    try{if(!db.settings.muted)Snd.fx('correct',db.settings.vol)}catch(e){}
+    const el=document.createElement('div');el.className='achnote';el.setAttribute('role','status');el.setAttribute('aria-live','polite');
+    el.innerHTML=`<b class="gold-t">🏅 ¡Reconocimientos nuevos!</b><div class="achnl">${L.slice(0,4).map(f=>{const it=this.item(f.id);return it?`<div>${achBadgeSVG(it.i,f.id.startsWith('m:')?it.tier:null,30)}<span><b>${esc(this.name(f.k))}</b> · ${esc(it.full)}</span></div>`:''}).join('')}${L.length>4?`<p class="tiny mut" style="margin:2px 0 0">y ${L.length-4} más</p>`:''}</div><div class="row" style="gap:6px;margin-top:6px"><button class="btn gold sm" data-v>Ver colecciones</button><button class="btn ghost sm" data-x aria-label="Cerrar aviso">✕</button></div>`;
+    document.body.appendChild(el);const close=()=>{el.classList.add('out');setTimeout(()=>el.remove(),300)};$('[data-x]',el).onclick=close;$('[data-v]',el).onclick=()=>{close();UI.ach={tab:'col',k:L[0].k};UI.screen='logros';render()};setTimeout(close,14000)},
+  pop(){if(this._open||!this.queue.length)return;if($('.lvov')||$('.modal')){setTimeout(()=>this.pop(),1500);return}const f=this.queue.shift();const it=this.item(f.id);if(!it){this.pop();return}this._open=true;achCelebrate(f.k,f.id,it,()=>{this._open=false;setTimeout(()=>this.pop(),250)})},
+  /* Lo que se publica para que cada jugador vea su colección desde su celular */
+  publicData(){const A=achDB(),C=A.cat;const cat={};['medals','badges','titles'].forEach(g=>{cat[g]={};Object.entries(C[g]).forEach(([id,it])=>{if(!achOn(it))return;cat[g][id]=it.secret?{n:'Insignia secreta',i:'❔',d:'',hint:it.hint||'',m:'',secret:true,v:it.v}:{n:it.n,i:it.i||'',d:it.d,hint:it.hint||'',m:ACH_METRICS[it.m]?ACH_METRICS[it.m].n:'',secret:!!it.secret,...(g==='medals'?{t:it.t}:{v:it.v}),...(it.from?{from:it.from,to:it.to}:{})}})});
+    const p=this.keys().map(k=>{const g=A.got[k]||{},rv=A.rev[k]||{};const u={};Object.entries(g).forEach(([id,x])=>{if(!rv[id])u[id.replace(/:/g,'_')]=Math.floor(x.at/60000)});const c=this.collection(k);const pr={};const sx={};Object.keys(u).forEach(x=>{if(x.startsWith('b_')){const b=C.badges[x.slice(2)];if(b&&b.secret)sx[x.slice(2)]={n:b.n,i:b.i||'',d:b.d}}});Object.entries(this.earned(k).prog).forEach(([id,v])=>{if(v)pr[id.replace(/:/g,'_')]=v});return{k,n:c.name,t:c.sel||'',u,pr,pct:c.pct,...(Object.keys(sx).length?{sx}:{})}}).filter(x=>Object.keys(x.u).length).slice(0,600);
+    return{cat,p,rk:this.rankings()}}
+};
+const ACH_RANKS=[['medals','Más medallas','medals','medallas'],['badges','Más insignias','badges','insignias'],['pct','Colección más completa','pct','%'],['persev','Mayor perseverancia','persev','días seguidos'],['learn','Mayor progreso de aprendizaje','learn','XP de Academia y Versículo'],['fam','Participación familiar','fam','partidas familiares']];
+/* Publicación junto al resumen del Salón de la Fama (no cambia los rankings existentes) */
+{const _aps=Fame.publicSummary;Fame.publicSummary=function(){const s=_aps.call(Fame);try{s.ach=Ach.publicData()}catch(e){}return s}}
+/* El motor corre cada vez que algo cambia (sin tocar el flujo de las etapas anteriores) */
+{const _cm=commit;commit=function(){_cm();if(!PLAYER_ONLY&&!IS_LIVE&&(typeof IS_REMOTE==='undefined'||!IS_REMOTE))Ach.tick()}}
+/* Título elegido por cada jugador desde su celular: lo valida el conductor antes de publicarlo */
+Object.assign(Fb,{async achTitleSet(t){await this.init();const m=this.m;await m.setDoc(m.doc(this.fs,'ach_title',this.uid),{uid:this.uid,t:t||'',at:m.serverTimestamp()})},
+  async achTitles(){await this.init();const m=this.m;const q=await m.getDocs(m.collection(this.fs,'ach_title'));return q.docs.map(d=>d.data())}});
+async function achPullTitles(){if(!Fb.cfg())return 0;let n=0;const L=await Fb.achTitles();L.forEach(x=>{const k=Fame.root('u:'+x.uid);if(!x.t){if(achDB().sel[k]){delete achDB().sel[k];n++}return}if(Ach.has(k,'t:'+x.t)&&achDB().sel[k]!==x.t){achDB().sel[k]=x.t;n++}});if(n)commit();return n}
+const ACH_RULES=`
+    // ===== Logros: título elegido por cada jugador (el conductor lo valida antes de publicarlo) =====
+    match /ach_title/{uid} {
+      allow read: if isAdmin() || (signedIn() && request.auth.uid == uid);
+      allow write: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['uid','t','at'])
+        && request.resource.data.uid == uid
+        && request.resource.data.t is string && request.resource.data.t.size() <= 30
+        && request.resource.data.at == request.time;
+    }`;
+/* ---------- Dibujo de medallas, insignias y títulos ---------- */
+function achBadgeSVG(icon,tier,size=64,locked){const T=tier==null?{c1:'#ffe08a',c2:'#8a6a12'}:ACH_TIERS[tier];const id='ag'+Math.random().toString(36).slice(2,8);
+  return`<span class="achic${locked?' lock':''}" style="width:${size}px;height:${size}px"><svg viewBox="0 0 64 64" width="${size}" height="${size}" aria-hidden="true"><defs><linearGradient id="${id}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${T.c1}"/><stop offset="1" stop-color="${T.c2}"/></linearGradient></defs>
+  ${tier==null?`<path d="M32 4l24 9v17c0 15-11 25-24 30C19 55 8 45 8 30V13z" fill="url(#${id})" stroke="#0a1330" stroke-width="2"/><path d="M32 10l18 7v13c0 11-8 19-18 23-10-4-18-12-18-23V17z" fill="#0b1636" opacity=".9"/>`
+  :`<path d="M22 2h8l2 12-6 2zM42 2h-8l-2 12 6 2z" fill="#1f3a8a"/><circle cx="32" cy="38" r="23" fill="url(#${id})" stroke="#0a1330" stroke-width="2"/><circle cx="32" cy="38" r="17" fill="#0b1636" opacity=".9"/>${tier===3?'<path d="M32 12l3 5-3 2-3-2z" fill="#d9f7ff"/>':''}`}
+  <text x="32" y="${tier==null?40:45}" text-anchor="middle" font-size="${tier==null?22:18}">${esc(icon||'🏅')}</text></svg></span>`}
+const achDate=t=>t?new Date(t).toLocaleDateString('es',{day:'numeric',month:'short',year:'numeric'}):'';
+/* ---------- Animación al conseguir un reconocimiento ---------- */
+function achCelebrate(k,id,it,done){const rm=document.documentElement.classList.contains('a-rm');const name=Ach.name(k);
+  try{if(!db.settings.muted)Snd.fx('victory',db.settings.vol)}catch(e){}
+  try{if(A11y.get().tts)Speak.say('Nuevo reconocimiento: '+it.full+'. '+(it.d||''))}catch(e){}
+  modal(`<div class="achpop${rm?' still':''}" role="alert"><div class="achray" aria-hidden="true"></div>${achBadgeSVG(it.i,id.startsWith('m:')?it.tier:null,120)}
+    <p class="small gold-t" style="margin:10px 0 0;letter-spacing:2px;text-transform:uppercase">¡${esc(it.kind)} desbloqueada!</p><h2 class="gold-t" style="margin:4px 0">${esc(it.full)}</h2><p style="margin:0 0 6px">${esc(it.d||'')}</p><p class="small mut" style="margin:0">${esc(name)} · ${achDate(Date.now())}</p></div>
+    <div class="row" style="justify-content:center;margin-top:14px"><button class="btn gold" data-sh>🖼 Compartir tarjeta</button><button class="btn" data-v>Ver mi colección</button><button class="btn ghost" data-x>Seguir</button></div>`,(m,c)=>{
+    const close=()=>{c();done&&done()};$('[data-x]',m).onclick=close;$('[data-sh]',m).onclick=()=>achCard(k,id);$('[data-v]',m).onclick=()=>{close();UI.ach={tab:'col',k};(UI.screen='logros',render())}})}
+/* ---------- Tarjeta gráfica para compartir ---------- */
+async function achCard(k,id){const it=Ach.item(id);if(!it)return;const g=achDB().got[Fame.root(k)]||{};const at=(g[id]||{}).at||Date.now();
+  const c=document.createElement('canvas');c.width=1080;c.height=1080;const x=c.getContext('2d');const gr=x.createLinearGradient(0,0,0,1080);gr.addColorStop(0,'#16245a');gr.addColorStop(1,'#050a1e');x.fillStyle=gr;x.fillRect(0,0,1080,1080);
+  x.strokeStyle='#d4af37';x.lineWidth=10;x.strokeRect(40,40,1000,1000);x.textAlign='center';x.fillStyle='#f3d88a';x.font='bold 46px Georgia,serif';x.fillText('DESAFÍO BÍBLICO · UNIDOS EN FE',540,140);
+  const T=id.startsWith('m:')?ACH_TIERS[it.tier]:{c1:'#ffe08a',c2:'#b07d12'};const rg=x.createRadialGradient(540,420,40,540,420,210);rg.addColorStop(0,T.c1);rg.addColorStop(1,T.c2);x.fillStyle=rg;x.beginPath();x.arc(540,420,190,0,Math.PI*2);x.fill();x.fillStyle='#0b1636';x.beginPath();x.arc(540,420,150,0,Math.PI*2);x.fill();
+  x.font='150px serif';x.fillText(it.i||'🏅',540,475);x.fillStyle='#f3d88a';x.font='bold 30px sans-serif';x.fillText(it.kind.toUpperCase(),540,670);x.fillStyle='#fff';x.font='bold 60px Georgia,serif';
+  const wrap=(t,y,mx,lh)=>{const w=String(t).split(' ');let l='';const L=[];w.forEach(z=>{const tt=l?l+' '+z:z;if(x.measureText(tt).width>mx&&l){L.push(l);l=z}else l=tt});L.push(l);L.forEach((s,i)=>x.fillText(s,540,y+i*lh));return y+L.length*lh};
+  let y=wrap(it.full,750,900,70);x.font='34px sans-serif';x.fillStyle='#cdd6f4';y=wrap(it.d||'',y+10,880,44);x.fillStyle='#f3d88a';x.font='bold 40px sans-serif';x.fillText(Ach.name(k),540,960);x.fillStyle='#cdd6f4';x.font='28px sans-serif';x.fillText(achDate(at),540,1005);
+  c.toBlob(async b=>{if(!b)return;const f=new File([b],'reconocimiento.png',{type:'image/png'});try{if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:it.full});return}}catch(e){}const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='reconocimiento.png';document.body.appendChild(a);a.click();a.remove();toast('Tarjeta guardada.')},'image/png')}
+/* ---------- Pantalla «Mi colección» ---------- */
+function achReqText(it){const M=ACH_METRICS[it.m];return M?M.n+': '+(it.goal!=null?it.goal:it.v):''}
+function achColHTML(c,opts={}){const rem=(v,g)=>Math.max(0,g-v);
+  const head=`<section class="card achhead"><div><h2 class="gold-t" style="margin:0">${esc(c.name)}</h2><p style="margin:4px 0 0">${c.sel?`🏷️ <b>${esc((achDB().cat.titles[c.sel]||{}).n||'')}</b>`:'<span class="mut">Sin título elegido</span>'}</p></div>
+    <div style="min-width:180px;flex:1;max-width:340px"><p class="small" style="margin:0 0 4px">Colección: <b class="gold-t">${c.pct}%</b> · ${c.have} de ${c.total}</p><div class="xpbar" role="progressbar" aria-valuenow="${c.pct}" aria-valuemin="0" aria-valuemax="100" aria-label="Porcentaje de la colección"><i style="width:${c.pct}%"></i></div></div>
+    ${opts.canTitle&&c.titles.some(t=>t.at)?`<label class="small" style="width:100%">Título para mostrar en tu perfil <select data-achtitle style="margin-top:4px"><option value="">— Sin título —</option>${c.titles.filter(t=>t.at).map(t=>`<option value="${esc(t.id)}"${c.sel===t.id?' selected':''}>${esc(t.it.n)}</option>`).join('')}</select></label>${opts.pending?`<p class="tiny mut" style="margin:4px 0 0">${esc(opts.pending)}</p>`:''}`:''}</section>`;
+  const med=`<h3 class="gold-t">🏅 Medallas</h3><div class="achgrid">${c.medals.map(m=>{const t=m.cur>=0?m.cur:null;return`<button class="achcard${m.cur<0?' off':''}" data-act="achOpen" data-arg="m:${esc(m.id)}:${m.cur>=0?m.cur:0}" aria-label="${esc(m.it.n)}: ${m.cur>=0?ACH_TIERS[m.cur].n:'sin medalla'}">${achBadgeSVG(m.it.i,t==null?0:t,58,m.cur<0)}<b>${esc(m.it.n)}</b>
+    <span class="achtiers" aria-hidden="true">${m.tiers.map(x=>`<i class="t${x.ti}${x.at?' on':''}" title="${ACH_TIERS[x.ti].n}"></i>`).join('')}</span><span class="tiny mut">${m.cur>=0?ACH_TIERS[m.cur].n:'Sin medalla'}${m.next?' · faltan '+rem(m.v,m.next.th)+' para '+ACH_TIERS[m.next.ti].n:' · ¡completa!'}</span></button>`}).join('')}</div>`;
+  const bad=`<h3 class="gold-t">🛡️ Insignias</h3><div class="achgrid">${c.badges.map(b=>{const hid=b.it.secret&&!b.at;return`<button class="achcard${b.at?'':' off'}" data-act="achOpen" data-arg="b:${esc(b.id)}" aria-label="${hid?'Insignia secreta':esc(b.it.n)}${b.at?', conseguida':', pendiente'}">${achBadgeSVG(hid?'❔':b.it.i,null,58,!b.at)}<b>${hid?'Insignia secreta':esc(b.it.n)}</b><span class="tiny mut">${b.at?'Conseguida el '+achDate(b.at):hid?'Pista: '+esc(b.it.hint||'???'):'Pendiente · '+esc(b.it.hint||'')}</span>${b.it.from?`<span class="tiny gold-t">Temporal: ${esc(b.it.from)} a ${esc(b.it.to)}</span>`:''}</button>`}).join('')}</div>`;
+  const tit=`<h3 class="gold-t">🏷️ Títulos</h3><div class="achgrid">${c.titles.map(t=>`<button class="achcard${t.at?'':' off'}" data-act="achOpen" data-arg="t:${esc(t.id)}">${achBadgeSVG('🏷️',null,50,!t.at)}<b>${esc(t.it.n)}</b><span class="tiny mut">${t.at?'Desbloqueado el '+achDate(t.at):'Pendiente · '+esc(t.it.d)}</span></button>`).join('')}</div>`;
+  const pend=[...c.medals.filter(m=>m.next).map(m=>({n:m.it.n+' · '+ACH_TIERS[m.next.ti].n,v:m.v,g:m.next.th,h:m.it.d})),...c.badges.filter(b=>!b.at&&!b.it.secret).map(b=>({n:b.it.n,v:b.v,g:b.it.v,h:b.it.hint})),...c.titles.filter(t=>!t.at).map(t=>({n:t.it.n,v:t.v,g:t.it.v,h:t.it.d}))].sort((a,b)=>b.v/b.g-a.v/a.g).slice(0,6);
+  const pendH=pend.length?`<h3 class="gold-t">🎯 Lo próximo que puedes conseguir</h3><section class="card">${pend.map(p=>`<div style="margin:6px 0"><p class="small" style="margin:0"><b>${esc(p.n)}</b> · ${Math.min(p.v,p.g)} de ${p.g}</p><div class="xpbar"><i style="width:${Math.min(100,Math.round(p.v/p.g*100))}%"></i></div><p class="tiny mut" style="margin:2px 0 0">💡 ${esc(p.h||'')}</p></div>`).join('')}</section>`:'';
+  return head+med+bad+tit+pendH}
+/* Colección de un jugador a partir de lo publicado (celular del jugador, sin acceso al libro) */
+function achFromPublic(doc,row){const C=doc.cat;const u=row.u||{},pr=row.pr||{};const at=id=>u[id.replace(/:/g,'_')]?u[id.replace(/:/g,'_')]*60000:0;const pv=id=>pr[id.replace(/:/g,'_')]|0;
+  const medals=Object.entries(C.medals||{}).map(([id,it])=>{const tiers=it.t.map((th,ti)=>({ti,th,at:at('m:'+id+':'+ti)}));return{id,it,v:pv('m:'+id),tiers,cur:tiers.filter(t=>t.at).length-1,next:tiers.find(t=>!t.at)}});
+  const SX=row.sx||{};const badges=Object.entries(C.badges||{}).map(([id,it])=>({id,it:SX[id]?{...it,...SX[id]}:it,v:pv('b:'+id),at:at('b:'+id)}));const titles=Object.entries(C.titles||{}).map(([id,it])=>({id,it,v:pv('t:'+id),at:at('t:'+id)}));
+  const total=medals.length*4+badges.length+titles.length,have=medals.reduce((a,m)=>a+m.tiers.filter(t=>t.at).length,0)+badges.filter(b=>b.at).length+titles.filter(t=>t.at).length;
+  return{k:row.k,name:row.n,medals,badges,titles,total,have,pct:total?Math.round(have/total*100):0,sel:row.t||'',pub:true}}
+V.logros=()=>{const S=UI.ach=UI.ach||{tab:'col'};const admin=!PLAYER_ONLY&&unlocked();
+  const tabs=[['col','🏅 Mi colección'],['rank','🏆 Rankings'],...(admin?[['admin','⚙️ Administración']]:[])];
+  const T=`<div class="row" role="tablist" style="flex-wrap:wrap;gap:6px">${tabs.map(([id,n])=>`<button class="btn sm${S.tab===id?' gold':''}" role="tab" aria-selected="${S.tab===id}" data-act="achTab" data-arg="${id}">${n}</button>`).join('')}</div>`;
+  let body='';
+  if(S.tab==='col')body=achColScreen(S,admin);else if(S.tab==='rank')body=achRankScreen(S,admin);else body=achAdminScreen(S);
+  return shell('Logros y reconocimientos',`<section class="ehero"><h1 class="gold-t">Mi colección</h1><p class="small" style="margin:0">Medallas, insignias y títulos que se ganan participando. Se calculan solos con tus partidas y desafíos; nadie puede otorgárselos a sí mismo.</p></section>${T}<div style="margin-top:12px">${body}</div>`)};
+function achPub(S){if(S.pubDoc!==undefined)return S.pubDoc;S.pubDoc=null;(async()=>{let d=null;try{if(Fb.cfg()){await Fb.init();const s=await Fb.fameFetch();d=s&&s.ach}}catch(e){}if(!d&&!PLAYER_ONLY)try{d=Ach.publicData()}catch(e){}S.pubDoc=d||false;render()})();return null}
+function achColScreen(S,admin){
+  if(!PLAYER_ONLY){const ks=Ach.keys();const k=S.k||achMyKey();const c=Ach.collection(k);
+    const sel=`<label class="small">Participante <select data-achwho>${[achMyKey(),...ks.filter(x=>x!==achMyKey())].map(x=>`<option value="${esc(x)}"${x===k?' selected':''}>${esc(Ach.name(x))}${x===achMyKey()?' (este dispositivo)':''}</option>`).join('')}</select></label>`;
+    return`<section class="card" style="margin-bottom:12px">${sel}</section>`+achColHTML(c,{canTitle:admin||k===achMyKey()})}
+  const d=achPub(S);if(d===null)return`<p class="mut" style="text-align:center">Cargando…</p>`;if(!d)return`<div class="empty">Todavía no hay reconocimientos publicados. El conductor los publica junto con el Salón de la Fama.</div>`;
+  const me=Fame.root('u:'+dUid());let row=d.p.find(r=>r.k===me)||(S.pick&&d.p.find(r=>r.k===S.pick));
+  const search=`<section class="card" style="margin-bottom:12px"><label class="small" for="achQ">Buscar tu nombre</label><input id="achQ" data-achq value="${esc(S.q||'')}" placeholder="Escribe tu nombre como aparece en el juego" autocomplete="off">${S.q&&S.q.length>1?`<div style="margin-top:6px">${d.p.filter(r=>wNorm(r.n).includes(wNorm(S.q))).slice(0,8).map(r=>`<button class="btn sm" data-act="achPick" data-arg="${esc(r.k)}">${esc(r.n)}</button>`).join(' ')||'<span class="small mut">No se encontró ese nombre.</span>'}</div>`:''}</section>`;
+  if(!row)return search+`<div class="empty">Busca tu nombre para ver tu colección.</div>`;
+  const c=achFromPublic(d,row);const own=row.k===me;
+  /* animación para lo nuevo desde la última vez (en este celular) */
+  setTimeout(()=>{let seen={};try{seen=JSON.parse(localStorage.getItem('dbfe_achseen')||'{}')}catch(e){}const s=seen[row.k];const now=Object.keys(row.u||{});if(s){const nu=now.filter(x=>!s.includes(x));nu.slice(0,3).forEach(x=>{const id=x.replace(/_/g,':');const it=achItemPub(d,id,row);if(it)Ach.queue.push({k:row.k,id,pubIt:it,name:row.n})});achPopPub()}seen[row.k]=now;try{localStorage.setItem('dbfe_achseen',JSON.stringify(seen))}catch(e){}},50);
+  return search+achColHTML(c,{canTitle:own&&Fb.cfg(),pending:own&&S.tSent?'Tu elección se mostrará cuando el conductor actualice el Salón de la Fama.':''})}
+function achItemPub(d,id,row){const[g,x,t]=id.split(':');const C=d.cat;if(g==='b'&&C.badges[x]&&row&&row.sx&&row.sx[x])return{...C.badges[x],...row.sx[x],kind:'Insignia secreta',full:row.sx[x].n};if(g==='m'&&C.medals[x])return{...C.medals[x],kind:'Medalla',tier:+t,full:C.medals[x].n+' · '+ACH_TIERS[+t].n};if(g==='b'&&C.badges[x])return{...C.badges[x],kind:'Insignia',full:C.badges[x].n};if(g==='t'&&C.titles[x])return{...C.titles[x],i:'🏷️',kind:'Título',full:C.titles[x].n};return null}
+function achPopPub(){if(Ach._open||!Ach.queue.length)return;const f=Ach.queue.shift();if(!f.pubIt){Ach.pop();return}Ach._open=true;const it=f.pubIt;const rm=document.documentElement.classList.contains('a-rm');
+  try{if(!db.settings.muted)Snd.fx('victory',db.settings.vol)}catch(e){}try{if(A11y.get().tts)Speak.say('Nuevo reconocimiento: '+it.full)}catch(e){}
+  modal(`<div class="achpop${rm?' still':''}" role="alert"><div class="achray" aria-hidden="true"></div>${achBadgeSVG(it.i,f.id.startsWith('m:')?it.tier:null,120)}<p class="small gold-t" style="margin:10px 0 0;letter-spacing:2px;text-transform:uppercase">¡${esc(it.kind)} desbloqueada!</p><h2 class="gold-t" style="margin:4px 0">${esc(it.full)}</h2><p style="margin:0">${esc(it.d||'')}</p><p class="small mut">${esc(f.name)}</p></div><div class="row" style="justify-content:center;margin-top:12px"><button class="btn gold" data-x>¡Gracias!</button></div>`,(m,c)=>{$('[data-x]',m).onclick=()=>{c();Ach._open=false;setTimeout(achPopPub,250)}})}
+function achRankScreen(S,admin){const d=PLAYER_ONLY?achPub(S):(()=>{try{return{rk:Ach.rankings()}}catch(e){return false}})();if(d===null)return`<p class="mut" style="text-align:center">Cargando…</p>`;if(!d)return`<div class="empty">Todavía no hay rankings publicados.</div>`;
+  const r=S.r||'medals';const def=ACH_RANKS.find(x=>x[0]===r);const L=(d.rk||{})[r]||[];
+  return`<div class="row" style="flex-wrap:wrap;gap:6px">${ACH_RANKS.map(([id,n])=>`<button class="btn sm${r===id?' gold':''}" data-act="achRk" data-arg="${id}">${n}</button>`).join('')}</div>
+  <p class="tiny mut">Clasificaciones propias de los reconocimientos. No cambian los rankings de partidas, del Desafío del Día ni de la Copa.${r==='fam'?' La participación familiar se mide solo en este dispositivo, para proteger a los menores.':''}</p>
+  ${L.length?`<table class="tbl"><thead><tr><th>#</th><th>Participante</th><th>Título</th><th>${esc(def[3])}</th></tr></thead><tbody>${L.map(x=>`<tr><td>${x.pos}</td><td>${esc(x.n)}</td><td class="small">${esc(x.t?((achDB().cat.titles[x.t]||{}).n||x.t):'')}</td><td><b class="gold-t">${x.v}${r==='pct'?'%':''}</b></td></tr>`).join('')}</tbody></table>`:'<div class="empty">Todavía nadie en esta clasificación.</div>'}`}
+/* ---------- Administración ---------- */
+function achAdminScreen(S){const A=achDB(),C=A.cat;const at=S.at||'medals';
+  const tabs=[['medals','Medallas'],['badges','Insignias'],['titles','Títulos'],['stats','Estadísticas'],['review','Revisar y corregir'],['log','Historial']];
+  const T=`<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px">${tabs.map(([id,n])=>`<button class="btn sm${at===id?' gold':''}" data-act="achAt" data-arg="${id}">${n}</button>`).join('')}</div>`;
+  const holders=id=>Object.entries(A.got).filter(([k,g])=>g[id]&&!(A.rev[k]||{})[id]).length;const N=Math.max(1,Ach.keys().length);
+  const metricTxt=it=>(ACH_METRICS[it.m]||{n:'?'}).n;
+  if(at==='medals')return T+`<p class="small mut">Ocho categorías con cuatro niveles. Cambia los requisitos sin tocar el código: el motor recalcula solo. Las medallas ya ganadas no se quitan al subir un requisito.</p>`+Object.entries(C.medals).map(([id,it])=>`<section class="card arow"><div style="display:flex;gap:10px;align-items:center">${achBadgeSVG(it.i,2,44)}<div style="flex:1"><b>${esc(it.n)}</b>${achOn(it)?'':' <span class="pill">desactivada</span>'}<p class="tiny mut" style="margin:2px 0">${esc(metricTxt(it))}: ${it.t.map((v,i)=>ACH_TIERS[i].n+' '+v).join(' · ')}</p></div><button class="btn sm" data-act="achEdit" data-arg="medals:${esc(id)}">Editar</button></div></section>`).join('');
+  if(at==='badges'||at==='titles'){const g=at;return T+`<div class="row"><button class="btn gold sm" data-act="achNew" data-arg="${g}">➕ ${g==='badges'?'Nueva insignia (también temporal o secreta)':'Nuevo título'}</button></div>`+Object.entries(C[g]).map(([id,it])=>`<section class="card arow"><div style="display:flex;gap:10px;align-items:center">${achBadgeSVG(g==='titles'?'🏷️':it.i,null,40)}<div style="flex:1"><b>${esc(it.n)}</b>${it.secret?' <span class="pill">secreta</span>':''}${it.from?` <span class="pill">temporal ${esc(it.from)} → ${esc(it.to)}</span>`:''}${achOn(it)?'':' <span class="pill">desactivada</span>'}<p class="tiny mut" style="margin:2px 0">${esc(metricTxt(it))} ≥ ${it.v} · ${holders((g==='badges'?'b:':'t:')+id)} con este reconocimiento</p></div><button class="btn sm" data-act="achEdit" data-arg="${g}:${esc(id)}">Editar</button></div></section>`).join('')}
+  if(at==='stats'){const rows=[];Object.entries(C.medals).forEach(([id,it])=>it.t.forEach((v,i)=>rows.push([it.n+' · '+ACH_TIERS[i].n,holders('m:'+id+':'+i)])));Object.entries(C.badges).forEach(([id,it])=>rows.push([(it.secret?'🔒 ':'')+it.n,holders('b:'+id)]));Object.entries(C.titles).forEach(([id,it])=>rows.push(['🏷️ '+it.n,holders('t:'+id)]));
+    const total=Object.values(A.got).reduce((a,g)=>a+Object.keys(g).length,0);
+    return T+`<div class="grid g3"><div class="card" style="text-align:center"><b class="gold-t" style="font-size:24px">${Ach.keys().length}</b><p class="small mut" style="margin:0">participantes</p></div><div class="card" style="text-align:center"><b class="gold-t" style="font-size:24px">${total}</b><p class="small mut" style="margin:0">reconocimientos otorgados</p></div><div class="card" style="text-align:center"><b class="gold-t" style="font-size:24px">${Object.values(A.rev).reduce((a,r)=>a+Object.keys(r).length,0)}</b><p class="small mut" style="margin:0">corregidos (retirados)</p></div></div>
+    <table class="tbl" style="margin-top:10px"><thead><tr><th>Reconocimiento</th><th>Participantes</th><th>%</th></tr></thead><tbody>${rows.map(([n,v])=>`<tr><td>${esc(n)}</td><td>${v}</td><td>${Math.round(v/N*100)}%</td></tr>`).join('')}</tbody></table>
+    <div class="row" style="margin-top:10px"><button class="btn sm" data-act="achResync">🔄 Volver a revisar a todos ahora</button>${Fb.cfg()?'<button class="btn sm" data-act="achPull">🏷️ Traer los títulos elegidos por los jugadores</button>':''}</div>`}
+  if(at==='review'){const ks=Ach.keys();const k=S.rk||ks[0];if(!k)return T+'<div class="empty">Todavía no hay participantes.</div>';const g=A.got[k]||{},rv=A.rev[k]||{};
+    return T+`<label class="small">Participante <select data-achrev>${ks.map(x=>`<option value="${esc(x)}"${x===k?' selected':''}>${esc(Ach.name(x))}</option>`).join('')}</select></label>
+    <p class="tiny mut">Para corregir un error, retira el reconocimiento indicando el motivo. Queda registrado en el historial y en la auditoría del Salón de la Fama, y se puede restituir.</p>
+    <table class="tbl"><thead><tr><th>Reconocimiento</th><th>Fecha</th><th></th></tr></thead><tbody>${Object.entries(g).map(([id,x])=>{const it=Ach.item(id);return`<tr><td>${esc(it?it.full:id)}${rv[id]?` <span class="pill">retirado: ${esc(rv[id].why)}</span>`:''}</td><td class="small">${achDate(x.at)}</td><td>${rv[id]?`<button class="btn sm" data-act="achRestore" data-arg="${esc(id)}">Restituir</button>`:`<button class="btn bad sm" data-act="achRevoke" data-arg="${esc(id)}">Retirar</button>`}</td></tr>`}).join('')||'<tr><td colspan="3" class="mut">Sin reconocimientos.</td></tr>'}</tbody></table>`}
+  const LBL={unlock:'Desbloqueo',revoke:'Retirado',restore:'Restituido',title:'Título elegido',edit:'Editado',create:'Creado',delete:'Eliminado'};
+  return T+`<table class="tbl"><thead><tr><th>Fecha</th><th>Quién</th><th>Acción</th><th>Detalle</th></tr></thead><tbody>${A.log.slice(-200).reverse().map(e=>{const it=e.k!=='admin'?Ach.item(e.id):null;return`<tr><td class="small">${new Date(e.at).toLocaleString('es')}</td><td class="small">${e.k==='admin'?'Administración':esc(Ach.name(e.k))}</td><td class="small">${LBL[e.a]||esc(e.a)}</td><td class="small">${esc(it?it.full:e.id)}${e.why?' · '+esc(e.why):''}</td></tr>`}).join('')||'<tr><td colspan="4" class="mut">Sin movimientos.</td></tr>'}</tbody></table>`}
+function achEditor(group,id,isNew){const A=achDB();const it=isNew?(group==='badges'?{n:'',i:'🏅',d:'',hint:'',m:'active',v:1}:{n:'',d:'',m:'active',v:1}):JSON.parse(JSON.stringify(A.cat[group][id]));const custom=isNew||!ACH_DEF[group][id];
+  const mopt=v=>Object.entries(ACH_METRICS).map(([k,M])=>`<option value="${k}"${k===v?' selected':''}>${esc(M.n)}</option>`).join('');
+  modal(`<h3 class="gold-t" style="margin-top:0">${isNew?'Nuevo':'Editar'} ${group==='medals'?'medalla':group==='badges'?'insignia':'título'}</h3>
+   <label class="small">Nombre <input id="aeN" maxlength="40" value="${esc(it.n)}"></label>
+   ${group!=='titles'?`<label class="small">Ícono (un emoji) <input id="aeI" maxlength="4" value="${esc(it.i||'')}"></label>`:''}
+   <label class="small">Descripción <input id="aeD" maxlength="140" value="${esc(it.d||'')}"></label>
+   ${group==='badges'?`<label class="small">Pista para conseguirla <input id="aeH" maxlength="100" value="${esc(it.hint||'')}"></label>`:''}
+   <label class="small">Requisito (se mide automáticamente) <select id="aeM">${mopt(it.m)}</select></label>
+   ${group==='medals'?`<div class="grid g4">${it.t.map((v,i)=>`<label class="small">${ACH_TIERS[i].n} <input type="number" min="1" id="aeT${i}" value="${v}"></label>`).join('')}</div>`:`<label class="small">Cantidad necesaria <input type="number" min="1" id="aeV" value="${it.v}"></label>`}
+   ${group==='badges'?`<label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="aeS"${it.secret?' checked':''}> Insignia secreta (se ve como «???» hasta conseguirla)</label>
+   <div class="grid g2"><label class="small">Temporal: desde <input type="date" id="aeF" value="${esc(it.from||'')}"></label><label class="small">hasta <input type="date" id="aeTo" value="${esc(it.to||'')}"></label></div><p class="tiny mut" style="margin:2px 0">Para un evento especial, elige el requisito «Actividades dentro del período» y las fechas.</p>`:''}
+   <label class="small" style="display:block;margin-top:6px"><input type="checkbox" id="aeOn"${achOn(it)?' checked':''}> Activo</label>
+   <p id="aeE" class="small" style="color:#ff8a8a"></p>
+   <div class="row" style="justify-content:flex-end">${!isNew&&custom?'<button class="btn bad sm" data-del>Eliminar</button>':''}<button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Guardar</button></div>`,(m,c)=>{
+   $('[data-x]',m).onclick=c;const del=$('[data-del]',m);if(del)del.onclick=()=>{c();ask('¿Eliminar «'+it.n+'»? Quienes lo tengan lo conservan en el historial, pero deja de mostrarse.',()=>{Ach.edit(group,id,it,'delete');toast('Eliminado.')},{danger:true})};
+   $('[data-ok]',m).onclick=()=>{const E=$('#aeE',m);const n=$('#aeN',m).value.trim();if(n.length<3){E.textContent='Escribe un nombre (3 letras o más).';return}
+     const o={...it,n,d:$('#aeD',m).value.trim(),m:$('#aeM',m).value,on:$('#aeOn',m).checked};if(group!=='titles')o.i=$('#aeI',m).value.trim()||'🏅';
+     if(group==='medals'){o.t=[0,1,2,3].map(i=>Math.max(1,parseInt($('#aeT'+i,m).value)||1));if(o.t.some((v,i)=>i&&v<=o.t[i-1])){E.textContent='Cada nivel debe pedir más que el anterior (Bronce < Plata < Oro < Diamante).';return}}
+     else{o.v=Math.max(1,parseInt($('#aeV',m).value)||1)}
+     if(group==='badges'){o.hint=$('#aeH',m).value.trim();o.secret=$('#aeS',m).checked;o.from=$('#aeF',m).value;o.to=$('#aeTo',m).value;if((o.from||o.to)&&!(o.from&&o.to&&o.from<=o.to)){E.textContent='Indica las dos fechas del período (la primera antes que la segunda).';return}if(o.m==='event'&&!o.from){E.textContent='Un evento especial necesita las fechas del período.';return}}
+     const nid=isNew?(n.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'').slice(0,16)||'x')+Math.random().toString(36).slice(2,5):id;c();Ach.edit(group,nid,o,isNew?'create':'edit');toast('Guardado. Se revisaron todos los participantes.')}})}
+/* ---------- Detalle de un reconocimiento ---------- */
+function achDetail(id){const S=UI.ach||{};let it,at=0,v=0,name='',k='';
+  if(PLAYER_ONLY&&S.pubDoc){const d=S.pubDoc;const me=Fame.root('u:'+dUid());const row=d.p.find(r=>r.k===me)||d.p.find(r=>r.k===S.pick);it=achItemPub(d,id,row);if(row){const u=row.u||{};at=(u[id.replace(/:/g,'_')]||0)*60000;v=(row.pr||{})[id.split(':').slice(0,2).join('_')]|0;name=row.n;k=row.k}}
+  else{k=S.k||achMyKey();it=Ach.item(id);const g=achDB().got[Fame.root(k)]||{};at=Ach.has(k,id)?g[id].at:0;v=Ach.earned(k).prog[id.split(':').slice(0,2).join(':')]|0;name=Ach.name(k)}
+  if(!it)return;const hid=it.secret&&!at;const goal=id.startsWith('m:')?(it.t||[])[it.tier]:it.v;
+  modal(`<div style="text-align:center">${achBadgeSVG(hid?'❔':it.i,id.startsWith('m:')?it.tier:null,96,!at)}<p class="small gold-t" style="margin:8px 0 0">${esc(it.kind||'')}</p><h3 class="gold-t" style="margin:4px 0">${hid?'Insignia secreta':esc(it.full)}</h3><p>${hid?'Se revela cuando la consigas.':esc(it.d||'')}</p>
+   ${at?`<p class="small">✅ Conseguido el <b>${achDate(at)}</b> · ${esc(name)}</p>`:`<p class="small">Progreso: <b>${Math.min(v,goal||0)} de ${goal||'?'}</b></p><div class="xpbar"><i style="width:${goal?Math.min(100,Math.round(v/goal*100)):0}%"></i></div><p class="small mut">💡 ${esc(it.hint||(hid?'???':it.d)||'')}</p>`}
+   ${!hid&&!PLAYER_ONLY?`<p class="tiny mut">Requisito: ${esc((ACH_METRICS[it.m]||{}).n||'')} ≥ ${goal}</p>`:''}${it.from?`<p class="tiny gold-t">Reconocimiento temporal: ${esc(it.from)} a ${esc(it.to)}</p>`:''}</div>
+   <div class="row" style="justify-content:center">${at&&!PLAYER_ONLY?'<button class="btn gold sm" data-sh>🖼 Compartir tarjeta</button>':''}<button class="btn sm" data-x>Cerrar</button></div>`,(m,c)=>{$('[data-x]',m).onclick=c;const sh=$('[data-sh]',m);if(sh)sh.onclick=()=>achCard(k,id)})}
+var ACT_ACH={achTab(a){UI.ach.tab=a;render()},achRk(a){UI.ach.r=a;render()},achAt(a){UI.ach.at=a;render()},achOpen(a){achDetail(a)},
+  achPick(a){UI.ach.pick=a;render()},achEdit(a){const[g,...r]=a.split(':');achEditor(g,r.join(':'),false)},achNew(g){achEditor(g,'',true)},
+  achResync(){const n=Ach.sync(true).length;toast(n?n+' reconocimientos nuevos registrados.':'Todo al día: no hay reconocimientos nuevos.');render()},
+  async achPull(){try{const n=await achPullTitles();toast(n?n+' títulos actualizados. Se publicarán con el Salón de la Fama.':'No hay títulos nuevos para validar.')}catch(e){toast('No se pudieron traer los títulos: '+(e.code||e.message||e))}},
+  achRevoke(id){const k=UI.ach.rk||Ach.keys()[0];modal(`<h3 class="gold-t" style="margin-top:0">Retirar reconocimiento</h3><p>${esc((Ach.item(id)||{}).full||id)} · ${esc(Ach.name(k))}</p><label class="small">Motivo (obligatorio, 10 letras o más) <input id="arW" maxlength="140"></label><p id="arE" class="small" style="color:#ff8a8a"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancelar</button><button class="btn bad" data-ok>Retirar</button></div>`,(m,c)=>{$('[data-x]',m).onclick=c;$('[data-ok]',m).onclick=()=>{const w=$('#arW',m).value.trim();if(w.length<10){$('#arE',m).textContent='Escribe el motivo (10 letras o más).';return}c();Ach.revoke(k,id,w);toast('Retirado y registrado.')}})},
+  achRestore(id){const k=UI.ach.rk||Ach.keys()[0];Ach.restore(k,id,'Restituido por el administrador');toast('Restituido.')}};
+/* Cambios en los selectores de la pantalla */
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;
+  if(t.matches('[data-achwho]')){UI.ach.k=t.value;render()}
+  else if(t.matches('[data-achrev]')){UI.ach.rk=t.value;render()}
+  else if(t.matches('[data-achtitle]')){const v=t.value;if(PLAYER_ONLY){Fb.achTitleSet(v).then(()=>{UI.ach.tSent=1;toast('Título enviado. Se mostrará cuando el conductor actualice el Salón de la Fama.');render()}).catch(er=>toast('No se pudo guardar: '+(er.code||er.message||er)))}else{const ok=Ach.setTitle(UI.ach.k||achMyKey(),v);toast(ok?'Título actualizado.':'Ese título todavía no está desbloqueado.')}}});
+document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matches('[data-achq]')){UI.ach.q=t.value;clearTimeout(UI.ach._q);UI.ach._q=setTimeout(()=>{const p=t.selectionStart;render();const n=$('#achQ');if(n){n.focus();try{n.setSelectionRange(p,p)}catch(x){}}},350)}});
+/* El título elegido aparece en el perfil del Salón de la Fama */
+{const _vp=V.profile;V.profile=()=>{let h=_vp();try{const k=Fame.root(UI.pkey||'');const s=achDB().sel[k];const c=Ach.collection(k);const tt=s&&Ach.has(k,'t:'+s)?(achDB().cat.titles[s]||{}).n:'';
+  const extra=`<p style="margin:2px 0 6px">${tt?`🏷️ <b class="gold-t">${esc(tt)}</b> · `:''}<button class="btn sm" data-act="achSee" data-arg="${esc(k)}">🏅 Colección ${c.pct}% (${c.have} de ${c.total})</button></p>`;const i=h.indexOf('</h1>');if(i>0)h=h.slice(0,i+5)+extra+h.slice(i+5)}catch(e){}return h}}
+setInterval(()=>{try{Ach.showPend()}catch(e){}},1500);
+ACT_ACH.achSee=k=>{UI.ach={tab:'col',k};(UI.screen='logros',render())};
 /* ===================== PARTICIPANTES ===================== */
 function addPlayer(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name){toast('Escribe un nombre.');return null}if(name.length>40){toast('Máximo 40 caracteres.');return null}
   if(db.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ya existe un participante con ese nombre.');return null}
@@ -4700,7 +5009,7 @@ const ACT={
   resetLib(){ask('¿Restaurar la biblioteca inicial? Se conservan las preguntas que creaste o importaste.',()=>{const mine=db.questions.filter(q=>q.custom);db.questions=[...mine,...seedQuestions()];commit();toast('Biblioteca restaurada.')},{okLbl:'Restaurar'})},
   wipe(){ask('¿Borrar TODOS los datos (preguntas propias, participantes, historial y partida)? No se puede deshacer.',()=>{db=freshDB();UI.setup=null;UI.screen='menu';commit();toast('Datos borrados.')},{okLbl:'Borrar todo',danger:true})}
 };
-Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,ACT_RM,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
+Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,ACT_RM,ACT_ACH,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
 document.addEventListener('click',e=>{Snd.resume();const g=e.target.closest('[data-go]');if(g){e.preventDefault();const k=g.dataset.go;if(k==='ruleta'){UI.setup=defSetup('ruleta');UI.screen='setup'}else{if(k==='setup'&&!UI.setup)UI.setup=defSetup();UI.screen=k}$$('.modal').forEach(m=>m.remove());render();scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a.dataset.arg)}});
 document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(!f)return;e.preventDefault();if(f==='aiSend'){aiSend(e.target.elements.q.value);return}if(f==='pjoin'){Snd.resume();return pJoin(e.target.elements.code.value,e.target.elements.name.value)}
@@ -4780,6 +5089,7 @@ function bootLive(){document.title='Pantalla LIVE – Desafío Bíblico';const r
 function boot(){if(IS_REMOTE){const qs=new URLSearchParams(location.search);const fb=qs.get('fb');if(fb&&!FIREBASE_CONFIG&&!db.settings.fbConfig){try{const c=parseFbConfig(JSON.parse(decodeURIComponent(escape(atob(fb)))));if(c)localStorage.setItem('dbfe_fbcfg',JSON.stringify(c))}catch(e){}}return bootRemote()}if(IS_LIVE)return bootLive();
   const qs=new URLSearchParams(location.search);const fb=qs.get('fb');if(fb&&!FIREBASE_CONFIG&&!db.settings.fbConfig){try{const c=parseFbConfig(JSON.parse(decodeURIComponent(escape(atob(fb)))));if(c)localStorage.setItem('dbfe_fbcfg',JSON.stringify(c))}catch(e){}}
   if(location.hash==='#edicion'){UI.screen='edicion';PLAYER_ONLY=true}
+  if(location.hash==='#logros'){UI.screen='logros';PLAYER_ONLY=true}
   if(location.hash==='#familia'){UI.screen='familia';PLAYER_ONLY=true}
   if(location.hash==='#accesibilidad'){UI.screen='access';PLAYER_ONLY=true}
   if(location.hash==='#asistente'){UI.screen='ai';PLAYER_ONLY=true}
