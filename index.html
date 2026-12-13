@@ -1422,8 +1422,8 @@ const Fb={ready:null,m:null,app:null,auth:null,fs:null,uid:null,off:0,
   init(){if(this.ready)return this.ready;const c=this.cfg();if(!c||!c.apiKey||!c.projectId)return Promise.reject(new Error('Falta la configuración de Firebase.'));
     this.ready=(async()=>{const B='https://www.gstatic.com/firebasejs/'+FBV+'/';const[a,au,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
       this.m={...a,...au,...f};this.app=(a.getApps().find(x=>x.name==='dbfe'))||a.initializeApp(c,'dbfe');this.auth=au.getAuth(this.app);this.fs=f.getFirestore(this.app);
-      await new Promise(r=>{const u=au.onAuthStateChanged(this.auth,()=>{u();r()})});
-      if(!this.auth.currentUser)await au.signInAnonymously(this.auth);this.uid=this.auth.currentUser.uid;return this})();
+      await Promise.race([new Promise(r=>{const u=au.onAuthStateChanged(this.auth,()=>{u();r()})}),new Promise(r=>setTimeout(r,8000))]);
+      if(!this.auth.currentUser)await Promise.race([au.signInAnonymously(this.auth),new Promise((_,j)=>setTimeout(()=>j(Object.assign(new Error('Firebase no respondió al iniciar la sesión (más de 15 segundos). Revisa la conexión a internet.'),{code:'timeout'})),15000))]);this.uid=this.auth.currentUser.uid;return this})();
     this.ready.catch(()=>{this.ready=null});return this.ready},
   async google(){await this.init();const m=this.m;const r=await m.signInWithPopup(this.auth,new m.GoogleAuthProvider());this.uid=r.user.uid;return r.user.email},
   who(){const u=this.auth&&this.auth.currentUser;return u?(u.isAnonymous?'anónimo':u.email):''},
@@ -4579,7 +4579,7 @@ const ACT={
   kick(id){const p=personOf(db.game,id);ask(`¿Retirar a «${p?p.name:'este jugador'}» de la sala? No podrá volver a entrar.`,()=>Sala.kick(id),{okLbl:'Retirar',danger:true})},
   fbSave(){const t=$('[data-fbtxt]');const c=parseFbConfig(t&&t.value);if(!c)return toast('No encontré apiKey, projectId y appId en lo que pegaste.');db.settings.fbConfig=c;try{localStorage.removeItem('dbfe_fbcfg')}catch(e){}Fb.ready=null;commit();toast('Configuración guardada. Si cambiaste de proyecto, recarga la página.')},
   fbClear(){ask('¿Quitar la configuración de Firebase de este equipo?',()=>{delete db.settings.fbConfig;commit()},{okLbl:'Quitar',danger:true})},
-  async fbTest(){const st=$('#fbst');st&&(st.textContent='Probando conexión…');try{await Fb.init();await Fb.m.getDoc(Fb.rRef('PRUEBA'));st&&(st.innerHTML='✅ Conectado al proyecto <b>'+esc(Fb.cfg().projectId)+'</b> · sesión '+esc(Fb.who())+'. Las reglas permiten leer salas.')}catch(e){st&&(st.textContent='❌ '+(e.code==='permission-denied'?'Conectó, pero las reglas no permiten leer: publica las reglas de seguridad.':e.code==='auth/operation-not-allowed'?'Activa el acceso Anónimo en Authentication.':(e.message||e)))}},
+  async fbTest(){const st=$('#fbst');st&&(st.textContent='Probando conexión…');try{await Fb.init();await Fb.m.getDoc(Fb.rRef('PRUEBA'));st&&(st.innerHTML='✅ Conectado al proyecto <b>'+esc(Fb.cfg().projectId)+'</b> · sesión '+esc(Fb.who())+'. Las reglas permiten leer salas.')}catch(e){st&&(st.textContent='❌ '+(e.code==='permission-denied'?'Conectó, pero las reglas no permiten leer: publica las reglas de seguridad.':e.code==='auth/operation-not-allowed'?'Activa el acceso Anónimo en Authentication.':((e.code?e.code+' · ':'')+(e.message||e))))}},
   async fbGoogle(){try{const em=await Fb.google();toast('Sesión iniciada: '+em);render()}catch(e){toast('No se pudo iniciar sesión: '+(e.message||e))}},
   rules(){textOut('Reglas de seguridad de Firestore','firestore.rules',fullRules(),'text/plain')},
   pSel(i){const r=P.room;if(!r||!r.q||!r.q.open||P.sent[r.q.qn]!==undefined)return;P.sel=+i;renderPlayer()},pSend,pLeave,pProg:()=>pProgress(),
