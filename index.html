@@ -1422,7 +1422,7 @@ const Fb={ready:null,m:null,app:null,auth:null,fs:null,uid:null,off:0,
   cfg(){if(FIREBASE_CONFIG)return FIREBASE_CONFIG;if(db.settings.fbConfig)return db.settings.fbConfig;try{return JSON.parse(localStorage.getItem('dbfe_fbcfg')||'null')}catch(e){return null}},
   init(){if(this.ready)return this.ready;const c=this.cfg();if(!c||!c.apiKey||!c.projectId)return Promise.reject(new Error('Falta la configuración de Firebase.'));
     this.ready=(async()=>{const B='https://www.gstatic.com/firebasejs/'+FBV+'/';const[a,au,f]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
-      this.m={...a,...au,...f};this.app=(a.getApps().find(x=>x.name==='dbfe'))||a.initializeApp(c,'dbfe');this.auth=au.getAuth(this.app);this.fs=f.getFirestore(this.app);
+      this.m={...a,...au,...f};this.app=(a.getApps().find(x=>x.name==='dbfe'))||a.initializeApp(c,'dbfe');this.auth=au.getAuth(this.app);this.fs=(()=>{if(typeof IS_APK!=='undefined'&&IS_APK&&f.initializeFirestore){try{return f.initializeFirestore(this.app,{experimentalForceLongPolling:true})}catch(e){}}return f.getFirestore(this.app)})();
       await Promise.race([new Promise(r=>{const u=au.onAuthStateChanged(this.auth,()=>{u();r()})}),new Promise(r=>setTimeout(r,8000))]);
       if(!this.auth.currentUser)await Promise.race([au.signInAnonymously(this.auth),new Promise((_,j)=>setTimeout(()=>j(Object.assign(new Error('Firebase no respondió al iniciar la sesión (más de 15 segundos). Revisa la conexión a internet.'),{code:'timeout'})),15000))]);this.uid=this.auth.currentUser.uid;return this})();
     this.ready.catch(()=>{this.ready=null});return this.ready},
@@ -4499,7 +4499,7 @@ const Remote={t:0,timer:null,last:'',err:'',ok:0,
   push(){if(!this.on()||PLAYER_ONLY||IS_LIVE||IS_REMOTE)return;clearTimeout(this.timer);const wait=Math.max(0,300-(Date.now()-this.t));this.timer=setTimeout(()=>this.send(),wait)},
   async send(){this.t=Date.now();const S=rmClean(liveState.cache||liveState());const j=JSON.stringify(S);if(j===this.last)return;
     try{await Fb.init();const m=Fb.m;await m.setDoc(m.doc(Fb.fs,'live_remote',db.settings.remote),{owner:Fb.uid,j,cl:Date.now(),srv:m.serverTimestamp()});this.last=j;this.ok=Date.now();this.err='';paintRmStatus()}
-    catch(e){this.err=(e.code==='permission-denied'?(db.settings.remotePin?'Ese PIN ya lo usa otro equipo (o faltan publicar las reglas). Elige otro PIN.':'Las reglas no lo permiten: vuelve a publicar firestore.rules.'):(e.code?e.code+' · ':'')+(e.message||e));paintRmStatus()}},
+    catch(e){clearTimeout(this.retry);this.retry=setTimeout(()=>{this.last='';this.send()},4000);this.err=(e.code==='permission-denied'?(db.settings.remotePin?'Ese PIN ya lo usa otro equipo (o faltan publicar las reglas). Elige otro PIN.':'Las reglas no lo permiten: vuelve a publicar firestore.rules.'):(e.code?e.code+' · ':'')+(e.message||e));paintRmStatus()}},
   async setPin(pin){const old=db.settings.remote;if(old&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',old))}catch(e){}db.settings.remotePin=pin;db.settings.remote=await rmPinId(pin);this.last='';this.ok=0;this.err='';commit();await this.send()},
   start(){if(!db.settings.remote)db.settings.remote=rmCode();this.last='';commit();this.send()},
   async stop(){const c=db.settings.remote;delete db.settings.remote;delete db.settings.remotePin;commit();if(c&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',c))}catch(e){}},
@@ -4522,6 +4522,7 @@ const Remote={t:0,timer:null,last:'',err:'',ok:0,
       const sb=$('[data-s]',m);if(sb)sb.onclick=()=>{c();Remote.stop().then(()=>toast('Pantalla remota desactivada.'))};
       $('[data-x]',m).onclick=c;if(!pin)setTimeout(()=>inp.focus(),50)})}
 };
+setInterval(()=>{if(Remote.on()&&!PLAYER_ONLY&&!IS_REMOTE&&Date.now()-Remote.t>15000){Remote.last='';Remote.send()}},5000);
 function paintRmStatus(){const el=$('#rmSt');if(!el)return;if(!db.settings.remote){el.innerHTML='';return}el.innerHTML=Remote.err?'❌ '+esc(Remote.err):Remote.ok?'✅ Enviando la pantalla en vivo.':'⏳ Conectando…'}
 /* Cada vez que cambia la pantalla LIVE, también se envía al otro celular */
 {const _pub=pub;pub=function(){_pub();Remote.push()}}
@@ -4537,11 +4538,16 @@ function bootRemote(){document.title='Pantalla LIVE remota – Desafío Bíblico
   addEventListener('resize',()=>{if(S){LIVEEL._sig=null;paintLive(LIVEEL,S)}});
   (function f(){if(S)tickLive(LIVEEL,S);requestAnimationFrame(f)})();
   if(!Fb.cfg()){msg.textContent='Este enlace no trae la configuración de Firebase. Pide al conductor que lo copie otra vez desde «Pantalla LIVE → Otro celular».';return}
-  Fb.init().then(()=>{const m=Fb.m;m.onSnapshot(m.doc(Fb.fs,'live_remote',code),snap=>{
+  let lastCl=0,lastRx=0;
+  Fb.init().then(()=>{const m=Fb.m;const ref=m.doc(Fb.fs,'live_remote',code);
+    /* Respaldo: si no llegan cambios en vivo (algunas redes o celulares los bloquean), se consulta cada 2 segundos */
+    setInterval(()=>{if(Date.now()-lastRx<3000||document.hidden)return;(m.getDocFromServer||m.getDoc)(ref).then(x=>onSnap(x,true)).catch(()=>{})},1500);
+    const onSnap=(snap,poll)=>{if(!poll)lastRx=Date.now();
     if(!snap.exists()){S=null;LIVEEL.innerHTML='';msg.style.display='';msg.textContent='Todavía no hay pantalla con ese PIN. Revisa que el conductor la haya activado con el mismo PIN (LIVE → En otro celular). Toca la pantalla y «Salir» para cambiar el PIN.';return}
-    const v=snap.data(),fc=!!(snap.metadata&&snap.metadata.fromCache);if(fc&&!S)return;let s;try{s=JSON.parse(v.j)}catch(e){return}
+    const v=snap.data(),fc=!!(snap.metadata&&snap.metadata.fromCache);if(fc&&!S)return;if(v.cl&&v.cl===lastCl&&S)return;let s;try{s=JSON.parse(v.j)}catch(e){return}lastCl=v.cl||0;
     if(!fc&&v.cl){ds.push(Date.now()-v.cl);if(ds.length>12)ds.shift();d=Math.min(...ds)}
-    msg.style.display='none';apply(rmShift(s,d||0),true)},e=>{msg.style.display='';msg.textContent='❌ No se pudo conectar: '+(e.code==='permission-denied'?'las reglas de Firebase no lo permiten (el conductor debe publicar firestore.rules actualizado).':(e.code||e.message||e))})})
+    msg.style.display='none';apply(rmShift(s,d||0),true)};
+    m.onSnapshot(ref,onSnap,e=>{msg.style.display='';msg.textContent='❌ No se pudo conectar: '+(e.code==='permission-denied'?'las reglas de Firebase no lo permiten (el conductor debe publicar firestore.rules actualizado).':(e.code||e.message||e))})})
   .catch(e=>{msg.textContent='❌ No se pudo conectar con Firebase: '+((e.code?e.code+' · ':'')+(e.message||e))})}
 
 /* ---------- Pantalla para conectar este equipo como pantalla remota (con PIN) ---------- */
