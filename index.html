@@ -40,6 +40,19 @@ button,input,select,textarea{font:inherit;color:inherit}
 @keyframes achIn{0%{transform:scale(.2) rotate(-25deg);opacity:0}100%{transform:none;opacity:1}}
 @keyframes achSpin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.achpop .achic,.achray{animation:none}}
+
+/* ===== AVENTURA BÍBLICA (etapa 14) ===== */
+.advhero .advbar{max-width:520px}.advguide{font-size:54px;filter:drop-shadow(0 6px 14px rgba(0,0,0,.5))}
+.advwrap{max-width:520px;margin:10px auto}.advmap{width:100%;height:auto;display:block;border-radius:18px;border:1px solid #2a3a78}
+.advnode{cursor:pointer;transition:transform .2s}.advnode:focus{outline:none}.advnode:focus circle,.advnode:hover circle{stroke:#fff;stroke-width:5}
+.advnode.lock{cursor:not-allowed}.advnode.lock text{opacity:.7}
+.advst{color:#f6d77b;letter-spacing:2px}.advst i{color:#3a4670;font-style:normal}
+.advmis{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px;margin-top:12px}
+.advord{list-style:decimal;padding-left:24px}.advord li{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 10px;margin:6px 0;border-radius:12px;border:1px solid #2a3a78;background:#0f1a44}
+.advord li.ok{border-color:#3ecf8e}.advord li.bad{border-color:#ff6b6b}
+.advclues li{margin:6px 0;font-size:1.05em}.advrec{font-size:1.15em;line-height:2.2}
+.advblank{display:inline-block;width:auto;min-width:130px;margin:0 4px;padding:4px 8px}.advblank.ok{border-color:#3ecf8e}.advblank.bad{border-color:#ff6b6b}
+.eopt.ok{border-color:#3ecf8e!important;background:rgba(62,207,142,.15)}.eopt.bad{border-color:#ff6b6b!important;background:rgba(255,107,107,.12)}
 </style>
 </head>
 <body>
@@ -1175,7 +1188,7 @@ function shell(title,body,back='menu'){return`<header class="top"><button class=
 const V={};
 V.welcome=()=>`<section class="welcome"><div class="rays"></div><div style="position:relative"><div class="logo shine" style="margin:0 auto">${LOGO}</div><h1>Desafío Bíblico</h1><h2>Unidos en Fe</h2><p>«Bienvenidos a Desafío Bíblico – Unidos en Fe. ¡Aprendamos jugando y creciendo en la Palabra de Dios!»</p><button class="btn gold" style="min-height:58px;padding:14px 34px;font-size:19px" data-act="enter">Comenzar</button></div></section>`;
 V.menu=()=>{const g=db.game,active=g&&g.phase!=='finished';
-  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['logros','trophy','Logros y Mi colección','Medallas, insignias, títulos y rankings'],['remota','tv','Ver pantalla remota','Este equipo muestra el LIVE con un PIN'] ,['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
+  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['aventura','book','Aventura Bíblica','Mapa, misiones y estrellas del AT y NT'],['logros','trophy','Logros y Mi colección','Medallas, insignias, títulos y rankings'],['remota','tv','Ver pantalla remota','Este equipo muestra el LIVE con un PIN'] ,['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
   return`<main class="wrap"><div class="hero"><div class="logo">${LOGO}</div><div><h1>Desafío Bíblico – Unidos en Fe</h1><p class="mut" style="margin:6px 0 0">Programa de concursos bíblicos para TikTok LIVE · Reina-Valera 1960</p></div></div>
   ${active?`<div class="banner"><span>Hay una partida guardada: <b>${esc(DYNM[g.dyn].name)}</b>, pregunta ${g.idx+1} de ${g.slots.length}.</span><button class="btn gold sm" data-go="game">Continuar</button></div>`:''}
   ${Store.ok?'':`<div class="banner">El navegador bloquea el guardado local: la app funciona, pero no recordará los datos al cerrar.</div>`}
@@ -1357,7 +1370,7 @@ V.help=()=>shell('Ayuda y publicación',`<div class="grid g2"><section class="ca
  <section class="card"><h3 class="gold-t">Publicarla gratis en internet</h3><ol class="small"><li>Descarga el archivo <b>index.html</b>.</li><li>Para probar localmente: ábrelo con doble clic en Chrome o Edge.</li><li>GitHub Pages: crea un repositorio, sube index.html, entra a Settings → Pages, elige la rama «main» y guarda. En un minuto tendrás una dirección del tipo usuario.github.io/repositorio.</li><li>Alternativa: arrastra la carpeta a app.netlify.com/drop.</li></ol>
  <h3 class="gold-t">Texto bíblico</h3><p class="small">Referencias y citas breves de la Reina-Valera 1960 © Sociedades Bíblicas en América Latina, © renovado 1988 Sociedades Bíblicas Unidas. Las preguntas son originales. Para reproducir grandes porciones del texto se requiere permiso de SBU.</p></section></div>`);
 
-const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access','remota','logros'];
+const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access','remota','logros','aventura'];
 function pinHash(p){let h=2166136261;for(const ch of String(p)+'|dbfe'){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function unlocked(){if(!db.settings.pin)return true;try{return sessionStorage.getItem('dbfe_unlock')===db.settings.pin}catch(e){return UI.unlocked===db.settings.pin}}
 V.lock=()=>`<section class="pw"><div class="logo" style="width:110px;margin:20px auto 6px">${LOGO}</div><h1 class="cz gold-t" style="text-align:center;font-size:26px">Panel del conductor</h1><p class="mut" style="text-align:center">Este panel está protegido. Solo el conductor autorizado puede controlar partidas y campeonatos.</p>
@@ -1592,7 +1605,7 @@ function renderPlayer(){const app=$('#app');if(!app)return;let h='';const r=P.ro
     <form class="card grid" data-form="pjoin"><label class="f">Tu nombre o apodo<input type="text" name="name" maxlength="30" value="${esc(s.name||pName())}" autocomplete="nickname"></label><label class="f">Código de sala<input type="text" name="code" maxlength="6" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px;text-align:center" autocomplete="off"></label>
     ${P.err?`<p role="alert" style="color:var(--bad);margin:0">${esc(P.err)}</p>`:''}<button class="btn gold" style="min-height:54px;font-size:18px" ${P.busy?'disabled':''}>${P.busy?'Entrando…':'Entrar a la sala'}</button></form>
     <p class="small mut" style="text-align:center">${Sala.kind()==='firebase'?'Conexión en línea activa.':'Sin conexión en línea configurada: solo funcionan salas de prueba en este mismo navegador.'}</p>
-    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn gold" data-go="logros">🏅 Mi colección</button><button class="btn" data-go="remota">📺 Ver pantalla remota</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn gold" data-go="aventura">🗺️ Aventura Bíblica</button><button class="btn gold" data-go="logros">🏅 Mi colección</button><button class="btn" data-go="remota">📺 Ver pantalla remota</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
     app.innerHTML=h;return}
   if(r.banned&&r.banned[P.be.uid]){app.innerHTML=`<section class="pw"><div class="card" style="text-align:center"><h2 class="gold-t">Fuiste retirado de la sala</h2><p>El conductor quitó tu participación.</p><button class="btn" data-act="pLeave">Salir</button></div></section>`;return}
   const q=r.q||{},rv=r.reveal&&r.reveal.qn===q.qn?r.reveal:null,sent=P.sent[q.qn],me=r.rank&&r.rank[P.be.uid];let body='';
@@ -2146,7 +2159,7 @@ V.famePublic=()=>{const d=UI.fameDoc;const back=`<button class="btn ghost" data-
    ${v==='mes'&&d.leaders?`<div class="card small">${Object.entries(d.leaders).filter(([,n])=>n).map(([b,n])=>`${BADGES[b].i} ${BADGES[b].n}: <b>${esc(n)}</b>`).join('<br>')}</div>`:''}</section>`};
 function fameLive(v){const L=v==='general'?Fame.general():Fame.month();return{mode:'fame',dynName:v==='general'?'Ranking general':'Campeonato mensual',fameTitle:v==='general'?'Ranking general':ymLabel(ym()),scores:L.slice(0,10).map(a=>({n:Fame.disp(a),av:db.fame.opt.initials?'':a.avatar,p:a.pts}))}}
 
-function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+'\n'+REMOTE_RULES+'\n'+ACH_RULES+RULES.slice(i)}
+function fullRules(){const i=RULES.lastIndexOf('\n  }\n}');return RULES.slice(0,i)+'\n'+FAME_RULES+'\n'+DAILY_RULES+'\n'+WEEKLY_RULES+'\n'+ACADEMY_RULES+'\n'+INTL_RULES+'\n'+EDITION_RULES+'\n'+REMOTE_RULES+'\n'+ACH_RULES+'\n'+ADV_RULES+RULES.slice(i)}
 var ACT_F={
   fameTab(t){UI.fameTab=t;render()},famePub(t){UI.famePubTab=t;render()},
   fameProfile(k){UI.pkey=Fame.root(k);UI.screen='profile';render();scrollTo(0,0)},
@@ -4869,6 +4882,476 @@ document.addEventListener('input',e=>{const t=e.target;if(t&&t.matches&&t.matche
   const extra=`<p style="margin:2px 0 6px">${tt?`🏷️ <b class="gold-t">${esc(tt)}</b> · `:''}<button class="btn sm" data-act="achSee" data-arg="${esc(k)}">🏅 Colección ${c.pct}% (${c.have} de ${c.total})</button></p>`;const i=h.indexOf('</h1>');if(i>0)h=h.slice(0,i+5)+extra+h.slice(i+5)}catch(e){}return h}}
 setInterval(()=>{try{Ach.showPend()}catch(e){}},1500);
 ACT_ACH.achSee=k=>{UI.ach={tab:'col',k};(UI.screen='logros',render())};
+/* =====================================================================
+   ETAPA 14 · AVENTURA BÍBLICA — contenido
+   Narraciones escritas por la app (no son texto bíblico). Las referencias
+   son de la RVR1960 y se validan con el mismo validador de las etapas 11-12.
+   Los guías son personajes narrativos: no se les atribuyen dichos.
+   ===================================================================== */
+const ADV_CHARS={
+  narrador:{n:'Narrador',ic:'📜',d:'Voz de la app que acompaña el recorrido. Lo que dice es una narración, no texto bíblico.'},
+  noe:{n:'Noé',ic:'🚢',d:'Hombre justo que construyó el arca por mandato de Dios (Génesis 6–9).'},
+  abraham:{n:'Abraham',ic:'⭐',d:'Padre de la fe; creyó la promesa de Dios (Génesis 12–25).'},
+  jose:{n:'José',ic:'🌾',d:'Hijo de Jacob, vendido por sus hermanos y gobernador de Egipto (Génesis 37–50).'},
+  moises:{n:'Moisés',ic:'🔥',d:'Libertador y legislador de Israel (Éxodo – Deuteronomio).'},
+  josue:{n:'Josué',ic:'🛡️',d:'Sucesor de Moisés; guió a Israel a la tierra prometida (Josué).'},
+  david:{n:'David',ic:'🪨',d:'Pastor, salmista y rey de Israel (1 Samuel 16 – 1 Reyes 2).'},
+  daniel:{n:'Daniel',ic:'🦁',d:'Profeta fiel en Babilonia (Daniel).'},
+  ester:{n:'Ester',ic:'👑',d:'Reina en Persia que intercedió por su pueblo (Ester).'},
+  maria:{n:'María',ic:'🕊️',d:'Madre de Jesús (Lucas 1–2).'},
+  pedro:{n:'Pedro',ic:'🎣',d:'Pescador y apóstol de Jesús (Evangelios y Hechos 1–12).'},
+  pablo:{n:'Pablo',ic:'⛵',d:'Apóstol a los gentiles y autor de cartas (Hechos 9–28).'},
+  jesus:{n:'Jesús',ic:'✝️',d:'El Hijo de Dios, centro de los Evangelios. En la aventura no se le atribuyen frases: solo se narra lo que registran las Escrituras.'}
+};
+/* q: [pregunta, [4 opciones], índice correcto, referencia, explicación]
+   ord: acontecimientos en el orden correcto · rid: acertijo con pistas · rec: reconstrucción ({0},{1} = espacios) */
+const ADV_CH=[
+ {id:'creacion',p:'AT',n:'La creación',ic:'🌍',g:'narrador',bk:['Génesis'],refs:'Génesis 1:1-31; 2:1-25',
+  intro:'En el principio Dios creó los cielos y la tierra. En seis días formó la luz, el firmamento, la tierra seca y las plantas, los astros, los peces y las aves, los animales y, por último, al ser humano. El séptimo día reposó.',
+  ctx:'Génesis 1 y 2 presentan a Dios como Creador de todo lo que existe.',teach:'Todo lo que existe tiene su origen en Dios, y el ser humano fue creado a su imagen.',
+  q:[['¿Qué creó Dios el primer día?',['La luz','El sol','Los peces','El ser humano'],0,'Génesis 1:3-5','El primer día Dios dijo que fuera la luz y la separó de las tinieblas.'],
+     ['¿En qué día creó Dios al ser humano?',['El sexto','El cuarto','El primero','El séptimo'],0,'Génesis 1:26-31','El ser humano fue creado el sexto día, a imagen de Dios.'],
+     ['¿Qué hizo Dios el séptimo día?',['Reposó','Creó las aves','Separó las aguas','Plantó el huerto'],0,'Génesis 2:2-3','Dios reposó el séptimo día y lo bendijo.'],
+     ['¿Cómo se llamaba el huerto donde Dios puso al hombre?',['Edén','Getsemaní','Sarón','Galaad'],0,'Génesis 2:8','Dios plantó un huerto en Edén y puso allí al hombre.']],
+  ord:{it:['La luz (día 1)','El firmamento (día 2)','La tierra seca y las plantas (día 3)','El sol, la luna y las estrellas (día 4)'],ref:'Génesis 1:3-19'},
+  rid:{c:['Fui formado del polvo de la tierra.','Dios sopló en mi nariz aliento de vida.','Puse nombre a todos los animales.'],o:['Adán','Noé','Abel','Set'],a:0,ref:'Génesis 2:7'},
+  rec:{t:'Dios formó al hombre del {0} de la tierra y a la mujer de una {1} del hombre.',w:['polvo','costilla'],x:['agua','mano'],ref:'Génesis 2:7; 2:21-22'}},
+ {id:'noe',p:'AT',n:'Noé y el arca',ic:'🚢',g:'noe',bk:['Génesis'],refs:'Génesis 6:1-22; 7:1-24; 8:1-22; 9:1-17',
+  intro:'La tierra se había llenado de violencia, pero Noé halló gracia ante los ojos de Dios. Dios le mandó construir un arca para salvar a su familia y a los animales del diluvio. Después, puso el arco iris como señal de su pacto.',
+  ctx:'El relato del diluvio ocupa Génesis 6 a 9.',teach:'Dios cuida a quienes le obedecen y cumple sus promesas.',
+  q:[['¿De qué madera mandó Dios hacer el arca?',['Gofer','Cedro','Acacia','Olivo'],0,'Génesis 6:14','Dios indicó a Noé que hiciera el arca de madera de gofer.'],
+     ['¿Cuántos días y noches llovió sobre la tierra?',['Cuarenta','Siete','Ciento cincuenta','Doce'],0,'Génesis 7:12','Hubo lluvia sobre la tierra cuarenta días y cuarenta noches.'],
+     ['¿Qué ave volvió al arca con una hoja de olivo en el pico?',['La paloma','El cuervo','El águila','La golondrina'],0,'Génesis 8:11','La paloma volvió con una hoja de olivo: las aguas habían bajado.'],
+     ['¿Cuál fue la señal del pacto de Dios con Noé?',['El arco iris','Una estrella','Una columna de fuego','Un altar'],0,'Génesis 9:13','Dios puso su arco en las nubes como señal del pacto.']],
+  ord:{it:['Dios manda construir el arca','Noé entra al arca con su familia y los animales','Llueve cuarenta días y cuarenta noches','El arca reposa sobre los montes de Ararat'],ref:'Génesis 6:14; 7:7-12; 8:4'},
+  rid:{c:['Fui uno de los tres hijos de Noé.','Entré al arca con mi familia.','Mi nombre empieza con S.'],o:['Sem','Set','Saúl','Samuel'],a:0,ref:'Génesis 6:10'},
+  rec:{t:'Noé envió primero un {0} y luego una {1}, que volvió con una hoja de olivo.',w:['cuervo','paloma'],x:['águila','gaviota'],ref:'Génesis 8:7-11'}},
+ {id:'abraham',p:'AT',n:'Abraham',ic:'⭐',g:'abraham',bk:['Génesis'],refs:'Génesis 12:1-9; 15:1-6; 17:1-8; 21:1-7; 22:1-19',
+  intro:'Dios llamó a Abram para que saliera de su tierra hacia la tierra que Él le mostraría, y le prometió hacer de él una gran nación. Abram creyó a Dios, y Dios cambió su nombre a Abraham.',
+  ctx:'La historia de Abraham va de Génesis 12 a 25.',teach:'La fe confía en las promesas de Dios aunque todavía no se vean cumplidas.',
+  q:[['¿De qué ciudad salió la familia de Abram?',['Ur de los caldeos','Nínive','Jericó','Babilonia'],0,'Génesis 11:31','Taré salió con Abram de Ur de los caldeos.'],
+     ['¿Cómo se llamaba la esposa de Abraham?',['Sara','Rebeca','Raquel','Lea'],0,'Génesis 17:15','Dios cambió el nombre de Sarai a Sara.'],
+     ['¿Qué edad tenía Abraham cuando nació Isaac?',['Cien años','Setenta y cinco años','Cincuenta años','Ciento veinte años'],0,'Génesis 21:5','Abraham tenía cien años cuando nació Isaac.'],
+     ['¿En qué tierra estaba el monte donde Abraham iba a ofrecer a Isaac?',['Moriah','Egipto','Madián','Edom'],0,'Génesis 22:2','Dios envió a Abraham a la tierra de Moriah.']],
+  ord:{it:['Dios llama a Abram a salir de su tierra','Dios le cambia el nombre a Abraham','Nace Isaac','Dios prueba a Abraham en Moriah'],ref:'Génesis 12:1; 17:5; 21:2; 22:2'},
+  rid:{c:['Fui sobrino de Abraham.','Elegí vivir cerca de Sodoma.','Los ángeles me sacaron de la ciudad antes de su destrucción.'],o:['Lot','Labán','Isaac','Ismael'],a:0,ref:'Génesis 19:15-16'},
+  rec:{t:'Dios prometió a Abraham que su descendencia sería como las {0} del cielo y como la {1} a la orilla del mar.',w:['estrellas','arena'],x:['nubes','piedras'],ref:'Génesis 22:17'}},
+ {id:'isaac',p:'AT',n:'Isaac y Jacob',ic:'🪜',g:'jose',bk:['Génesis'],refs:'Génesis 24:1-67; 25:19-34; 28:10-22; 32:22-32',
+  intro:'Isaac, el hijo de la promesa, se casó con Rebeca. Sus hijos gemelos fueron Esaú y Jacob. Jacob recibió la bendición, huyó a casa de su tío Labán y, años después, Dios le cambió el nombre a Israel.',
+  ctx:'Jacob es padre de los doce patriarcas de las tribus de Israel.',teach:'Dios sigue obrando con personas imperfectas y transforma su vida.',
+  q:[['¿Con quién se casó Isaac?',['Rebeca','Raquel','Agar','Lea'],0,'Génesis 24:67','Isaac tomó a Rebeca por mujer y la amó.'],
+     ['¿Qué vendió Esaú a Jacob por un guiso?',['Su primogenitura','Sus ovejas','Su túnica','Su tierra'],0,'Génesis 25:33-34','Esaú menospreció su primogenitura y la vendió.'],
+     ['¿Qué vio Jacob en sueños en Bet-el?',['Una escalera que llegaba al cielo','Siete vacas','Una zarza ardiendo','Un carro de fuego'],0,'Génesis 28:12','Jacob vio una escalera por la que subían y descendían ángeles.'],
+     ['¿Qué nuevo nombre recibió Jacob?',['Israel','Abraham','Judá','Efraín'],0,'Génesis 32:28','Su nombre pasó a ser Israel.']],
+  ord:{it:['Nacen Esaú y Jacob','Esaú vende su primogenitura','Jacob sueña con una escalera en Bet-el','Jacob recibe el nombre de Israel'],ref:'Génesis 25:24-34; 28:12; 32:28'},
+  rid:{c:['Trabajé muchos años para casarme con la mujer que amaba.','Mi tío Labán me engañó.','Tuve doce hijos.'],o:['Jacob','Esaú','Isaac','José'],a:0,ref:'Génesis 29:20-25'},
+  rec:{t:'Jacob trabajó {0} años por Raquel, pero Labán le dio primero a su hija {1}.',w:['siete','Lea'],x:['doce','Rebeca'],ref:'Génesis 29:20-25'}},
+ {id:'jose',p:'AT',n:'José en Egipto',ic:'🌾',g:'jose',bk:['Génesis'],refs:'Génesis 37:1-36; 39:1-23; 41:1-57; 45:1-15; 50:15-21',
+  intro:'José era el hijo amado de Jacob. Sus hermanos, por envidia, lo vendieron y fue llevado a Egipto. Allí sufrió injusticias, pero Dios estaba con él: interpretó los sueños de Faraón y llegó a gobernar Egipto.',
+  ctx:'Por medio de José, la familia de Jacob se estableció en Egipto.',teach:'Dios puede transformar el mal en bien y usar el perdón para restaurar familias.',
+  q:[['¿Qué regalo especial le hizo Jacob a José?',['Una túnica de diversos colores','Un anillo de oro','Una espada','Un camello'],0,'Génesis 37:3','Israel amaba a José y le hizo una túnica de diversos colores.'],
+     ['¿Por cuántas piezas de plata vendieron a José?',['Veinte','Treinta','Cincuenta','Diez'],0,'Génesis 37:28','Lo vendieron a los ismaelitas por veinte piezas de plata.'],
+     ['¿Qué soñó Faraón?',['Siete vacas gordas y siete flacas','Una escalera al cielo','Una estatua de oro','Doce estrellas'],0,'Génesis 41:1-4','Faraón soñó con vacas gordas devoradas por vacas flacas.'],
+     ['¿Cuántos años de abundancia anunció José?',['Siete','Tres','Diez','Cuarenta'],0,'Génesis 41:29','Habría siete años de gran abundancia y luego siete de hambre.']],
+  ord:{it:['Los hermanos venden a José','José es puesto en la cárcel','José interpreta los sueños de Faraón','José se da a conocer a sus hermanos'],ref:'Génesis 37:28; 39:20; 41:25; 45:3'},
+  rid:{c:['Fui el hermano menor de José.','Mi madre fue Raquel.','La copa de José apareció en mi costal.'],o:['Benjamín','Rubén','Judá','Leví'],a:0,ref:'Génesis 44:12'},
+  rec:{t:'José dijo a sus hermanos que ellos pensaron {0} contra él, mas Dios lo encaminó a {1}.',w:['mal','bien'],x:['guerra','Egipto'],ref:'Génesis 50:20'}},
+ {id:'moises',p:'AT',n:'Moisés',ic:'🔥',g:'moises',bk:['Éxodo'],refs:'Éxodo 1:8-22; 2:1-25; 3:1-22; 4:10-17',
+  intro:'Cuando Faraón oprimía a los hebreos, la madre de Moisés lo escondió en una arquilla junto al río. La hija de Faraón lo crió. Años después, Dios lo llamó desde una zarza que ardía sin consumirse para libertar a su pueblo.',
+  ctx:'Israel vivía como esclavo en Egipto bajo un nuevo rey que no conocía a José.',teach:'Dios escucha el clamor de su pueblo y llama a personas comunes para cumplir su propósito.',
+  q:[['¿Dónde fue puesto el niño Moisés?',['En una arquilla de juncos junto al río','En una cueva','En el templo','En un pozo'],0,'Éxodo 2:3','Su madre lo puso en una arquilla de juncos en el carrizal a la orilla del río.'],
+     ['¿Quién encontró al niño Moisés?',['La hija de Faraón','Un pastor','Un sacerdote','Un soldado egipcio'],0,'Éxodo 2:5-6','La hija de Faraón vio la arquilla y tuvo compasión del niño.'],
+     ['¿Desde dónde habló Dios a Moisés en el monte Horeb?',['Desde una zarza que ardía','Desde una nube','Desde un río','Desde un árbol seco'],0,'Éxodo 3:2-4','La zarza ardía en fuego y no se consumía.'],
+     ['¿Quién acompañó a Moisés para hablar ante Faraón?',['Su hermano Aarón','Josué','Caleb','Jetro'],0,'Éxodo 4:14-16','Dios designó a Aarón para hablar por Moisés.']],
+  ord:{it:['Moisés es puesto en una arquilla junto al río','La hija de Faraón lo adopta','Moisés huye a Madián','Dios lo llama desde la zarza ardiente'],ref:'Éxodo 2:3-15; 3:2'},
+  rid:{c:['Fui suegro de Moisés.','Era sacerdote de Madián.','Aconsejé a Moisés que eligiera jueces para ayudarle.'],o:['Jetro','Aarón','Labán','Faraón'],a:0,ref:'Éxodo 18:17-22'},
+  rec:{t:'Dios pidió a Moisés que se quitara el {0}, porque estaba pisando tierra {1}.',w:['calzado','santa'],x:['manto','seca'],ref:'Éxodo 3:5'}},
+ {id:'exodo',p:'AT',n:'El éxodo',ic:'🌊',g:'moises',bk:['Éxodo'],refs:'Éxodo 7:14-25; 12:1-42; 13:17-22; 14:1-31; 15:1-21',
+  intro:'Faraón no quiso dejar ir al pueblo, y Dios envió plagas sobre Egipto. Después de la primera Pascua, Israel salió de Egipto, y Dios abrió el mar Rojo para que pasaran en seco.',
+  ctx:'La Pascua recuerda la liberación de Israel de la esclavitud en Egipto.',teach:'Dios libera a su pueblo y abre caminos donde no los hay.',
+  q:[['¿Qué ocurrió en la última plaga sobre Egipto?',['Murieron los primogénitos','Cayó granizo','Hubo tinieblas','Llegaron langostas'],0,'Éxodo 12:29-31','En la décima plaga murieron los primogénitos, y Faraón dejó ir al pueblo.'],
+     ['¿En qué se convirtieron las aguas del río en la primera plaga?',['En sangre','En hielo','En vino','En arena'],0,'Éxodo 7:20','Las aguas del río se convirtieron en sangre.'],
+     ['¿Qué debían poner las familias en los postes de las puertas en la Pascua?',['Sangre del cordero','Aceite','Agua','Ceniza'],0,'Éxodo 12:7','La sangre del cordero en los postes era la señal en las casas.'],
+     ['¿Qué hizo Dios con el mar Rojo?',['Lo dividió para que pasaran en seco','Lo secó durante un año','Lo convirtió en sangre','Lo cubrió de hielo'],0,'Éxodo 14:21-22','Las aguas fueron divididas e Israel pasó en seco.']],
+  ord:{it:['Las aguas del río se convierten en sangre','Se celebra la primera Pascua','Israel sale de Egipto','Israel cruza el mar Rojo'],ref:'Éxodo 7:20; 12:11; 12:41; 14:22'},
+  rid:{c:['Fui hermana de Moisés y Aarón.','Era profetisa.','Tomé un pandero y canté después de cruzar el mar.'],o:['María','Débora','Ana','Rut'],a:0,ref:'Éxodo 15:20'},
+  rec:{t:'Dios guiaba a su pueblo de día con una columna de {0} y de noche con una columna de {1}.',w:['nube','fuego'],x:['humo','luz'],ref:'Éxodo 13:21'}},
+ {id:'desierto',p:'AT',n:'El desierto',ic:'⛺',g:'josue',bk:['Éxodo','Números','Deuteronomio'],refs:'Éxodo 16:1-36; 20:1-17; 32:1-35; Números 13:1-33; 14:1-38',
+  intro:'En el desierto Dios alimentó a su pueblo con maná, le dio agua y entregó su ley en el monte Sinaí. Por su incredulidad, Israel anduvo cuarenta años por el desierto.',
+  ctx:'Entre Egipto y Canaán, Israel recibió la ley y aprendió a depender de Dios cada día.',teach:'Dios provee lo necesario cada día y pide confianza y obediencia.',
+  q:[['¿Con qué alimentó Dios a Israel en el desierto?',['Con maná','Con trigo de Egipto','Con dátiles','Con peces'],0,'Éxodo 16:15','El maná era el pan que Dios les dio para comer.'],
+     ['¿En qué monte recibió Moisés la ley de Dios?',['Sinaí','Carmelo','Sion','Nebo'],0,'Éxodo 19:20','Jehová descendió sobre el monte Sinaí y llamó a Moisés.'],
+     ['¿Qué ídolo hizo el pueblo mientras Moisés estaba en el monte?',['Un becerro de oro','Una serpiente de bronce','Una estatua de Baal','Un árbol sagrado'],0,'Éxodo 32:4','Aarón hizo un becerro de fundición con el oro del pueblo.'],
+     ['¿Cuántos años anduvo Israel por el desierto?',['Cuarenta','Siete','Veinte','Cien'],0,'Números 14:33','Por su incredulidad anduvieron cuarenta años en el desierto.']],
+  ord:{it:['Dios envía el maná','Moisés recibe la ley en el Sinaí','El pueblo hace un becerro de oro','Se envían doce espías a Canaán'],ref:'Éxodo 16:15; 19:20; 32:4; Números 13:2'},
+  rid:{c:['Fui uno de los doce espías.','Junto con Josué di un buen informe de la tierra.','Dios dijo que yo tenía otro espíritu y que entraría en la tierra.'],o:['Caleb','Aarón','Coré','Balaam'],a:0,ref:'Números 14:6-24'},
+  rec:{t:'Moisés levantó una {0} de bronce sobre un asta, y quien la miraba después de ser mordido, {1}.',w:['serpiente','vivía'],x:['paloma','moría'],ref:'Números 21:9'}},
+ {id:'canaan',p:'AT',n:'Canaán',ic:'🏰',g:'josue',bk:['Josué','Jueces'],refs:'Josué 1:1-9; 2:1-24; 3:1-17; 6:1-27; Jueces 7:1-25',
+  intro:'Después de la muerte de Moisés, Josué guió al pueblo. Cruzaron el Jordán y entraron en la tierra prometida. Los muros de Jericó cayeron cuando el pueblo obedeció a Dios.',
+  ctx:'Josué y Jueces cuentan la entrada en Canaán y los primeros tiempos en la tierra.',teach:'La obediencia a Dios trae victorias que no dependen de la fuerza humana.',
+  q:[['¿Qué río cruzó Israel para entrar en Canaán?',['El Jordán','El Nilo','El Éufrates','El Tigris'],0,'Josué 3:17','El pueblo pasó en seco por el Jordán.'],
+     ['¿Quién escondió a los espías en Jericó?',['Rahab','Débora','Rut','Jael'],0,'Josué 2:1-4','Rahab escondió a los espías en su casa.'],
+     ['¿Cuántas veces rodearon Jericó el séptimo día?',['Siete','Una','Tres','Doce'],0,'Josué 6:15','El séptimo día dieron siete vueltas a la ciudad.'],
+     ['¿Qué juez derrotó a los madianitas con trescientos hombres?',['Gedeón','Sansón','Jefté','Otoniel'],0,'Jueces 7:7','Dios salvó a Israel con los trescientos hombres de Gedeón.']],
+  ord:{it:['Josué envía espías a Jericó','Israel cruza el Jordán','Caen los muros de Jericó','Gedeón vence a Madián con trescientos hombres'],ref:'Josué 2:1; 3:17; 6:20; Jueces 7:22'},
+  rid:{c:['Fui juez de Israel y también profetisa.','Juzgaba al pueblo debajo de una palmera.','Acompañé a Barac a la batalla.'],o:['Débora','Rahab','Ana','Noemí'],a:0,ref:'Jueces 4:4-9'},
+  rec:{t:'Sansón perdió su fuerza cuando le cortaron el {0}; al final, Dios le dio fuerza para derribar el templo de los {1}.',w:['cabello','filisteos'],x:['manto','egipcios'],ref:'Jueces 16:19-30'}},
+ {id:'david',p:'AT',n:'David y Goliat',ic:'🪨',g:'david',bk:['1 Samuel','2 Samuel'],refs:'1 Samuel 16:1-13; 17:1-58; 18:1-4',
+  intro:'Dios envió al profeta Samuel a ungir a David, un joven pastor de Belén. Cuando el gigante Goliat desafiaba a Israel, David lo enfrentó confiando en el nombre del Señor.',
+  ctx:'Israel ya tenía rey, Saúl, cuando David fue ungido.',teach:'Dios mira el corazón, y la confianza en Él vence el miedo.',
+  q:[['¿Quién ungió a David como rey?',['Samuel','Natán','Elías','Saúl'],0,'1 Samuel 16:13','Samuel tomó el cuerno del aceite y ungió a David.'],
+     ['¿De qué ciudad era David?',['Belén','Jerusalén','Nazaret','Hebrón'],0,'1 Samuel 17:12','David era hijo de Isaí, efrateo de Belén de Judá.'],
+     ['¿Cuántas piedras lisas escogió David del arroyo?',['Cinco','Una','Tres','Siete'],0,'1 Samuel 17:40','Escogió cinco piedras lisas del arroyo.'],
+     ['¿De qué pueblo era Goliat?',['Filisteo','Egipcio','Amorreo','Asirio'],0,'1 Samuel 17:4','Goliat era un paladín del campamento de los filisteos.']],
+  ord:{it:['Samuel unge a David','David toca el arpa para Saúl','David vence a Goliat','David llega a ser rey'],ref:'1 Samuel 16:13-23; 17:50; 2 Samuel 5:3'},
+  rid:{c:['Fui hijo del rey Saúl.','Hice un pacto de amistad con David.','Le entregué mi manto y mi espada.'],o:['Jonatán','Absalón','Abner','Joab'],a:0,ref:'1 Samuel 18:3-4'},
+  rec:{t:'David enfrentó a Goliat en el nombre de {0} y lo derribó con una {1} y su honda.',w:['Jehová','piedra'],x:['Saúl','espada'],ref:'1 Samuel 17:45-50'}},
+ {id:'reyes',p:'AT',n:'Los reyes',ic:'👑',g:'david',bk:['1 Reyes','2 Reyes'],refs:'1 Reyes 3:1-15; 6:1-14; 12:1-20; 18:17-40; 2 Reyes 2:1-12',
+  intro:'Salomón, hijo de David, pidió a Dios sabiduría y construyó el templo en Jerusalén. Después el reino se dividió, y Dios envió profetas como Elías para llamar al pueblo a volver a Él.',
+  ctx:'Después de Salomón, el reino quedó dividido en Israel (norte) y Judá (sur).',teach:'La verdadera sabiduría viene de Dios, y Él llama a su pueblo a serle fiel.',
+  q:[['¿Qué le pidió Salomón a Dios?',['Sabiduría para gobernar','Riquezas','Larga vida','Victoria sobre sus enemigos'],0,'1 Reyes 3:9','Salomón pidió un corazón entendido para juzgar al pueblo.'],
+     ['¿Quién construyó el templo de Jerusalén?',['Salomón','David','Saúl','Ezequías'],0,'1 Reyes 6:14','Salomón labró la casa y la terminó.'],
+     ['¿En qué monte desafió Elías a los profetas de Baal?',['Carmelo','Sinaí','Sion','Tabor'],0,'1 Reyes 18:19-20','Elías reunió a Israel y a los profetas de Baal en el monte Carmelo.'],
+     ['¿Cómo subió Elías al cielo?',['En un torbellino','Por una escalera','Sobre una nube','En un barco'],0,'2 Reyes 2:11','Elías subió al cielo en un torbellino.']],
+  ord:{it:['David reina sobre Israel','Salomón construye el templo','El reino se divide','Elías desafía a los profetas de Baal'],ref:'2 Samuel 5:4; 1 Reyes 6:14; 12:19; 18:20'},
+  rid:{c:['Fui una reina que viajó desde lejos.','Quise probar a Salomón con preguntas difíciles.','Me asombré de su sabiduría.'],o:['La reina de Sabá','Jezabel','Ester','Betsabé'],a:0,ref:'1 Reyes 10:1-7'},
+  rec:{t:'Junto al arroyo de Querit, Dios alimentó a Elías por medio de los {0}, que le traían pan y {1}.',w:['cuervos','carne'],x:['ángeles','miel'],ref:'1 Reyes 17:4-6'}},
+ {id:'profetas',p:'AT',n:'Los profetas',ic:'📜',g:'daniel',g2:'ester',bk:['Isaías','Jeremías','Daniel','Jonás','Ester'],refs:'Jonás 1:1-17; 3:1-10; Isaías 7:14; Daniel 3:1-30; 6:1-28; Ester 4:1-17; 7:1-10',
+  intro:'Dios habló a su pueblo por medio de profetas. Jonás predicó en Nínive, Isaías anunció al Mesías y Daniel se mantuvo fiel en Babilonia. Más tarde, en Persia, la reina Ester intercedió por su pueblo.',
+  ctx:'Estos relatos abarcan desde el tiempo de los reyes hasta el exilio y el dominio persa.',teach:'Dios es fiel y espera que su pueblo le sea fiel aun en tierra extraña.',
+  q:[['¿Qué tragó a Jonás?',['Un gran pez','Un león','Un oso','Una serpiente'],0,'Jonás 1:17','Jehová tenía preparado un gran pez que tragó a Jonás.'],
+     ['¿A qué ciudad envió Dios a Jonás?',['Nínive','Babilonia','Tiro','Damasco'],0,'Jonás 1:2','Dios mandó a Jonás a predicar contra Nínive.'],
+     ['¿Dónde fue echado Daniel por orar a Dios?',['En el foso de los leones','En un horno de fuego','En una cárcel','En el mar'],0,'Daniel 6:16','Daniel fue echado en el foso de los leones.'],
+     ['¿Quién fue la reina que intercedió ante el rey Asuero por su pueblo?',['Ester','Vasti','Jezabel','Rut'],0,'Ester 7:3','Ester pidió al rey por su vida y la de su pueblo.']],
+  ord:{it:['Jonás predica en Nínive','Isaías anuncia que la virgen concebirá','Daniel es echado en el foso de los leones','Ester intercede ante el rey Asuero'],ref:'Jonás 3:4; Isaías 7:14; Daniel 6:16; Ester 7:3'},
+  rid:{c:['Fui uno de los tres amigos de Daniel.','No me incliné ante la estatua de oro.','Salí del horno de fuego sin quemarme.'],o:['Sadrac','Belsasar','Nabucodonosor','Darío'],a:0,ref:'Daniel 3:23-27'},
+  rec:{t:'Nabucodonosor echó al horno a tres jóvenes, pero vio a {0} hombres que se paseaban en medio del {1}.',w:['cuatro','fuego'],x:['tres','río'],ref:'Daniel 3:24-25'}},
+ {id:'nacimiento',p:'NT',n:'Nacimiento de Jesús',ic:'🌟',g:'maria',bk:['Mateo','Lucas'],refs:'Lucas 1:26-38; 2:1-20; Mateo 2:1-23',
+  intro:'El ángel Gabriel anunció a María que sería madre del Hijo de Dios. Jesús nació en Belén y fue acostado en un pesebre. Los pastores y los magos vinieron a adorarle.',
+  ctx:'Jesús nació en tiempos del emperador Augusto y del rey Herodes.',teach:'Dios cumplió su promesa enviando a su Hijo como Salvador.',
+  q:[['¿Qué ángel anunció a María el nacimiento de Jesús?',['Gabriel','Miguel','Rafael','Querubín'],0,'Lucas 1:26-31','El ángel Gabriel fue enviado a María en Nazaret.'],
+     ['¿En qué ciudad nació Jesús?',['Belén','Nazaret','Jerusalén','Capernaum'],0,'Mateo 2:1','Jesús nació en Belén de Judea.'],
+     ['¿Dónde fue acostado el niño Jesús?',['En un pesebre','En una cuna de oro','En el templo','En una barca'],0,'Lucas 2:7','Lo acostaron en un pesebre porque no había lugar en el mesón.'],
+     ['¿Qué regalos trajeron los magos?',['Oro, incienso y mirra','Plata, perfume y vino','Pan, aceite y miel','Joyas, telas y especias'],0,'Mateo 2:11','Le ofrecieron presentes: oro, incienso y mirra.']],
+  ord:{it:['Gabriel anuncia a María','María y José viajan a Belén','Los ángeles anuncian a los pastores','Los magos adoran al niño'],ref:'Lucas 1:26; 2:4-10; Mateo 2:11'},
+  rid:{c:['Era un anciano justo que esperaba la consolación de Israel.','El Espíritu Santo me reveló que vería al Cristo.','Tomé al niño Jesús en mis brazos en el templo.'],o:['Simeón','Zacarías','Nicodemo','José'],a:0,ref:'Lucas 2:25-28'},
+  rec:{t:'José llevó a María y al niño a {0} para huir de Herodes, y después se establecieron en {1}.',w:['Egipto','Nazaret'],x:['Roma','Jericó'],ref:'Mateo 2:14-23'}},
+ {id:'bautismo',p:'NT',n:'Bautismo de Jesús',ic:'🕊️',g:'jesus',bk:['Mateo','Marcos','Lucas'],refs:'Mateo 3:1-17; 4:1-11',
+  intro:'Juan el Bautista predicaba el arrepentimiento junto al río Jordán. Jesús fue bautizado por él; el Espíritu de Dios descendió como paloma y se oyó una voz del cielo. Luego Jesús fue tentado en el desierto.',
+  ctx:'El bautismo marca el comienzo del ministerio público de Jesús.',teach:'Jesús venció la tentación apoyándose en la Palabra de Dios.',
+  q:[['¿Quién bautizó a Jesús?',['Juan el Bautista','Pedro','Andrés','Zacarías'],0,'Mateo 3:13','Jesús vino al Jordán para ser bautizado por Juan.'],
+     ['¿En qué río fue bautizado Jesús?',['Jordán','Nilo','Éufrates','Cedrón'],0,'Mateo 3:13','Jesús fue bautizado en el Jordán.'],
+     ['¿En qué forma descendió el Espíritu de Dios?',['Como paloma','Como fuego','Como viento','Como nube'],0,'Mateo 3:16','El Espíritu de Dios descendió como paloma.'],
+     ['¿Cuántos días ayunó Jesús en el desierto?',['Cuarenta','Siete','Tres','Doce'],0,'Mateo 4:2','Jesús ayunó cuarenta días y cuarenta noches.']],
+  ord:{it:['Juan predica en el desierto de Judea','Jesús es bautizado en el Jordán','El Espíritu desciende como paloma','Jesús es tentado en el desierto'],ref:'Mateo 3:1-16; 4:1'},
+  rid:{c:['Me vestía de pelo de camello.','Comía langostas y miel silvestre.','Anuncié que se preparara el camino del Señor.'],o:['Juan el Bautista','Elías','Pedro','Santiago'],a:0,ref:'Mateo 3:3-4'},
+  rec:{t:'En el desierto, Jesús respondió a cada tentación con las {0}, y después vinieron {1} y le servían.',w:['Escrituras','ángeles'],x:['parábolas','discípulos'],ref:'Mateo 4:4-11'}},
+ {id:'ministerio',p:'NT',n:'Ministerio de Jesús',ic:'📖',g:'pedro',bk:['Mateo','Marcos','Lucas','Juan'],refs:'Juan 2:1-11; 3:1-21; 4:1-42; Mateo 5:1-12; Lucas 19:1-10',
+  intro:'Jesús recorría Galilea enseñando en las sinagogas, predicando el evangelio del reino y sanando a los enfermos. En el monte enseñó las bienaventuranzas.',
+  ctx:'Gran parte del ministerio de Jesús ocurrió en Galilea, alrededor de Capernaum.',teach:'Jesús se acercó a todo tipo de personas para ofrecerles salvación.',
+  q:[['¿Dónde hizo Jesús su primer milagro?',['En unas bodas en Caná','En el templo','En el mar de Galilea','En Betania'],0,'Juan 2:1-11','En Caná de Galilea convirtió el agua en vino.'],
+     ['¿Qué fariseo visitó a Jesús de noche?',['Nicodemo','Zaqueo','Simón','Gamaliel'],0,'Juan 3:1-2','Nicodemo, principal entre los judíos, vino a Jesús de noche.'],
+     ['¿Con quién habló Jesús junto al pozo de Jacob?',['Con una mujer samaritana','Con Marta','Con un centurión','Con Pilato'],0,'Juan 4:5-7','Una mujer de Samaria vino a sacar agua.'],
+     ['¿Qué jefe de publicanos subió a un árbol para ver a Jesús?',['Zaqueo','Mateo','Nicodemo','Bartimeo'],0,'Lucas 19:2-4','Zaqueo subió a un árbol sicómoro para verle.']],
+  ord:{it:['Jesús es bautizado','Jesús convierte el agua en vino en Caná','Jesús enseña el Sermón del monte','Jesús entra en Jerusalén montado en un asno'],ref:'Mateo 3:16; Juan 2:9; Mateo 5:1; 21:7'},
+  rid:{c:['Fui un ciego que mendigaba junto al camino en Jericó.','Clamé al Hijo de David que tuviera misericordia de mí.','Jesús me devolvió la vista.'],o:['Bartimeo','Lázaro','Zaqueo','Jairo'],a:0,ref:'Marcos 10:46-52'},
+  rec:{t:'Jesús enseñó a orar diciendo «Padre {0}» y a buscar primeramente el {1} de Dios.',w:['nuestro','reino'],x:['eterno','templo'],ref:'Mateo 6:9-33'}},
+ {id:'parabolas',p:'NT',n:'Parábolas',ic:'🌱',g:'jesus',bk:['Mateo','Marcos','Lucas'],refs:'Lucas 8:4-15; 10:25-37; 15:1-32; Mateo 13:31-32; 25:14-30',
+  intro:'Jesús enseñaba con parábolas: historias de la vida diaria que explican verdades del reino de Dios, como el sembrador, el buen samaritano y el hijo pródigo.',
+  ctx:'Las parábolas usan escenas conocidas por los oyentes: campos, ovejas, monedas y familias.',teach:'Dios busca al perdido y espera que amemos al prójimo.',
+  q:[['En la parábola del sembrador, ¿qué representa la semilla?',['La palabra de Dios','El dinero','El tiempo','Las buenas obras'],0,'Lucas 8:11','Jesús explicó que la semilla es la palabra de Dios.'],
+     ['¿Quién ayudó al hombre herido en el camino a Jericó?',['Un samaritano','Un sacerdote','Un levita','Un soldado'],0,'Lucas 10:33-34','El samaritano fue movido a misericordia y lo cuidó.'],
+     ['En la parábola del hijo pródigo, ¿qué hizo el padre al ver volver a su hijo?',['Corrió, lo abrazó y lo besó','Le cerró la puerta','Lo puso a trabajar con los siervos','Le pidió que se fuera'],0,'Lucas 15:20','El padre fue movido a misericordia, corrió y se echó sobre su cuello.'],
+     ['¿Cuántas ovejas dejó el pastor para buscar la que se había perdido?',['Noventa y nueve','Diez','Cincuenta','Mil'],0,'Lucas 15:4','Dejó las noventa y nueve en el desierto para buscar la perdida.']],
+  ord:{it:['El hijo menor pide su parte de la herencia','Malgasta sus bienes en una provincia apartada','Trabaja apacentando cerdos','Vuelve a casa y su padre lo recibe'],ref:'Lucas 15:12-20'},
+  rid:{c:['En una parábola, mi señor me confió su dinero.','Recibí cinco talentos.','Gané otros cinco y mi señor me llamó buen siervo y fiel.'],o:['El siervo fiel','El hijo pródigo','El buen samaritano','El rico insensato'],a:0,ref:'Mateo 25:20-21'},
+  rec:{t:'El reino de los cielos es semejante a un grano de {0}, la más pequeña de las semillas, que crece y se hace {1}.',w:['mostaza','árbol'],x:['trigo','roca'],ref:'Mateo 13:31-32'}},
+ {id:'milagros',p:'NT',n:'Milagros',ic:'✨',g:'pedro',bk:['Mateo','Marcos','Lucas','Juan'],refs:'Juan 6:1-21; 11:1-44; Mateo 8:23-27; 14:22-33; Marcos 5:21-43',
+  intro:'Jesús mostró su poder y su compasión con milagros: sanó enfermos, alimentó multitudes, calmó la tempestad y resucitó muertos.',
+  ctx:'Los Evangelios llaman a los milagros señales que muestran quién es Jesús.',teach:'Jesús tiene poder sobre la enfermedad, la naturaleza y la muerte.',
+  q:[['¿Con cuántos panes y peces alimentó Jesús a unos cinco mil hombres?',['Cinco panes y dos peces','Siete panes y tres peces','Doce panes y cinco peces','Dos panes y cinco peces'],0,'Juan 6:9-10','Un muchacho tenía cinco panes de cebada y dos pececillos.'],
+     ['¿A quién resucitó Jesús en Betania?',['A Lázaro','A Jairo','A Bartimeo','A Tomás'],0,'Juan 11:39-44','Lázaro salió de la tumba después de cuatro días.'],
+     ['¿Qué discípulo caminó sobre el agua hacia Jesús?',['Pedro','Juan','Andrés','Felipe'],0,'Mateo 14:29','Pedro descendió de la barca y anduvo sobre las aguas.'],
+     ['¿Qué hizo Jesús cuando la tempestad amenazaba la barca?',['Reprendió a los vientos y al mar','Saltó al agua','Remó hasta la orilla','Pidió ayuda a otra barca'],0,'Mateo 8:26','Jesús reprendió a los vientos y al mar, y se hizo grande bonanza.']],
+  ord:{it:['El agua se convierte en vino en Caná','Jesús alimenta a los cinco mil','Jesús camina sobre el mar','Jesús resucita a Lázaro'],ref:'Juan 2:9; 6:11-19; 11:44'},
+  rid:{c:['Fui uno de los principales de la sinagoga.','Mi hija de doce años estaba muy enferma.','Jesús la tomó de la mano y se levantó.'],o:['Jairo','Nicodemo','Lázaro','Zaqueo'],a:0,ref:'Marcos 5:22-42'},
+  rec:{t:'Diez leprosos fueron sanados, pero solo {0} volvió a dar gracias, y era {1}.',w:['uno','samaritano'],x:['tres','sacerdote'],ref:'Lucas 17:15-16'}},
+ {id:'discipulos',p:'NT',n:'Los discípulos',ic:'👥',g:'pedro',bk:['Mateo','Marcos','Lucas','Juan'],refs:'Mateo 4:18-22; 9:9; 10:1-4; 16:13-20; Juan 1:35-42; 20:24-29',
+  intro:'Jesús llamó a doce discípulos para que estuvieran con Él y para enviarlos a predicar. Entre ellos había pescadores, un publicano y otros hombres sencillos.',
+  ctx:'Los doce fueron testigos de la vida, muerte y resurrección de Jesús.',teach:'Jesús llama a personas comunes y las transforma para servir.',
+  q:[['¿Cuál era el oficio de Pedro y Andrés?',['Pescadores','Carpinteros','Publicanos','Pastores'],0,'Mateo 4:18','Echaban la red en el mar, porque eran pescadores.'],
+     ['¿Qué discípulo estaba sentado en el banco de los tributos cuando Jesús lo llamó?',['Mateo','Juan','Tomás','Felipe'],0,'Mateo 9:9','Jesús vio a Mateo sentado al banco de los tributos.'],
+     ['¿Quién entregó a Jesús?',['Judas Iscariote','Pedro','Tomás','Andrés'],0,'Mateo 26:14-16','Judas Iscariote convino con los principales sacerdotes en entregarle.'],
+     ['¿Qué discípulo no creyó en la resurrección hasta ver a Jesús?',['Tomás','Pedro','Santiago','Bartolomé'],0,'Juan 20:24-28','Tomás creyó cuando vio a Jesús resucitado.']],
+  ord:{it:['Jesús llama a Pedro y Andrés','Jesús llama a Mateo','Pedro confiesa que Jesús es el Cristo','Pedro niega a Jesús tres veces'],ref:'Mateo 4:18; 9:9; 16:16; 26:75'},
+  rid:{c:['Fui hermano de Simón Pedro.','Antes había seguido a Juan el Bautista.','Llevé a mi hermano a conocer a Jesús.'],o:['Andrés','Felipe','Santiago','Natanael'],a:0,ref:'Juan 1:40-42'},
+  rec:{t:'Jesús prometió hacer a los pescadores «pescadores de {0}», y ellos, dejando las {1}, le siguieron.',w:['hombres','redes'],x:['peces','casas'],ref:'Mateo 4:19-20'}},
+ {id:'pascua',p:'NT',n:'Crucifixión y resurrección',ic:'✝️',g:'pedro',bk:['Mateo','Marcos','Lucas','Juan'],refs:'Mateo 26:17-75; 27:1-66; 28:1-10; Lucas 24:13-35',
+  intro:'Jesús celebró la cena de la Pascua con sus discípulos, oró en Getsemaní, fue arrestado, juzgado y crucificado. Al tercer día resucitó, y el sepulcro fue hallado vacío.',
+  ctx:'Estos hechos ocurrieron en Jerusalén durante la fiesta de la Pascua.',teach:'Jesús dio su vida y resucitó: la muerte no tiene la última palabra.',
+  q:[['¿En qué lugar oró Jesús antes de ser arrestado?',['Getsemaní','Edén','Betania','Siloé'],0,'Mateo 26:36','Jesús fue con ellos a un lugar llamado Getsemaní.'],
+     ['¿Qué gobernador entregó a Jesús para ser crucificado?',['Poncio Pilato','Herodes','César Augusto','Félix'],0,'Mateo 27:24-26','Pilato lo entregó para ser crucificado.'],
+     ['¿Cómo se llamaba el lugar donde crucificaron a Jesús?',['Gólgota','Sion','Carmelo','Bet-el'],0,'Mateo 27:33','Llegaron a un lugar llamado Gólgota, que significa Lugar de la Calavera.'],
+     ['Según Marcos, ¿a quién se apareció primero Jesús resucitado?',['A María Magdalena','A Pedro','A Tomás','A Pilato'],0,'Marcos 16:9','Apareció primeramente a María Magdalena.']],
+  ord:{it:['La última cena','La oración en Getsemaní','La crucifixión','El sepulcro vacío al tercer día'],ref:'Mateo 26:26-36; 27:35; 28:6'},
+  rid:{c:['Fui un hombre rico de Arimatea.','También había sido discípulo de Jesús.','Pedí el cuerpo de Jesús y lo puse en mi sepulcro nuevo.'],o:['José de Arimatea','Nicodemo','Simón de Cirene','Barrabás'],a:0,ref:'Mateo 27:57-60'},
+  rec:{t:'Camino a {0}, dos discípulos caminaron con Jesús resucitado y lo reconocieron al partir el {1}.',w:['Emaús','pan'],x:['Jericó','vino'],ref:'Lucas 24:13-31'}},
+ {id:'iglesia',p:'NT',n:'Iglesia primitiva',ic:'🔥',g:'pedro',bk:['Hechos'],refs:'Hechos 1:1-11; 2:1-47; 3:1-10; 7:54-60; 8:26-40; 10:1-48',
+  intro:'Jesús ascendió al cielo y prometió el Espíritu Santo. En el día de Pentecostés, los discípulos fueron llenos del Espíritu, Pedro predicó y unas tres mil personas se añadieron a la iglesia.',
+  ctx:'Hechos narra cómo el evangelio se extendió desde Jerusalén a otras naciones.',teach:'El Espíritu Santo da poder para ser testigos de Jesús.',
+  q:[['¿En qué día descendió el Espíritu Santo sobre los discípulos?',['El día de Pentecostés','La Pascua','La fiesta de los tabernáculos','La fiesta de la dedicación'],0,'Hechos 2:1-4','Cuando llegó el día de Pentecostés fueron todos llenos del Espíritu Santo.'],
+     ['¿Cuántas personas se añadieron después del sermón de Pedro?',['Como tres mil','Doce','Quinientas','Cien'],0,'Hechos 2:41','Se añadieron aquel día como tres mil personas.'],
+     ['¿Quién fue apedreado mientras oraba por sus perseguidores?',['Esteban','Felipe','Santiago','Bernabé'],0,'Hechos 7:59-60','Esteban fue apedreado y pidió que no se les tomara en cuenta ese pecado.'],
+     ['¿A quién bautizó Felipe en el camino que desciende a Gaza?',['A un funcionario etíope','A Cornelio','A Lidia','Al carcelero de Filipos'],0,'Hechos 8:26-38','Felipe bautizó a un eunuco etíope, funcionario de la reina Candace.']],
+  ord:{it:['Jesús asciende al cielo','El Espíritu Santo desciende en Pentecostés','Pedro y Juan sanan a un cojo en el templo','Esteban es apedreado'],ref:'Hechos 1:9; 2:4; 3:7; 7:59'},
+  rid:{c:['Fui centurión romano en Cesarea.','Era piadoso y temeroso de Dios.','Pedro predicó en mi casa y el Espíritu Santo cayó sobre los que oían.'],o:['Cornelio','Lidia','Agripa','Félix'],a:0,ref:'Hechos 10:1-44'},
+  rec:{t:'Los primeros creyentes perseveraban en la enseñanza de los {0}, compartían el {1} y oraban juntos.',w:['apóstoles','pan'],x:['profetas','vino'],ref:'Hechos 2:42'}},
+ {id:'pablo',p:'NT',n:'Viajes de Pablo',ic:'⛵',g:'pablo',bk:['Hechos'],refs:'Hechos 9:1-22; 13:1-3; 16:11-40; 17:16-34; 27:1-44; 28:1-10',
+  intro:'Saulo perseguía a la iglesia, pero Jesús se le apareció en el camino a Damasco. Desde entonces, como el apóstol Pablo, viajó por muchas ciudades predicando el evangelio y escribió cartas a las iglesias.',
+  ctx:'Los viajes de Pablo recorrieron Asia Menor, Grecia y llegaron hasta Roma.',teach:'Dios puede cambiar por completo una vida y enviarla a llevar las buenas nuevas.',
+  q:[['¿En el camino a qué ciudad se convirtió Saulo?',['Damasco','Roma','Atenas','Antioquía'],0,'Hechos 9:3','Yendo por el camino, al llegar cerca de Damasco, le rodeó un resplandor del cielo.'],
+     ['¿Quién fue apartado junto con Saulo para el primer viaje misionero?',['Bernabé','Lucas','Timoteo','Silas'],0,'Hechos 13:2','El Espíritu Santo dijo: apartadme a Bernabé y a Saulo.'],
+     ['¿En qué ciudad cantaban Pablo y Silas en la cárcel a medianoche?',['Filipos','Corinto','Éfeso','Tarso'],0,'Hechos 16:23-25','En la cárcel de Filipos oraban y cantaban himnos a Dios.'],
+     ['¿En qué isla naufragó Pablo camino a Roma?',['Malta','Creta','Chipre','Patmos'],0,'Hechos 28:1','Supieron que la isla se llamaba Malta.']],
+  ord:{it:['Saulo se convierte camino a Damasco','Bernabé y Saulo parten en su primer viaje','Pablo y Silas cantan en la cárcel de Filipos','Pablo naufraga en Malta'],ref:'Hechos 9:3; 13:2; 16:25; 28:1'},
+  rid:{c:['Era vendedora de púrpura.','Escuché a Pablo junto al río en Filipos.','El Señor abrió mi corazón y hospedé a los misioneros en mi casa.'],o:['Lidia','Priscila','Dorcas','Febe'],a:0,ref:'Hechos 16:14-15'},
+  rec:{t:'En Atenas, Pablo habló en medio del {0} y mencionó un altar con la inscripción «Al Dios no {1}».',w:['Areópago','conocido'],x:['templo','olvidado'],ref:'Hechos 17:22-23'}}
+];
+const ADV_DIFF={exp:{n:'Explorador',ic:'🧭',d:'Sin límite de tiempo. Ideal para niños y para aprender.',timer:0,pass:50,mult:1,extra:0},
+  via:{n:'Viajero',ic:'🎒',d:'30 segundos por pregunta.',timer:30,pass:60,mult:1.2,extra:2},
+  inv:{n:'Investigador',ic:'🔎',d:'20 segundos por pregunta y más preguntas en la prueba final.',timer:20,pass:70,mult:1.5,extra:4},
+  ex:{n:'Experto',ic:'🏆',d:'15 segundos por pregunta y prueba final más exigente.',timer:15,pass:80,mult:2,extra:6}};
+const ADV_LEVELS=[[0,'Explorador novato'],[100,'Caminante'],[300,'Peregrino'],[600,'Investigador de la Palabra'],[1000,'Guía del camino'],[1600,'Maestro explorador']];
+/* =====================================================================
+   ETAPA 14 · AVENTURA BÍBLICA — motor, pantallas y administración
+   Progreso por dispositivo (individual y familiar), guardado automático.
+   La experiencia de explorador es independiente de los rankings.
+   ===================================================================== */
+function advDB(){if(!db.adv)db.adv={ch:{},custom:[],diff:{},chars:{},rw:{star:10,fin:30},reports:[]};const A=db.adv;A.ch=A.ch||{};A.custom=A.custom||[];A.diff=A.diff||{};A.chars=A.chars||{};A.rw=A.rw||{star:10,fin:30};A.reports=A.reports||[];return A}
+let ADV_PUB=null;/* configuración publicada por el conductor (para los jugadores) */
+function advCfg(){return PLAYER_ONLY&&ADV_PUB?ADV_PUB:advDB()}
+function advDiffs(){const o=advCfg().diff||{};const r={};Object.entries(ADV_DIFF).forEach(([k,v])=>r[k]={...v,...(o[k]||{})});return r}
+function advChars(){const o=advCfg().chars||{};const r={};Object.entries(ADV_CHARS).forEach(([k,v])=>r[k]={...v,...(o[k]||{})});return r}
+function advChapters(path){const C=advCfg();const ov=C.ch||{};const all=[...ADV_CH,...(C.custom||[])].map(c=>{const o=ov[c.id]||{};return{...c,...o,q:[...c.q,...(o.xq||[])],on:o.on!==false&&c.on!==false}}).filter(c=>c.on);return path?all.filter(c=>c.p===path):all}
+function advCh(id){return advChapters().find(c=>c.id===id)}
+/* Pregunta en el formato de las etapas 11-12 (para lfb, aprendizaje y asistente) */
+function advQ(c,x){return{q:x[0],opts:x[1],a:x[2],ref:x[3],e:x[4]||'',ctx:c.ctx||'',teach:c.teach||'',rel:c.refs?c.refs.split(';').map(s=>s.trim()).filter(Boolean).slice(0,4):[],cat:c.p==='AT'?'Antiguo Testamento':'Nuevo Testamento',d:2}}
+/* ---------- Progreso (individual en el dispositivo o familiar) ---------- */
+const AdvStore={key:'dbfe_adv',fam(){return!!(UI.adv&&UI.adv.fam)},
+  get(){const blank={diff:'exp',xp:0,ch:{},hist:[],rw:{scroll:[],frag:[],seal:[],trophy:[]},cur:null,teams:[]};let d;
+    if(this.fam()){const F=famDB();F.adv=F.adv||blank;d=F.adv}else{try{d=JSON.parse(localStorage.getItem(this.key)||'null')}catch(e){d=null}d=d||blank}
+    d.rw=Object.assign({scroll:[],frag:[],seal:[],trophy:[]},d.rw||{});d.ch=d.ch||{};d.hist=d.hist||[];d.teams=d.teams||[];return d},
+  put(d){d.hist=d.hist.slice(-400);if(this.fam()){famDB().adv=d;save()}else{try{localStorage.setItem(this.key,JSON.stringify(d))}catch(e){}}}};
+function advLevel(xp){let i=0;while(i<ADV_LEVELS.length-1&&xp>=ADV_LEVELS[i+1][0])i++;const nx=ADV_LEVELS[i+1];return{i,lv:i+1,n:ADV_LEVELS[i][1],next:nx?nx[0]:null,pct:nx?Math.round((xp-ADV_LEVELS[i][0])/(nx[0]-ADV_LEVELS[i][0])*100):100}}
+function advMissions(c){const m=[['q','Preguntas bíblicas','❓']];if(c.ord)m.push(['ord','Ordenar acontecimientos','🔢']);if(c.rid)m.push(['rid','Búsqueda de pistas','🔎']);if(c.rec)m.push(['rec','Reconstruir la historia','🧩']);m.push(['fin','Prueba final','🏁']);return m}
+function advUnlocked(d,c){const L=advChapters(c.p);const i=L.findIndex(x=>x.id===c.id);if(i<=0)return true;const prev=d.ch[L[i-1].id];return!!(prev&&prev.done)}
+function advFinReady(d,c){const P=d.ch[c.id]||{m:{}};return advMissions(c).filter(([k])=>k!=='fin').every(([k])=>(P.m||{})[k]>0)}
+function advStarsOf(d,c){const P=d.ch[c.id];if(!P)return 0;return Object.values(P.m||{}).reduce((a,b)=>a+b,0)+((P.fin||{}).stars|0)}
+/* Registrar el resultado de una misión: solo mejora, nunca duplica XP */
+function advRecord(c,m,stars,extra={}){const d=AdvStore.get();const D=advDiffs()[d.diff]||ADV_DIFF.exp;const R=advCfg().rw||{star:10,fin:30};const P=d.ch[c.id]=d.ch[c.id]||{m:{}};P.m=P.m||{};let gain=0;const msgs=[];
+  if(m==='fin'){const prev=P.fin||{};const first=!P.done&&extra.pass;P.fin={best:Math.max(prev.best|0,extra.pct|0),stars:Math.max(prev.stars|0,stars)};gain+=Math.max(0,stars-(prev.stars|0))*R.star;
+    if(first){P.done=Date.now();gain+=R.fin;if(!d.rw.scroll.includes(c.id)){d.rw.scroll.push(c.id);msgs.push('📜 Pergamino de «'+c.n+'»')}}}
+  else{const old=P.m[m]|0;if(stars>old){gain+=(stars-old)*R.star;P.m[m]=stars}const fr=c.id+':'+m;if(stars>0&&!d.rw.frag.includes(fr)){d.rw.frag.push(fr);msgs.push('🗺️ Fragmento de mapa')}}
+  const all3=advMissions(c).every(([k])=>k==='fin'?((P.fin||{}).stars|0)===3:(P.m[k]|0)===3);if(all3&&!d.rw.seal.includes(c.id)){d.rw.seal.push(c.id);msgs.push('🔏 Sello de «'+c.n+'»')}
+  ['AT','NT'].forEach(p=>{const L=advChapters(p);if(L.length&&L.every(x=>(d.ch[x.id]||{}).done)&&!d.rw.trophy.includes(p)){d.rw.trophy.push(p);msgs.push('🏆 Trofeo del '+(p==='AT'?'Antiguo':'Nuevo')+' Testamento')}});
+  gain=Math.round(gain*(D.mult||1));const before=advLevel(d.xp).lv;d.xp+=gain;d.hist.push({at:Date.now(),ch:c.id,m,stars,xp:gain,diff:d.diff,...(extra.pct!=null?{pct:extra.pct}:{})});d.cur={ch:c.id};AdvStore.put(d);
+  const up=advLevel(d.xp).lv>before;try{if(!AdvStore.fam())Ach.tick()}catch(e){}return{gain,msgs,up,lv:advLevel(d.xp)}}
+/* ---------- Métricas para la etapa 13 (sin duplicar el sistema de logros) ---------- */
+function advMyStats(){let d;try{d=JSON.parse(localStorage.getItem('dbfe_adv')||'null')}catch(e){}d=d||{ch:{},rw:{}};const chs=Object.values(d.ch||{});return{stars:chs.reduce((a,P)=>a+Object.values(P.m||{}).reduce((x,y)=>x+y,0)+(((P.fin||{}).stars)|0),0),done:chs.filter(P=>P.done).length,paths:((d.rw||{}).trophy||[]).length,xp:d.xp|0}}
+Object.assign(ACH_METRICS,{advDone:{n:'Capítulos de la Aventura Bíblica completados (este dispositivo)',f:(P,X)=>X.advDone|0,local:true},advStars:{n:'Estrellas de la Aventura Bíblica (este dispositivo)',f:(P,X)=>X.advStars|0,local:true},advPaths:{n:'Recorridos completos de la Aventura Bíblica (este dispositivo)',f:(P,X)=>X.advPaths|0,local:true}});
+Object.assign(ACH_DEF.badges,{advPrimero:{n:'Primer capítulo de la aventura',i:'🗺️',d:'Completar un capítulo de la Aventura Bíblica.',hint:'Entra en la Aventura Bíblica y supera una prueba final.',m:'advDone',v:1},
+  advEstrellas:{n:'Coleccionista de estrellas',i:'🌟',d:'Reunir 60 estrellas en la Aventura Bíblica.',hint:'Repite misiones para conseguir las tres estrellas.',m:'advStars',v:60},
+  advRecorrido:{n:'Peregrino de las Escrituras',i:'🏆',d:'Completar un recorrido entero (Antiguo o Nuevo Testamento).',hint:'Termina todos los capítulos de un mapa.',m:'advPaths',v:1}});
+{const _ax=achExtra;achExtra=function(key){const X=_ax(key);if(Fame.root(key)===achMyKey()){try{const s=advMyStats();X.advDone=s.done;X.advStars=s.stars;X.advPaths=s.paths}catch(e){}}return X}}
+{const _ak=Ach.keys.bind(Ach);Ach.keys=function(){const ks=_ak();const me=achMyKey();if(!ks.includes(me)){try{if(advMyStats().done)ks.push(me)}catch(e){}}return ks}}
+/* ---------- Pantallas ---------- */
+function advSay(t){try{Speak.say(t)}catch(e){}}
+function advStars(n,max=3){return`<span class="advst" aria-label="${n} de ${max} estrellas">${'★'.repeat(n)}<i>${'★'.repeat(Math.max(0,max-n))}</i></span>`}
+function advMapSVG(d,path){const L=advChapters(path);const W=360,step=118,H=90+L.length*step;const pts=L.map((c,i)=>({c,x:i%2?250:110,y:70+i*step}));
+  let p=`M${pts[0]?pts[0].x:180} ${pts[0]?pts[0].y:60}`;for(let i=1;i<pts.length;i++){const a=pts[i-1],b=pts[i];p+=` C${a.x} ${a.y+70} ${b.x} ${b.y-70} ${b.x} ${b.y}`}
+  const bg=path==='AT'?['#3b2f1a','#1a2550']:['#123a5a','#0b1636'];
+  return`<svg class="advmap" viewBox="0 0 ${W} ${H}" role="img" aria-label="Mapa del ${path==='AT'?'Antiguo':'Nuevo'} Testamento">
+   <defs><linearGradient id="amg${path}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${bg[0]}"/><stop offset="1" stop-color="${bg[1]}"/></linearGradient></defs>
+   <rect width="${W}" height="${H}" rx="18" fill="url(#amg${path})"/>
+   ${path==='AT'?`<path d="M0 ${H*0.35} q60 -40 120 0 t120 0 t120 0 V${H*0.42} H0z" fill="#c9a25b" opacity=".12"/><path d="M0 ${H*0.75} q90 -50 180 0 t180 0 V${H*0.82} H0z" fill="#c9a25b" opacity=".1"/>`:`<path d="M0 ${H*0.45} q45 -12 90 0 t90 0 t90 0 t90 0" stroke="#7fc8ff" stroke-width="3" fill="none" opacity=".25"/><path d="M0 ${H*0.8} q45 -12 90 0 t90 0 t90 0 t90 0" stroke="#7fc8ff" stroke-width="3" fill="none" opacity=".2"/>`}
+   <path d="${p}" stroke="#f6d77b" stroke-width="5" stroke-dasharray="2 12" stroke-linecap="round" fill="none" opacity=".75"/>
+   ${pts.map(({c,x,y},i)=>{const un=advUnlocked(d,c),P=d.ch[c.id]||{},st=advStarsOf(d,c),max=advMissions(c).length*3;
+     return`<g class="advnode${un?'':' lock'}${P.done?' done':''}" tabindex="0" role="button" data-act="advOpen" data-arg="${esc(c.id)}" aria-label="${i+1}. ${esc(c.n)}${un?'':', bloqueado'}${P.done?', completado':''}, ${st} estrellas">
+      <circle cx="${x}" cy="${y}" r="34" fill="${P.done?'#f6d77b':un?'#16245a':'#2a2f45'}" stroke="${un?'#f6d77b':'#556'}" stroke-width="3"/>
+      <text x="${x}" y="${y+10}" text-anchor="middle" font-size="28">${un?c.ic:'🔒'}</text>
+      <text x="${x}" y="${y+54}" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">${esc(c.n)}</text>
+      <text x="${x}" y="${y+70}" text-anchor="middle" font-size="12" fill="#f6d77b">${'★'.repeat(Math.min(5,Math.round(st/max*5)))}${'☆'.repeat(5-Math.min(5,Math.round(st/max*5)))}</text></g>`}).join('')}</svg>`}
+V.aventura=()=>{const S=UI.adv=UI.adv||{scr:'home',path:'AT'};const d=AdvStore.get();const lv=advLevel(d.xp);const D=advDiffs();
+  const admin=!PLAYER_ONLY&&unlocked();
+  if(PLAYER_ONLY&&ADV_PUB===null&&Fb.cfg()){ADV_PUB=false;(async()=>{try{await Fb.init();const s=await Fb.m.getDoc(Fb.m.doc(Fb.fs,'adv_cfg','main'));if(s.exists())ADV_PUB=JSON.parse(s.data().j||'{}')}catch(e){}render()})()}
+  if(S.scr==='ch')return advChScreen(S,d);if(S.scr==='play')return advPlayScreen(S,d);if(S.scr==='admin'&&admin)return advAdminScreen(S);
+  const tabs=`<div class="row" role="tablist" style="flex-wrap:wrap;gap:6px;margin:10px 0">${[['map','🗺️ Mapa'],['col','🎒 Colección'],['chars','👤 Personajes'],['hist','📜 Historial'],...(admin?[['admin','⚙️ Administración']]:[])].map(([k,n])=>`<button class="btn sm${(S.tab||'map')===k?' gold':''}" data-act="advTab" data-arg="${k}" role="tab" aria-selected="${(S.tab||'map')===k}">${n}</button>`).join('')}</div>`;
+  const cur=d.cur&&advCh(d.cur.ch);
+  const head=`<section class="ehero advhero"><h1 class="gold-t" style="margin:0">Aventura Bíblica</h1><p class="small" style="margin:4px 0 8px">Recorre la historia bíblica, cumple misiones y gana estrellas. ${AdvStore.fam()?'<b>👨‍👩‍👧 Modo familiar</b>':''}</p>
+   <div class="advbar"><div><b>${esc(lv.n)}</b> · Nivel ${lv.lv} · ${d.xp} XP de explorador</div><div class="xpbar"><i style="width:${lv.pct}%"></i></div><p class="tiny mut" style="margin:2px 0 0">La experiencia de explorador es independiente de los rankings.</p></div>
+   <div class="row" style="flex-wrap:wrap;gap:6px;margin-top:8px">${cur?`<button class="btn gold" data-act="advOpen" data-arg="${esc(cur.id)}">▶ Continuar: ${esc(cur.n)}</button>`:''}
+   <label class="small">Dificultad <select data-advdiff>${Object.entries(D).map(([k,v])=>`<option value="${k}"${d.diff===k?' selected':''}>${v.ic} ${esc(v.n)}</option>`).join('')}</select></label>
+   <button class="btn sm" data-act="advFam">${AdvStore.fam()?'👤 Volver a mi aventura':'👨‍👩‍👧 Aventura en familia'}</button><button class="btn sm" data-act="advSpeak" aria-label="Escuchar la descripción">🔊</button></div>
+   <p class="tiny mut" style="margin:4px 0 0">${esc((D[d.diff]||D.exp).d)} Pasar la prueba final: ${(D[d.diff]||D.exp).pass}%.</p></section>`;
+  const tab=S.tab||'map';let body='';
+  if(tab==='map')body=`<div class="row" style="gap:6px"><button class="btn sm${S.path==='AT'?' gold':''}" data-act="advPath" data-arg="AT">📜 Antiguo Testamento</button><button class="btn sm${S.path==='NT'?' gold':''}" data-act="advPath" data-arg="NT">✝️ Nuevo Testamento</button></div><div class="advwrap">${advMapSVG(d,S.path)}</div>`;
+  else if(tab==='col'){const all=advChapters();body=`<div class="grid g2"><section class="card"><h3 class="gold-t">📜 Pergaminos (${d.rw.scroll.length} de ${all.length})</h3><p class="small">${all.map(c=>`<span class="pill" style="opacity:${d.rw.scroll.includes(c.id)?1:.35}" title="${esc(c.n)}">${c.ic} ${esc(c.n)}</span>`).join(' ')}</p></section>
+    <section class="card"><h3 class="gold-t">🗺️ Fragmentos de mapa: ${d.rw.frag.length}</h3><p class="small">Uno por cada misión superada. Con todos los de un capítulo se completa su mapa.</p>${all.map(c=>{const n=advMissions(c).filter(([k])=>k!=='fin').length;const h=d.rw.frag.filter(f=>f.startsWith(c.id+':')).length;return`<div class="small">${c.ic} ${esc(c.n)}: ${h}/${n}</div>`}).join('')}</section>
+    <section class="card"><h3 class="gold-t">🔏 Sellos (${d.rw.seal.length})</h3><p class="small">Se ganan con tres estrellas en todas las misiones de un capítulo.</p><p>${d.rw.seal.map(id=>{const c=advCh(id);return c?`<span class="pill">🔏 ${esc(c.n)}</span>`:''}).join(' ')||'<span class="mut small">Todavía ninguno.</span>'}</p></section>
+    <section class="card"><h3 class="gold-t">🏆 Trofeos (${d.rw.trophy.length} de 2)</h3><p>${d.rw.trophy.map(p=>`<span class="pill">🏆 ${p==='AT'?'Antiguo':'Nuevo'} Testamento</span>`).join(' ')||'<span class="mut small">Completa un recorrido entero.</span>'}</p><p class="small">Las insignias y medallas de la aventura aparecen en <button class="btn sm" data-go="logros">🏅 Mi colección</button></p></section></div>`}
+  else if(tab==='chars'){const C=advChars();body=`<p class="small mut">Representaciones educativas. Los personajes acompañan como guías: la app narra, pero no les atribuye frases ni las presenta como Escritura.</p><div class="achgrid">${Object.entries(C).map(([k,c])=>`<div class="achcard" style="cursor:default"><span style="font-size:42px" aria-hidden="true">${c.ic}</span><b>${esc(c.n)}</b><span class="tiny mut">${esc(c.d)}</span></div>`).join('')}</div>`}
+  else if(tab==='hist'){body=`<table class="tbl"><thead><tr><th>Fecha</th><th>Capítulo</th><th>Misión</th><th>Resultado</th><th>XP</th></tr></thead><tbody>${d.hist.slice(-60).reverse().map(h=>{const c=advCh(h.ch);const mm=c?(advMissions(c).find(x=>x[0]===h.m)||[])[1]:h.m;return`<tr><td class="small">${new Date(h.at).toLocaleString('es')}</td><td>${c?c.ic+' '+esc(c.n):esc(h.ch)}</td><td class="small">${esc(mm||'')}</td><td>${advStars(h.stars)}${h.pct!=null?' '+h.pct+'%':''}</td><td>+${h.xp}</td></tr>`}).join('')||'<tr><td colspan="5" class="mut">Todavía no jugaste ninguna misión.</td></tr>'}</tbody></table>`}
+  else if(tab==='admin'&&admin){S.scr='admin';return advAdminScreen(S)}
+  return shell('Aventura Bíblica',head+tabs+body+(AdvStore.fam()?advFamCard(d):''))};
+function advFamCard(d){return`<section class="card" style="margin-top:12px"><h3 class="gold-t">👨‍👩‍👧 Equipos de la familia</h3><p class="small mut">Solo apodos: no se guardan edades ni datos personales. Las preguntas se responden por turnos y el progreso es de toda la familia.</p>
+  ${d.teams.map((t,i)=>`<div class="row" style="gap:6px;margin:4px 0"><input data-advteam="${i}" value="${esc(t.n)}" maxlength="20" aria-label="Apodo del equipo ${i+1}"><span class="pill">${t.pts|0} aciertos</span>${d.teams.length>1?`<button class="btn bad sm" data-act="advDelTeam" data-arg="${i}" aria-label="Quitar equipo">✕</button>`:''}</div>`).join('')}
+  ${d.teams.length<4?'<button class="btn sm" data-act="advAddTeam">➕ Agregar equipo</button>':''}</section>`}
+function advChScreen(S,d){const c=advCh(S.ch);if(!c){S.scr='home';return V.aventura()}const C=advChars();const g=C[c.g]||C.narrador,g2=c.g2&&C[c.g2];const P=d.ch[c.id]||{m:{}};const un=advUnlocked(d,c);
+  return shell(c.n,`<section class="ehero advhero"><div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap"><span class="advguide" aria-hidden="true">${g.ic}${g2?g2.ic:''}</span><div style="flex:1;min-width:200px"><p class="small gold-t" style="margin:0">${c.p==='AT'?'Antiguo':'Nuevo'} Testamento · Guía: ${esc(g.n)}${g2?' y '+esc(g2.n):''}</p><h1 class="gold-t" style="margin:2px 0">${c.ic} ${esc(c.n)}</h1></div></div>
+   <p style="margin:10px 0 4px"><span class="tiny mut">Narración (no es texto bíblico):</span><br>${esc(c.intro)}</p>
+   <p class="small">📖 Para leer en la RVR1960: ${c.refs.split(';').map(r=>{const R=eRef(r.trim());return R.ok?`<a href="${bgURL(R.canon)}" target="_blank" rel="noopener">${esc(r.trim())} ↗</a>`:esc(r)}).join(' · ')}</p>
+   <button class="btn sm" data-act="advSpeakCh">🔊 Escuchar la historia</button></section>
+   ${un?'':'<div class="empty">🔒 Completa el capítulo anterior para desbloquear este.</div>'}
+   <div class="advmis">${advMissions(c).map(([k,n,ic],i)=>{const st=k==='fin'?((P.fin||{}).stars|0):(P.m||{})[k]|0;const lock=!un||(k==='fin'&&!advFinReady(d,c));return`<button class="achcard${lock?' off':''}" data-act="advStart" data-arg="${k}" ${lock?'disabled aria-disabled="true"':''}><span style="font-size:30px" aria-hidden="true">${lock?'🔒':ic}</span><b>${i+1}. ${esc(n)}</b>${advStars(st)}${k==='fin'?`<span class="tiny mut">${P.done?'Superada · mejor '+((P.fin||{}).best|0)+'%':'Se habilita al superar las otras misiones'}</span>`:''}</button>`}).join('')}</div>
+   <div class="row" style="margin-top:10px"><button class="btn" data-act="advBack">🗺️ Volver al mapa</button></div>`,'aventura')}
+/* ---------- Juego de una misión ---------- */
+function advShuffle(a,seed){const r=rng(wHash(String(seed)));const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b}
+function advMixOpts(q,seed){const idx=advShuffle([0,1,2,3],seed);return{...q,opts:idx.map(i=>q.opts[i]),a:idx.indexOf(q.a)}}
+function advFinalQs(c,d){const D=advDiffs()[d.diff]||ADV_DIFF.exp;const own=c.q.map(x=>advQ(c,x));const bk=new Set(c.bk||[]);
+  const bank=(db.questions||[]).filter(q=>q.type==='mc'&&Array.isArray(q.opts)&&q.opts.length===4&&q.ref&&bk.has(achBook(q.ref))&&eRef(q.ref).ok&&q.on!==false).map(q=>({q:q.q,opts:q.opts,a:q.a,ref:q.ref,e:q.e||'',ctx:c.ctx,teach:c.teach,rel:[],cat:q.cat,d:q.d}));
+  const extra=advShuffle(bank,c.id+Date.now()).slice(0,Math.max(0,D.extra|0));return advShuffle([...own,...extra],c.id+':'+Date.now())}
+function advStartMission(m){const S=UI.adv,d=AdvStore.get(),c=advCh(S.ch);if(!c)return;const D=advDiffs()[d.diff]||ADV_DIFF.exp;
+  const P={m,i:0,ok:0,n:0,try:1,qs:[],phase:'q',turn:0,seed:Date.now()};
+  if(m==='q')P.qs=c.q.map(x=>advQ(c,x)).map((q,i)=>advMixOpts(q,P.seed+i));
+  if(m==='fin')P.qs=advFinalQs(c,d).map((q,i)=>advMixOpts(q,P.seed+i));
+  if(m==='ord'){P.items=advShuffle(c.ord.it.map((t,i)=>({t,i})),P.seed);if(P.items.every((x,i)=>x.i===i))P.items.reverse()}
+  if(m==='rid'){P.clues=1;P.opts=advShuffle(c.rid.o.map((t,i)=>({t,i})),P.seed);P.wrong=[]}
+  if(m==='rec'){P.sel=c.rec.w.map(()=>'');P.pool=advShuffle([...c.rec.w,...c.rec.x],P.seed)}
+  P.timer=A11y.ptime(D.timer|0);if((m==='q'||m==='fin')&&P.timer)P.end=Date.now()+P.timer*1000;S.play=P;S.scr='play';render();if(m==='q'||m==='fin')setTimeout(()=>{try{if(A11y.get().tts)advSay(P.qs[0].q)}catch(e){}},300)}
+function advTurn(d,P){return d.teams.length?d.teams[P.turn%d.teams.length]:null}
+function advPlayScreen(S,d){const c=advCh(S.ch),P=S.play;if(!c||!P){S.scr='ch';return V.aventura()}const D=advDiffs()[d.diff]||ADV_DIFF.exp;const mName=(advMissions(c).find(x=>x[0]===P.m)||[])[1];
+  const fam=AdvStore.fam()&&d.teams.length?`<p class="pill gold-t" style="margin:0 0 8px">Turno de: <b>${esc(advTurn(d,P).n)}</b></p>`:'';
+  let body='';
+  if(P.phase==='done')body=advResultHTML(c,P);
+  else if(P.m==='q'||P.m==='fin'){const q=P.qs[P.i];const answered=P.chosen!==undefined;
+    body=`<p class="small mut" style="margin:0">Pregunta ${P.i+1} de ${P.qs.length}${P.timer&&!answered?` · <span class="etimer" data-advend="${P.end}">⏱ ${Math.max(0,Math.ceil((P.end-Date.now())/1000))} s</span>`:''}</p>${fam}
+     <h2 class="eq">${esc(q.q)}</h2><div class="popts" role="group">${q.opts.map((o,i)=>`<button class="popt${answered?(i===q.a?' ok':i===P.chosen?' bad':''):''}" data-act="advAns" data-arg="${i}" ${answered?'disabled':''} aria-label="Opción ${LET[i]}: ${esc(o)}"><b>${LET[i]}</b> ${esc(o)}</button>`).join('')}</div>
+     <div class="row" style="margin-top:6px"><button class="btn sm" data-act="advSpeakQ">🔊 Escuchar</button></div>
+     ${answered?lfb(q,P.chosen)+`<div class="row" style="margin-top:8px"><button class="btn gold" data-act="advNext">${P.i+1<P.qs.length?'Siguiente ➜':'Ver resultado'}</button><button class="btn sm" data-act="advReport">🚩 Reportar un error</button></div>`:''}`}
+  else if(P.m==='ord'){body=`${fam}<h2 class="eq">Ordena los acontecimientos del primero al último</h2><p class="small mut">Usa las flechas (o Tab y Enter). Intento ${P.try}.</p>
+     <ol class="advord">${P.items.map((x,i)=>`<li class="${P.checked?(x.i===i?'ok':'bad'):''}"><span>${esc(x.t)}</span><span class="row" style="gap:4px"><button class="btn sm" data-act="advUp" data-arg="${i}" ${i===0||P.solved?'disabled':''} aria-label="Subir «${esc(x.t)}»">▲</button><button class="btn sm" data-act="advDown" data-arg="${i}" ${i===P.items.length-1||P.solved?'disabled':''} aria-label="Bajar «${esc(x.t)}»">▼</button></span></li>`).join('')}</ol>
+     ${P.solved?advFb(c,true,c.ord.it.join(' → '),c.ord.ref)+`<button class="btn gold" data-act="advFinish">Ver resultado</button>`:`<button class="btn gold" data-act="advCheckOrd">Comprobar</button>`}${P.checked&&!P.solved?'<p class="small">❌ Hay acontecimientos fuera de lugar (marcados en rojo). Inténtalo otra vez.</p>':''}`}
+  else if(P.m==='rid'){const R=c.rid;body=`${fam}<h2 class="eq">🔎 ¿Quién soy?</h2><ol class="advclues">${R.c.slice(0,P.clues).map(t=>`<li>${esc(t)}</li>`).join('')}</ol>
+     ${P.solved||P.failed?advFb(c,P.solved,R.o[R.a],R.ref)+`<button class="btn gold" data-act="advFinish">Ver resultado</button>`:`<div class="popts" role="group">${P.opts.map(o=>`<button class="popt${P.wrong.includes(o.i)?' bad':''}" data-act="advRid" data-arg="${o.i}" ${P.wrong.includes(o.i)?'disabled':''}>${esc(o.t)}</button>`).join('')}</div>
+     ${P.clues<R.c.length?`<button class="btn sm" data-act="advClue" style="margin-top:8px">💡 Ver otra pista (vale una estrella menos)</button>`:''}`}`}
+  else if(P.m==='rec'){const R=c.rec;let k=0;const html=esc(R.t).replace(/\{(\d)\}/g,(_,n)=>{const i=+n;const v=P.sel[i];const st=P.checked?(v===R.w[i]?' ok':' bad'):'';return`<select class="advblank${st}" data-advrec="${i}" aria-label="Espacio ${i+1}" ${P.solved?'disabled':''}><option value="">— elige —</option>${P.pool.map(w=>`<option${v===w?' selected':''}>${esc(w)}</option>`).join('')}</select>`});
+     body=`${fam}<h2 class="eq">🧩 Reconstruye la historia</h2><p class="small mut">Elige la palabra correcta para cada espacio. Intento ${P.try}.</p><p class="advrec">${html}</p>
+     ${P.solved?advFb(c,true,R.t.replace(/\{(\d)\}/g,(_,n)=>R.w[+n]),R.ref)+`<button class="btn gold" data-act="advFinish">Ver resultado</button>`:`<button class="btn gold" data-act="advCheckRec">Comprobar</button>`}`}
+  return shell(c.n+' · '+mName,`<section class="card advplay">${body}</section><div class="row" style="margin-top:8px"><button class="btn ghost sm" data-act="advQuit">Salir de la misión</button></div>`,'aventura')}
+/* Devolución educativa para misiones que no son de opción múltiple */
+function advFb(c,ok,ans,ref){const R=eRef(ref);return`<section class="lfb ${ok?'ok':'bad'}" aria-live="polite"><p class="lres">${ok?'✅ ¡Muy bien!':'📖 Repasemos'}</p><p><b>Respuesta:</b> ${esc(ans)}</p>
+   <p><b>Referencia bíblica (RVR1960):</b> ${R.ok?`<a href="${bgURL(R.canon)}" target="_blank" rel="noopener">${esc(ref)} ↗</a>`:esc(ref)}</p>${c.ctx?`<p><b>Contexto:</b> ${esc(c.ctx)}</p>`:''}${c.teach?`<p><b>Enseñanza:</b> ${esc(c.teach)}</p>`:''}
+   <p class="small"><b>Pasajes relacionados:</b> ${c.refs.split(';').slice(0,4).map(r=>{const X=eRef(r.trim());return X.ok?`<a href="${bgURL(X.canon)}" target="_blank" rel="noopener">${esc(r.trim())}</a>`:''}).join(' · ')}</p>${aiBtn(c.n+': '+ans,ans,ref)}</section>`}
+function advResultHTML(c,P){const r=P.res;return`<div style="text-align:center"><h2 class="gold-t">${P.m==='fin'?(r.pass?'🏁 ¡Prueba final superada!':'Prueba final no superada'):'Misión completada'}</h2><div style="font-size:42px">${advStars(r.stars)}</div>
+   ${P.m==='fin'||P.m==='q'?`<p>${P.ok} de ${P.n} correctas${P.m==='fin'?' · '+r.pct+'% (necesitas '+r.need+'%)':''}</p>`:''}
+   <p class="gold-t"><b>+${r.gain} XP de explorador</b>${r.up?` · ¡Nuevo nivel: ${esc(r.lv.n)}!`:''}</p>${r.msgs.map(m=>`<p class="pill" style="display:inline-block;margin:2px">${esc(m)}</p>`).join(' ')}
+   ${P.m==='fin'&&P.wrongQs&&P.wrongQs.length?`<section class="card" style="text-align:left;margin-top:10px"><h3 class="gold-t">Preguntas para repasar</h3>${P.wrongQs.map(q=>`<p class="small"><b>${esc(q.q)}</b><br>Respuesta: ${esc(q.opts[q.a])} · ${esc(q.ref)}</p>`).join('')}</section>`:''}
+   <div class="row" style="justify-content:center;margin-top:10px"><button class="btn gold" data-act="advBackCh">Volver al capítulo</button><button class="btn" data-act="advStart" data-arg="${P.m}">🔁 Repetir</button></div></div>`}
+function advEnd(P,stars,extra){const S=UI.adv,c=advCh(S.ch);P.res={...advRecord(c,P.m,stars,extra),stars,...extra};P.phase='done';try{if(!db.settings.muted)Snd.fx(stars?'victory':'wrong',db.settings.vol)}catch(e){}
+  const d=AdvStore.get();if(AdvStore.fam()&&d.teams.length){AdvStore.put(d)}render()}
+function advAnswer(i){const S=UI.adv,P=S.play;if(!P||P.chosen!==undefined)return;const q=P.qs[P.i];P.chosen=i;P.n++;const ok=i===q.a;if(ok)P.ok++;else{P.wrongQs=P.wrongQs||[];P.wrongQs.push(q)}
+  try{Learn.log(q,ok,'aventura')}catch(e){}
+  if(AdvStore.fam()){const d=AdvStore.get();const t=advTurn(d,P);if(t&&ok){t.pts=(t.pts|0)+1;AdvStore.put(d)}}
+  try{if(!db.settings.muted)Snd.fx(ok?'correct':'wrong',db.settings.vol)}catch(e){}render()}
+var ACT_ADV={advTab(a){UI.adv.tab=a;UI.adv.scr=a==='admin'?'admin':'home';render()},advPath(a){UI.adv.path=a;render()},
+  advOpen(id){const d=AdvStore.get();const c=advCh(id);if(!c)return;if(!advUnlocked(d,c)){toast('🔒 Completa primero el capítulo anterior.');return}UI.adv.ch=id;UI.adv.scr='ch';d.cur={ch:id};AdvStore.put(d);render()},
+  advBack(){UI.adv.scr='home';render()},advBackCh(){UI.adv.scr='ch';UI.adv.play=null;render()},
+  advStart(m){const d=AdvStore.get(),c=advCh(UI.adv.ch);if(!c||!advUnlocked(d,c))return;if(m==='fin'&&!advFinReady(d,c)){toast('Supera primero las otras misiones.');return}advStartMission(m)},
+  advQuit(){ask('¿Salir de la misión? Se pierde el avance de esta misión (no el del capítulo).',()=>{UI.adv.scr='ch';UI.adv.play=null;render()})},
+  advAns(a){advAnswer(+a)},
+  advNext(){const P=UI.adv.play;P.i++;P.chosen=undefined;P.turn++;if(P.i>=P.qs.length){const pct=Math.round(P.ok/P.n*100);
+      if(P.m==='q'){const st=pct===100?3:pct>=75?2:pct>=50?1:0;advEnd(P,st,{pct})}else{const need=(advDiffs()[AdvStore.get().diff]||ADV_DIFF.exp).pass;const pass=pct>=need;const st=!pass?0:pct===100?3:pct>=Math.round((need+100)/2)?2:1;advEnd(P,st,{pct,pass,need})}return}
+    if(P.timer)P.end=Date.now()+P.timer*1000;render();try{if(A11y.get().tts)advSay(P.qs[P.i].q)}catch(e){}},
+  advUp(i){const P=UI.adv.play;i=+i;[P.items[i-1],P.items[i]]=[P.items[i],P.items[i-1]];P.checked=false;render();setTimeout(()=>{const b=$$('[data-act=advUp]')[i-1];b&&b.focus()},20)},
+  advDown(i){const P=UI.adv.play;i=+i;[P.items[i+1],P.items[i]]=[P.items[i],P.items[i+1]];P.checked=false;render();setTimeout(()=>{const b=$$('[data-act=advDown]')[i+1];b&&b.focus()},20)},
+  advCheckOrd(){const P=UI.adv.play;P.checked=true;P.solved=P.items.every((x,i)=>x.i===i);if(!P.solved)P.try++;else P.stars=Math.max(1,4-P.try);try{if(!db.settings.muted)Snd.fx(P.solved?'correct':'wrong',db.settings.vol)}catch(e){}render()},
+  advClue(){const P=UI.adv.play;P.clues++;render()},
+  advRid(i){const P=UI.adv.play,c=advCh(UI.adv.ch);i=+i;if(i===c.rid.a){P.solved=true;P.stars=Math.max(1,4-P.clues)}else{P.wrong.push(i);if(P.clues<c.rid.c.length)P.clues++;else if(P.wrong.length>=2){P.failed=true;P.stars=0}}
+    try{Learn.log({q:'¿Quién soy? '+c.rid.c[0],opts:c.rid.o,a:c.rid.a,ref:c.rid.ref,e:c.teach||'',cat:c.p==='AT'?'Antiguo Testamento':'Nuevo Testamento'},i===c.rid.a,'aventura')}catch(e){}render()},
+  advCheckRec(){const P=UI.adv.play,c=advCh(UI.adv.ch);if(P.sel.some(v=>!v)){toast('Completa todos los espacios.');return}P.checked=true;P.solved=P.sel.every((v,i)=>v===c.rec.w[i]);if(!P.solved)P.try++;else P.stars=Math.max(1,4-P.try);render()},
+  advFinish(){const P=UI.adv.play;advEnd(P,P.stars|0,{})},
+  advSpeak(){advSay('Aventura Bíblica. Recorre la historia bíblica, cumple misiones y gana estrellas.')},
+  advSpeakCh(){const c=advCh(UI.adv.ch);if(c)advSay(c.n+'. '+c.intro)},
+  advSpeakQ(){const P=UI.adv.play;if(!P)return;const q=P.qs[P.i];advSay(q.q+'. '+q.opts.map((o,i)=>LET[i]+': '+o).join('. '))},
+  advFam(){UI.adv.fam=!UI.adv.fam;const d=AdvStore.get();if(UI.adv.fam&&!d.teams.length){d.teams=[{n:'Padres',pts:0},{n:'Hijos',pts:0}];AdvStore.put(d)}render()},
+  advAddTeam(){const d=AdvStore.get();d.teams.push({n:'Equipo '+(d.teams.length+1),pts:0});AdvStore.put(d);render()},
+  advDelTeam(i){const d=AdvStore.get();d.teams.splice(+i,1);AdvStore.put(d);render()},
+  advReport(){const P=UI.adv.play,c=advCh(UI.adv.ch);const q=P.qs[P.i];modal(`<h3 class="gold-t" style="margin-top:0">Reportar un error</h3><p class="small">${esc(q.q)}</p><label class="small">Motivo <select id="arR">${EREP.map(r=>`<option>${esc(r)}</option>`).join('')}</select></label><label class="small">Comentario (opcional) <input id="arT" maxlength="200"></label><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Enviar</button></div>`,(m,cl)=>{$('[data-x]',m).onclick=cl;$('[data-ok]',m).onclick=async()=>{const rep={at:Date.now(),ch:c.id,q:q.q,ref:q.ref,reason:$('#arR',m).value,text:$('#arT',m).value.trim().slice(0,200),done:false};cl();
+      if(PLAYER_ONLY&&Fb.cfg()){try{await Fb.init();const mm=Fb.m;await mm.setDoc(mm.doc(Fb.fs,'adv_rep',Fb.uid+'_'+wHash(c.id+q.q)),{uid:Fb.uid,ch:c.id,q:q.q.slice(0,200),ref:String(q.ref).slice(0,60),reason:rep.reason,text:rep.text,at:mm.serverTimestamp()});toast('Gracias: el reporte llegó al conductor.')}catch(e){toast('No se pudo enviar: '+(e.code||e.message))}}
+      else{advDB().reports.push(rep);save();toast('Gracias: el reporte quedó en la administración.')}}})}};
+/* temporizador de las preguntas */
+setInterval(()=>{const S=UI.adv;if(UI.screen!=='aventura'||!S||S.scr!=='play'||!S.play)return;const P=S.play;if(!(P.m==='q'||P.m==='fin')||P.chosen!==undefined||!P.timer||P.phase==='done')return;const el=$('[data-advend]');const left=Math.ceil((P.end-Date.now())/1000);if(el)el.textContent='⏱ '+Math.max(0,left)+' s';if(left<=0)advAnswer(-1)},250);
+document.addEventListener('keydown',e=>{if(UI.screen!=='aventura'||!UI.adv||UI.adv.scr!=='play'||$('.modal'))return;const P=UI.adv.play;if(!P||!(P.m==='q'||P.m==='fin')||P.chosen!==undefined)return;const t=e.target;if(t&&/INPUT|SELECT|TEXTAREA/.test(t.tagName))return;const k=e.key.toUpperCase();const i='1234'.indexOf(k)>=0?'1234'.indexOf(k):'ABCD'.indexOf(k);if(i>=0){e.preventDefault();advAnswer(i)}else if(k==='L'){ACT_ADV.advSpeakQ()}});
+document.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.classList&&e.target.classList.contains('advnode')){e.preventDefault();ACT_ADV.advOpen(e.target.dataset.arg)}});
+document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest('.advnode');if(g&&!e.target.closest('[data-act]:not(.advnode)')){/* el nodo usa data-act */}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;
+  if(t.matches('[data-advdiff]')){const d=AdvStore.get();d.diff=t.value;AdvStore.put(d);render()}
+  else if(t.matches('[data-advrec]')){const P=UI.adv.play;P.sel[+t.dataset.advrec]=t.value;P.checked=false}
+  else if(t.matches('[data-advteam]')){const d=AdvStore.get();const i=+t.dataset.advteam;if(d.teams[i]){d.teams[i].n=t.value.trim().slice(0,20)||('Equipo '+(i+1));AdvStore.put(d)}}});
+/* ---------- Administración ---------- */
+function advAdminScreen(S){const A=advDB();const at=S.at||'ch';const D=advDiffs();const C=advChars();
+  const tabs=[['ch','Capítulos'],['new','Nuevo capítulo'],['diff','Dificultades'],['chars','Personajes'],['rw','Recompensas'],['stats','Estadísticas'],['rep','Reportes']];
+  const T=`<div class="row" style="flex-wrap:wrap;gap:6px;margin-bottom:10px"><button class="btn sm" data-act="advTab" data-arg="map">← Mapa</button>${tabs.map(([k,n])=>`<button class="btn sm${at===k?' gold':''}" data-act="advAt" data-arg="${k}">${n}</button>`).join('')}${Fb.cfg()?'<button class="btn gold sm" data-act="advPublish">☁️ Publicar cambios para los jugadores</button>':''}</div>`;
+  let b='';const all=[...ADV_CH,...A.custom];
+  if(at==='ch')b=all.map(c=>{const o=A.ch[c.id]||{};const on=o.on!==false&&c.on!==false;return`<section class="card arow"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span style="font-size:26px">${c.ic}</span><div style="flex:1;min-width:180px"><b>${esc(o.n||c.n)}</b> <span class="pill">${c.p}</span>${on?'':' <span class="pill">desactivado</span>'}${c.custom?' <span class="pill">creado</span>':''}<p class="tiny mut" style="margin:2px 0">${c.q.length+((o.xq||[]).length)} preguntas · guía ${esc((C[o.g||c.g]||{}).n||'')}</p></div>
+     <button class="btn sm" data-act="advEditCh" data-arg="${esc(c.id)}">Editar historia</button><button class="btn sm" data-act="advAddQ" data-arg="${esc(c.id)}">➕ Pregunta</button><button class="btn sm${on?' bad':''}" data-act="advToggle" data-arg="${esc(c.id)}">${on?'Desactivar':'Publicar'}</button></div></section>`}).join('');
+  if(at==='new')b=`<section class="card"><p class="small mut">Un capítulo nuevo se agrega al final del recorrido elegido, con misión de preguntas y prueba final. Después agrégale preguntas con «➕ Pregunta» (cada una con referencia RVR1960 válida).</p>
+    <label class="small">Nombre <input id="anN" maxlength="40"></label><label class="small">Recorrido <select id="anP"><option value="AT">Antiguo Testamento</option><option value="NT">Nuevo Testamento</option></select></label>
+    <label class="small">Ícono (emoji) <input id="anI" maxlength="4" value="📖"></label><label class="small">Guía <select id="anG">${Object.entries(C).map(([k,c])=>`<option value="${k}">${esc(c.n)}</option>`).join('')}</select></label>
+    <label class="small">Historia introductoria (narración propia, no texto bíblico) <textarea id="anT" rows="3" maxlength="500"></textarea></label><label class="small">Pasajes para leer (ej.: Rut 1:1-22; 4:13-17) <input id="anR" maxlength="160"></label>
+    <label class="small">Libros (separados por coma) <input id="anB" maxlength="120" placeholder="Rut"></label><label class="small">Enseñanza <input id="anE" maxlength="200"></label><p id="anErr" class="small" style="color:#ff8a8a"></p><button class="btn gold" data-act="advCreate">Crear capítulo</button></section>`;
+  if(at==='diff')b=`<p class="small mut">Requisitos de cada nivel de dificultad.</p>${Object.entries(D).map(([k,v])=>`<section class="card arow"><b>${v.ic} ${esc(v.n)}</b><div class="grid g4"><label class="small">Segundos (0 = sin límite) <input type="number" min="0" max="120" data-advd="${k}:timer" value="${v.timer}"></label><label class="small">% para aprobar <input type="number" min="30" max="100" data-advd="${k}:pass" value="${v.pass}"></label><label class="small">Multiplicador de XP <input type="number" step="0.1" min="0.5" max="3" data-advd="${k}:mult" value="${v.mult}"></label><label class="small">Preguntas extra en la final <input type="number" min="0" max="10" data-advd="${k}:extra" value="${v.extra}"></label></div></section>`).join('')}`;
+  if(at==='chars')b=Object.entries(C).map(([k,c])=>`<section class="card arow"><div class="grid g3"><label class="small">Nombre <input data-advc="${k}:n" value="${esc(c.n)}" maxlength="30"></label><label class="small">Ícono <input data-advc="${k}:ic" value="${esc(c.ic)}" maxlength="4"></label><label class="small">Descripción <input data-advc="${k}:d" value="${esc(c.d)}" maxlength="200"></label></div></section>`).join('');
+  if(at==='rw')b=`<section class="card"><div class="grid g2"><label class="small">XP por estrella <input type="number" min="0" max="100" data-advrw="star" value="${A.rw.star}"></label><label class="small">XP al superar la prueba final <input type="number" min="0" max="500" data-advrw="fin" value="${A.rw.fin}"></label></div><p class="small mut">Pergaminos, fragmentos de mapa, sellos y trofeos se entregan solos. Las insignias de la aventura se configuran en <button class="btn sm" data-go="logros">🏅 Logros → Administración</button>.</p></section>`;
+  if(at==='stats'){const ind=(()=>{try{return JSON.parse(localStorage.getItem('dbfe_adv')||'null')}catch(e){return null}})()||{ch:{},hist:[]};const fam=(famDB().adv)||{ch:{},hist:[]};
+    const row=c=>{const a=ind.ch[c.id]||{},f=fam.ch[c.id]||{};return`<tr><td>${c.ic} ${esc(c.n)}</td><td>${a.done?'✅':''} ${advStarsOf(ind,c)}★</td><td>${f.done?'✅':''} ${advStarsOf(fam,c)}★</td><td>${ind.hist.filter(h=>h.ch===c.id).length+fam.hist.filter(h=>h.ch===c.id).length}</td></tr>`};
+    b=`<p class="small mut">Estadísticas de este dispositivo (individual y familiar). El progreso de cada jugador se guarda en su propio celular por privacidad.</p><table class="tbl"><thead><tr><th>Capítulo</th><th>Individual</th><th>Familia</th><th>Misiones jugadas</th></tr></thead><tbody>${advChapters().map(row).join('')}</tbody></table>`}
+  if(at==='rep'){const L=A.reports;b=`${Fb.cfg()?'<button class="btn sm" data-act="advPullRep">☁️ Traer reportes de los jugadores</button>':''}<table class="tbl"><thead><tr><th>Fecha</th><th>Capítulo</th><th>Pregunta</th><th>Motivo</th><th></th></tr></thead><tbody>${L.map((r,i)=>`<tr><td class="small">${new Date(r.at).toLocaleDateString('es')}</td><td class="small">${esc((advCh(r.ch)||{}).n||r.ch)}</td><td class="small">${esc(r.q)} <span class="mut">(${esc(r.ref||'')})</span>${r.text?'<br><i>'+esc(r.text)+'</i>':''}</td><td class="small">${esc(r.reason)}</td><td>${r.done?'✅':`<button class="btn sm" data-act="advRepDone" data-arg="${i}">Revisado</button>`}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">Sin reportes.</td></tr>'}</tbody></table>`}
+  return shell('Aventura Bíblica · Administración',T+b,'aventura')}
+Object.assign(ACT_ADV,{advAt(a){UI.adv.at=a;render()},
+  advToggle(id){const A=advDB();const cu0=A.custom.find(c=>c.id===id);const o0=A.ch[id]||{};if(cu0&&o0.on===false||cu0&&cu0.on===false&&o0.on!==true){if((cu0.q.length+((o0.xq||[]).length))<4){toast('Agrega al menos 4 preguntas antes de publicar el capítulo.');return}}const o=A.ch[id]=A.ch[id]||{};o.on=o.on===false?true:false;const cu=A.custom.find(c=>c.id===id);if(cu)cu.on=o.on;try{Fame.audit('Aventura: capítulo '+(o.on?'publicado':'desactivado'),id,'')}catch(e){}commit()},
+  advEditCh(id){const A=advDB();const base=[...ADV_CH,...A.custom].find(c=>c.id===id);const o=A.ch[id]||{};const C=advChars();
+    modal(`<h3 class="gold-t" style="margin-top:0">Editar «${esc(base.n)}»</h3><label class="small">Nombre <input id="aeN" maxlength="40" value="${esc(o.n||base.n)}"></label><label class="small">Guía <select id="aeG">${Object.entries(C).map(([k,c])=>`<option value="${k}"${(o.g||base.g)===k?' selected':''}>${esc(c.n)}</option>`).join('')}</select></label>
+     <label class="small">Historia introductoria (narración, no texto bíblico) <textarea id="aeT" rows="4" maxlength="600">${esc(o.intro||base.intro)}</textarea></label><label class="small">Enseñanza <input id="aeE" maxlength="200" value="${esc(o.teach||base.teach||'')}"></label>
+     <div class="row" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Guardar</button></div>`,(m,cl)=>{$('[data-x]',m).onclick=cl;$('[data-ok]',m).onclick=()=>{const t=$('#aeT',m).value.trim();if(t.length<20){toast('La historia es muy corta.');return}A.ch[id]={...o,n:$('#aeN',m).value.trim()||base.n,g:$('#aeG',m).value,intro:t,teach:$('#aeE',m).value.trim()};try{Fame.audit('Aventura: historia editada',base.n,'')}catch(e){}cl();commit();toast('Guardado.')}})},
+  advAddQ(id){const A=advDB();modal(`<h3 class="gold-t" style="margin-top:0">Nueva pregunta</h3><label class="small">Pregunta <input id="aqQ" maxlength="200"></label>${[0,1,2,3].map(i=>`<label class="small">Opción ${LET[i]}${i===0?' (la correcta)':''} <input id="aqO${i}" maxlength="80"></label>`).join('')}
+     <label class="small">Referencia RVR1960 (ej.: Rut 1:16) <input id="aqR" maxlength="60"></label><label class="small">Explicación <input id="aqE" maxlength="240"></label><p id="aqErr" class="small" style="color:#ff8a8a"></p><div class="row" style="justify-content:flex-end"><button class="btn ghost" data-x>Cancelar</button><button class="btn gold" data-ok>Agregar</button></div>`,(m,cl)=>{$('[data-x]',m).onclick=cl;
+     $('[data-ok]',m).onclick=()=>{const q=$('#aqQ',m).value.trim(),o=[0,1,2,3].map(i=>$('#aqO'+i,m).value.trim()),r=$('#aqR',m).value.trim(),e=$('#aqE',m).value.trim();const E=$('#aqErr',m);
+       if(q.length<8){E.textContent='Escribe la pregunta.';return}if(o.some(x=>!x)||new Set(o.map(wNorm)).size<4){E.textContent='Escribe cuatro opciones distintas.';return}const R=eRef(r);if(!R.ok){E.textContent='La referencia no es válida: '+(R.issue||'revisa el libro, capítulo y versículo.');return}
+       const o2=A.ch[id]=A.ch[id]||{};o2.xq=o2.xq||[];if(o2.xq.some(x=>wNorm(x[0])===wNorm(q))){E.textContent='Esa pregunta ya existe en el capítulo.';return}o2.xq.push([q,o,0,r,e]);const cu=A.custom.find(c=>c.id===id);try{Fame.audit('Aventura: pregunta agregada',id+' · '+q.slice(0,60),'')}catch(x){}cl();commit();toast('Pregunta agregada.')}})},
+  advCreate(){const A=advDB();const g=x=>$(x).value.trim();const E=$('#anErr');const n=g('#anN'),t=g('#anT'),r=g('#anR');if(n.length<3){E.textContent='Escribe un nombre.';return}if(t.length<20){E.textContent='Escribe una historia introductoria.';return}const R=eRef(r);if(!R.ok){E.textContent='Los pasajes no son válidos: '+(R.issue||'');return}
+    const id='c'+Date.now().toString(36);A.custom.push({id,p:$('#anP').value,n,ic:g('#anI')||'📖',g:$('#anG').value,bk:g('#anB').split(',').map(s=>s.trim()).filter(Boolean),refs:r,intro:t,teach:g('#anE'),ctx:'',q:[],custom:true,on:true});A.ch[id]={on:false};
+    try{Fame.audit('Aventura: capítulo creado',n,'')}catch(e){}UI.adv.at='ch';commit();toast('Capítulo creado (desactivado). Agrégale al menos 4 preguntas y publícalo.')},
+  advRepDone(i){advDB().reports[+i].done=true;commit()},
+  async advPublish(){try{await Fb.init();const A=advDB();const pub={ch:A.ch,custom:A.custom,diff:A.diff,chars:A.chars,rw:A.rw};await Fb.m.setDoc(Fb.m.doc(Fb.fs,'adv_cfg','main'),{j:JSON.stringify(pub),at:Fb.m.serverTimestamp()});toast('Publicado para los jugadores.')}catch(e){toast('No se pudo publicar: '+(e.code||e.message||e))}},
+  async advPullRep(){try{await Fb.init();const q=await Fb.m.getDocs(Fb.m.collection(Fb.fs,'adv_rep'));const A=advDB();let n=0;q.docs.forEach(s=>{const x=s.data();if(!A.reports.some(r=>r.id===s.id)){A.reports.push({id:s.id,at:x.at&&x.at.toMillis?x.at.toMillis():Date.now(),ch:x.ch,q:x.q,ref:x.ref,reason:x.reason,text:x.text,done:false});n++}});commit();toast(n+' reportes nuevos.')}catch(e){toast('No se pudieron traer: '+(e.code||e.message||e))}}});
+document.addEventListener('change',e=>{const t=e.target;if(!t||!t.matches)return;const A=()=>advDB();
+  if(t.matches('[data-advd]')){const[k,f]=t.dataset.advd.split(':');const v=parseFloat(t.value);if(isNaN(v))return;const o=A().diff[k]=A().diff[k]||{};o[f]=f==='mult'?Math.min(3,Math.max(.5,v)):Math.round(v);try{Fame.audit('Aventura: dificultad '+k,f+' = '+o[f],'')}catch(x){}commit()}
+  else if(t.matches('[data-advc]')){const[k,f]=t.dataset.advc.split(':');const o=A().chars[k]=A().chars[k]||{};o[f]=t.value.trim();commit()}
+  else if(t.matches('[data-advrw]')){const v=parseInt(t.value);if(!isNaN(v)){A().rw[t.dataset.advrw]=v;commit()}}});
+const ADV_RULES=`
+    // ===== Aventura Bíblica: configuración publicada y reportes de errores =====
+    match /adv_cfg/{doc} { allow read: if true; allow write: if isAdmin(); }
+    match /adv_rep/{id} {
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid
+        && id.matches(request.auth.uid + '_.*')
+        && request.resource.data.keys().hasOnly(['uid','ch','q','ref','reason','text','at'])
+        && request.resource.data.q is string && request.resource.data.q.size() <= 200
+        && request.resource.data.text is string && request.resource.data.text.size() <= 200
+        && request.resource.data.at == request.time;
+      allow read, delete: if isAdmin();
+      allow update: if false;
+    }`;
 /* ===================== PARTICIPANTES ===================== */
 function addPlayer(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name){toast('Escribe un nombre.');return null}if(name.length>40){toast('Máximo 40 caracteres.');return null}
   if(db.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ya existe un participante con ese nombre.');return null}
@@ -5009,7 +5492,7 @@ const ACT={
   resetLib(){ask('¿Restaurar la biblioteca inicial? Se conservan las preguntas que creaste o importaste.',()=>{const mine=db.questions.filter(q=>q.custom);db.questions=[...mine,...seedQuestions()];commit();toast('Biblioteca restaurada.')},{okLbl:'Restaurar'})},
   wipe(){ask('¿Borrar TODOS los datos (preguntas propias, participantes, historial y partida)? No se puede deshacer.',()=>{db=freshDB();UI.setup=null;UI.screen='menu';commit();toast('Datos borrados.')},{okLbl:'Borrar todo',danger:true})}
 };
-Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,ACT_RM,ACT_ACH,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
+Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,ACT_RM,ACT_ACH,ACT_ADV,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
 document.addEventListener('click',e=>{Snd.resume();const g=e.target.closest('[data-go]');if(g){e.preventDefault();const k=g.dataset.go;if(k==='ruleta'){UI.setup=defSetup('ruleta');UI.screen='setup'}else{if(k==='setup'&&!UI.setup)UI.setup=defSetup();UI.screen=k}$$('.modal').forEach(m=>m.remove());render();scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a.dataset.arg)}});
 document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(!f)return;e.preventDefault();if(f==='aiSend'){aiSend(e.target.elements.q.value);return}if(f==='pjoin'){Snd.resume();return pJoin(e.target.elements.code.value,e.target.elements.name.value)}
@@ -5090,6 +5573,7 @@ function boot(){if(IS_REMOTE){const qs=new URLSearchParams(location.search);cons
   const qs=new URLSearchParams(location.search);const fb=qs.get('fb');if(fb&&!FIREBASE_CONFIG&&!db.settings.fbConfig){try{const c=parseFbConfig(JSON.parse(decodeURIComponent(escape(atob(fb)))));if(c)localStorage.setItem('dbfe_fbcfg',JSON.stringify(c))}catch(e){}}
   if(location.hash==='#edicion'){UI.screen='edicion';PLAYER_ONLY=true}
   if(location.hash==='#logros'){UI.screen='logros';PLAYER_ONLY=true}
+  if(location.hash==='#aventura'){UI.screen='aventura';PLAYER_ONLY=true}
   if(location.hash==='#familia'){UI.screen='familia';PLAYER_ONLY=true}
   if(location.hash==='#accesibilidad'){UI.screen='access';PLAYER_ONLY=true}
   if(location.hash==='#asistente'){UI.screen='ai';PLAYER_ONLY=true}
