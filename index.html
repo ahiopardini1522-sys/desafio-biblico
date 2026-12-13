@@ -197,6 +197,7 @@ td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
 .Lcap{position:absolute;inset:0;z-index:10}
 .Lfs{position:absolute;right:12px;bottom:12px;z-index:20;opacity:0;transition:opacity .3s}
 .L:hover .Lfs,.Lfs.show{opacity:1}
+.rmExit:not(.show){pointer-events:none}
 #liveRoot{position:fixed;inset:0;z-index:100;background:#000}
 #liveRoot.frame{display:grid;place-items:center}
 #liveRoot.frame>.L{width:min(100vw,calc(100vh*9/16));height:min(100vh,calc(100vw*16/9))}
@@ -1154,7 +1155,7 @@ function shell(title,body,back='menu'){return`<header class="top"><button class=
 const V={};
 V.welcome=()=>`<section class="welcome"><div class="rays"></div><div style="position:relative"><div class="logo shine" style="margin:0 auto">${LOGO}</div><h1>Desafío Bíblico</h1><h2>Unidos en Fe</h2><p>«Bienvenidos a Desafío Bíblico – Unidos en Fe. ¡Aprendamos jugando y creciendo en la Palabra de Dios!»</p><button class="btn gold" style="min-height:58px;padding:14px 34px;font-size:19px" data-act="enter">Comenzar</button></div></section>`;
 V.menu=()=>{const g=db.game,active=g&&g.phase!=='finished';
-  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
+  const items=[['setup','play','Iniciar nuevo juego','Elige dinámica y opciones'],['tours','trophy','Campeonatos bíblicos',db.tournaments.length?db.tournaments.length+' campeonatos':'Torneos, cuadro y premiación'],['edicion','book','Desafío Bíblico del Día','10 preguntas diarias, ranking mundial y por país'],['daily','book','Desafío del día','Pregunta diaria, racha y calendario'],['weekly','book','Versículo de la semana','Leer, practicar y memorizar'],['academy','book','Academia Bíblica','Cursos, evaluaciones y certificados'],['intl','trophy','Copa Internacional','Países, rankings y Copa Mundial'],['show','play','Programa Show','Presentación televisiva para el LIVE'],['ai','book','Asistente Bíblico','Chat bíblico, generador de preguntas y programas'],['familia','users','Modo familiar','Padres contra hijos, equipos y juego cooperativo'],['access','gear','Accesibilidad','Texto, contraste, voz, tema claro'],['remota','tv','Ver pantalla remota','Este equipo muestra el LIVE con un PIN'] ,['fame','trophy','Salón de la Fama','Ranking, campeón del mes e insignias'],['game','cont','Continuar partida',active?DYNM[g.dyn].name+' · pregunta '+(g.idx+1)+'/'+g.slots.length:'No hay partida en curso'],['library','book','Biblioteca de preguntas',db.questions.length+' preguntas'],['ruleta','wheel','Ruleta bíblica','8 categorías'],['players','users','Participantes',db.players.length+' registrados'],['ranking','trophy','Clasificación','Podio y posiciones'],['history','clock','Historial','Partidas y estadísticas'],['settings','gear','Configuración','Sonidos, tiempos, puntaje'],['join','users','Unirme a una sala','Jugar desde el celular con un código'],['practice','book','Modo práctica','Jugar solo, sin sala']];
   return`<main class="wrap"><div class="hero"><div class="logo">${LOGO}</div><div><h1>Desafío Bíblico – Unidos en Fe</h1><p class="mut" style="margin:6px 0 0">Programa de concursos bíblicos para TikTok LIVE · Reina-Valera 1960</p></div></div>
   ${active?`<div class="banner"><span>Hay una partida guardada: <b>${esc(DYNM[g.dyn].name)}</b>, pregunta ${g.idx+1} de ${g.slots.length}.</span><button class="btn gold sm" data-go="game">Continuar</button></div>`:''}
   ${Store.ok?'':`<div class="banner">El navegador bloquea el guardado local: la app funciona, pero no recordará los datos al cerrar.</div>`}
@@ -1336,7 +1337,7 @@ V.help=()=>shell('Ayuda y publicación',`<div class="grid g2"><section class="ca
  <section class="card"><h3 class="gold-t">Publicarla gratis en internet</h3><ol class="small"><li>Descarga el archivo <b>index.html</b>.</li><li>Para probar localmente: ábrelo con doble clic en Chrome o Edge.</li><li>GitHub Pages: crea un repositorio, sube index.html, entra a Settings → Pages, elige la rama «main» y guarda. En un minuto tendrás una dirección del tipo usuario.github.io/repositorio.</li><li>Alternativa: arrastra la carpeta a app.netlify.com/drop.</li></ol>
  <h3 class="gold-t">Texto bíblico</h3><p class="small">Referencias y citas breves de la Reina-Valera 1960 © Sociedades Bíblicas en América Latina, © renovado 1988 Sociedades Bíblicas Unidas. Las preguntas son originales. Para reproducir grandes porciones del texto se requiere permiso de SBU.</p></section></div>`);
 
-const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access'];
+const OPEN_SCR=['welcome','join','practice','lock','famePublic','daily','weekly','academy','intl','ai','edicion','familia','access','remota'];
 function pinHash(p){let h=2166136261;for(const ch of String(p)+'|dbfe'){h^=ch.codePointAt(0);h=Math.imul(h,16777619)>>>0}return h.toString(36)}
 function unlocked(){if(!db.settings.pin)return true;try{return sessionStorage.getItem('dbfe_unlock')===db.settings.pin}catch(e){return UI.unlocked===db.settings.pin}}
 V.lock=()=>`<section class="pw"><div class="logo" style="width:110px;margin:20px auto 6px">${LOGO}</div><h1 class="cz gold-t" style="text-align:center;font-size:26px">Panel del conductor</h1><p class="mut" style="text-align:center">Este panel está protegido. Solo el conductor autorizado puede controlar partidas y campeonatos.</p>
@@ -1571,7 +1572,7 @@ function renderPlayer(){const app=$('#app');if(!app)return;let h='';const r=P.ro
     <form class="card grid" data-form="pjoin"><label class="f">Tu nombre o apodo<input type="text" name="name" maxlength="30" value="${esc(s.name||pName())}" autocomplete="nickname"></label><label class="f">Código de sala<input type="text" name="code" maxlength="6" value="${esc(pre)}" style="text-transform:uppercase;letter-spacing:.3em;font-weight:800;font-size:22px;text-align:center" autocomplete="off"></label>
     ${P.err?`<p role="alert" style="color:var(--bad);margin:0">${esc(P.err)}</p>`:''}<button class="btn gold" style="min-height:54px;font-size:18px" ${P.busy?'disabled':''}>${P.busy?'Entrando…':'Entrar a la sala'}</button></form>
     <p class="small mut" style="text-align:center">${Sala.kind()==='firebase'?'Conexión en línea activa.':'Sin conexión en línea configurada: solo funcionan salas de prueba en este mismo navegador.'}</p>
-    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
+    <div class="row" style="justify-content:center;margin-top:8px"><button class="btn gold" data-go="edicion">📅 Desafío Bíblico del Día</button><button class="btn gold" data-go="daily">📖 Desafío del día</button><button class="btn gold" data-go="familia">👨‍👩‍👧 Modo familiar</button><button class="btn" data-go="access">♿ Accesibilidad</button><button class="btn" data-go="remota">📺 Ver pantalla remota</button><button class="btn gold" data-go="weekly">📜 Versículo de la semana</button><button class="btn gold" data-go="academy">🎓 Academia Bíblica</button><button class="btn gold" data-go="intl">🌎 Copa Internacional</button>${aiURL()?'<button class="btn gold" data-go="ai">🤖 Asistente Bíblico</button>':''}<button class="btn ghost" data-go="famePublic">🏆 Salón de la Fama</button><button class="btn ghost" data-go="practice">Jugar solo (modo práctica)</button>${P.lockLink?'':'<button class="btn ghost" data-go="menu">Menú</button>'}</div></section>`;
     app.innerHTML=h;return}
   if(r.banned&&r.banned[P.be.uid]){app.innerHTML=`<section class="pw"><div class="card" style="text-align:center"><h2 class="gold-t">Fuiste retirado de la sala</h2><p>El conductor quitó tu participación.</p><button class="btn" data-act="pLeave">Salir</button></div></section>`;return}
   const q=r.q||{},rv=r.reveal&&r.reveal.qn===q.qn?r.reveal:null,sent=P.sent[q.qn],me=r.rank&&r.rank[P.be.uid];let body='';
@@ -4485,6 +4486,8 @@ const REMOTE_RULES=`
         && request.resource.data.srv == request.time;
       allow delete: if signedIn() && resource.data.owner == request.auth.uid;
     }`;
+async function rmPinId(pin){const c=Fb.cfg()||{};const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('dbfe-remota|'+(c.projectId||'')+'|'+pin));return'p'+[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('').slice(0,31)}
+const rmPinOk=p=>/^[0-9]{4,8}$/.test(p);
 function rmCode(){const A='ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';const b=new Uint8Array(16);crypto.getRandomValues(b);return[...b].map(x=>A[x%A.length]).join('')}
 /* Quita lo que no debe verse antes de revelar (el orden correcto en «Ordenar») */
 function rmClean(S){const j=JSON.parse(JSON.stringify(S||{}));(function w(o){if(!o||typeof o!=='object')return;if(o.orderAns&&o.phase!=='revealed'){delete o.orderAns;delete o.orderLet}for(const k in o)w(o[k])})(j);return j}
@@ -4496,47 +4499,61 @@ const Remote={t:0,timer:null,last:'',err:'',ok:0,
   push(){if(!this.on()||PLAYER_ONLY||IS_LIVE||IS_REMOTE)return;clearTimeout(this.timer);const wait=Math.max(0,300-(Date.now()-this.t));this.timer=setTimeout(()=>this.send(),wait)},
   async send(){this.t=Date.now();const S=rmClean(liveState.cache||liveState());const j=JSON.stringify(S);if(j===this.last)return;
     try{await Fb.init();const m=Fb.m;await m.setDoc(m.doc(Fb.fs,'live_remote',db.settings.remote),{owner:Fb.uid,j,cl:Date.now(),srv:m.serverTimestamp()});this.last=j;this.ok=Date.now();this.err='';paintRmStatus()}
-    catch(e){this.err=(e.code==='permission-denied'?'Las reglas no lo permiten: vuelve a publicar firestore.rules.':(e.code?e.code+' · ':'')+(e.message||e));paintRmStatus()}},
+    catch(e){this.err=(e.code==='permission-denied'?(db.settings.remotePin?'Ese PIN ya lo usa otro equipo (o faltan publicar las reglas). Elige otro PIN.':'Las reglas no lo permiten: vuelve a publicar firestore.rules.'):(e.code?e.code+' · ':'')+(e.message||e));paintRmStatus()}},
+  async setPin(pin){const old=db.settings.remote;if(old&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',old))}catch(e){}db.settings.remotePin=pin;db.settings.remote=await rmPinId(pin);this.last='';this.ok=0;this.err='';commit();await this.send()},
   start(){if(!db.settings.remote)db.settings.remote=rmCode();this.last='';commit();this.send()},
-  async stop(){const c=db.settings.remote;delete db.settings.remote;commit();if(c&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',c))}catch(e){}},
+  async stop(){const c=db.settings.remote;delete db.settings.remote;delete db.settings.remotePin;commit();if(c&&Fb.cfg())try{await Fb.init();await Fb.m.deleteDoc(Fb.m.doc(Fb.fs,'live_remote',c))}catch(e){}},
   renew(){this.stop().then(()=>{this.start();Remote.menu()})},
   menu(){if(!Fb.cfg()){modal(`<h3 class="gold-t" style="margin-bottom:10px">Pantalla en otro celular</h3><p>Para manejar la pantalla LIVE desde este equipo y mostrarla en otro, primero configura Firebase en <b>Configuración → Sala interactiva</b>.</p><div class="row" style="justify-content:flex-end"><button class="btn gold" data-x>Entendido</button></div>`,(m,c)=>{$('[data-x]',m).onclick=c});return}
-    if(!db.settings.remote)this.start();const url=rmLink(db.settings.remote);
+    const pin=db.settings.remotePin||'';
     modal(`<h3 class="gold-t" style="margin-bottom:6px">📱 Pantalla en otro celular</h3>
-      <p class="small mut" style="margin-top:0">Abre este enlace en el celular con el que transmites. Ese celular muestra solo la pantalla LIVE y tú controlas todo desde aquí: preguntas, respuestas, puntos y escenas.</p>
-      <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center"><div id="rmQR" style="background:#fff;padding:8px;border-radius:10px;width:196px;height:196px" aria-label="Código QR del enlace"></div>
-      <div style="flex:1;min-width:200px"><ol class="small" style="padding-left:18px;margin:0"><li>En el celular, escanea el QR o abre el enlace.</li><li>Toca «Activar sonido» y pon la pantalla completa.</li><li>Inicia tu transmisión compartiendo la pantalla de ese celular.</li></ol>
-      <p id="rmSt" class="small" style="margin:8px 0 0"></p></div></div>
-      <input readonly value="${esc(url)}" aria-label="Enlace de la pantalla remota" style="margin-top:10px;font-size:12px">
-      <div class="row" style="margin-top:10px"><button class="btn gold sm" data-c>Copiar enlace</button><button class="btn sm" data-r>Cambiar código</button><button class="btn bad sm" data-s>Desactivar</button><button class="btn ghost sm" data-x>Cerrar</button></div>
-      <p class="tiny mut" style="margin:8px 0 0">Quien tenga el enlace puede ver la pantalla LIVE, igual que tu público. «Cambiar código» deja sin acceso al enlace anterior.</p>`,(m,c)=>{
-      setTimeout(()=>drawQR($('#rmQR'),url),30);paintRmStatus();
-      $('[data-c]',m).onclick=()=>{try{navigator.clipboard.writeText(url).then(()=>toast('Enlace copiado.'),()=>textOut('Pantalla remota','enlace.txt',url,'text/plain'))}catch(e){textOut('Pantalla remota','enlace.txt',url,'text/plain')}};
-      $('[data-r]',m).onclick=()=>{c();Remote.renew()};
-      $('[data-s]',m).onclick=()=>{c();Remote.stop().then(()=>toast('Pantalla remota desactivada.'))};
-      $('[data-x]',m).onclick=c})}
+      <p class="small mut" style="margin-top:0">Elige un PIN y escribe el mismo en el celular con el que transmites. Ese celular muestra solo la pantalla LIVE y tú controlas todo desde aquí.</p>
+      <label class="small" for="rmPin">PIN de la pantalla (4 a 8 números)</label>
+      <div class="row" style="margin-top:4px"><input id="rmPin" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(pin)}" placeholder="Ej.: 482915" style="flex:1;min-width:140px;font-size:22px;letter-spacing:4px;text-align:center"><button class="btn gold" data-p>${pin?'Cambiar PIN':'Activar'}</button></div>
+      <p id="rmErr" class="small" style="color:#ff8a8a;margin:6px 0 0"></p>
+      <ol class="small" style="padding-left:18px;margin:10px 0 0"><li>En el celular abre la app (o la página web) → <b>Menú → Ver pantalla remota</b>.</li><li>Escribe el mismo PIN y toca «Conectar».</li><li>Toca «Activar el sonido», pon pantalla completa y transmite esa pantalla.</li></ol>
+      <p id="rmSt" class="small" style="margin:8px 0 0"></p>
+      <p class="tiny mut" style="margin:6px 0 0">Usa un PIN de 6 números o más: quien lo sepa puede ver la pantalla LIVE (lo mismo que ve tu público), pero solo este equipo la controla.</p>
+      <div class="row" style="margin-top:10px">${pin?'<button class="btn sm" data-c>Copiar enlace directo</button><button class="btn bad sm" data-s>Desactivar</button>':''}<button class="btn ghost sm" data-x>Cerrar</button></div>`,(m,c)=>{
+      paintRmStatus();const inp=$('#rmPin',m),er=$('#rmErr',m);
+      $('[data-p]',m).onclick=async()=>{const v=(inp.value||'').trim();if(!rmPinOk(v)){er.textContent='El PIN debe tener de 4 a 8 números.';inp.focus();return}er.textContent='';await Remote.setPin(v);c();Remote.menu()};
+      inp.onkeydown=e=>{if(e.key==='Enter')$('[data-p]',m).click()};
+      const cb=$('[data-c]',m);if(cb)cb.onclick=()=>{const url=rmLink(db.settings.remote);try{navigator.clipboard.writeText(url).then(()=>toast('Enlace copiado.'),()=>textOut('Pantalla remota','enlace.txt',url,'text/plain'))}catch(e){textOut('Pantalla remota','enlace.txt',url,'text/plain')}};
+      const sb=$('[data-s]',m);if(sb)sb.onclick=()=>{c();Remote.stop().then(()=>toast('Pantalla remota desactivada.'))};
+      $('[data-x]',m).onclick=c;if(!pin)setTimeout(()=>inp.focus(),50)})}
 };
-function paintRmStatus(){const el=$('#rmSt');if(!el)return;el.innerHTML=Remote.err?'❌ '+esc(Remote.err):Remote.ok?'✅ Enviando la pantalla en vivo.':'⏳ Conectando…'}
+function paintRmStatus(){const el=$('#rmSt');if(!el)return;if(!db.settings.remote){el.innerHTML='';return}el.innerHTML=Remote.err?'❌ '+esc(Remote.err):Remote.ok?'✅ Enviando la pantalla en vivo.':'⏳ Conectando…'}
 /* Cada vez que cambia la pantalla LIVE, también se envía al otro celular */
 {const _pub=pub;pub=function(){_pub();Remote.push()}}
 /* ---------- Equipo que muestra la pantalla remota ---------- */
 function bootRemote(){document.title='Pantalla LIVE remota – Desafío Bíblico';PLAYER_ONLY=true;const code=location.hash.slice(8);
-  const r=document.createElement('div');r.id='liveRoot';r.innerHTML=`<button class="btn sm Lfs" aria-label="Pantalla completa">⛶ Pantalla completa</button><div class="rmMsg" role="status" style="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:40;max-width:90vw;text-align:center;color:#f3d88a;font-size:18px">Conectando con el conductor…</div>`;
+  const r=document.createElement('div');r.id='liveRoot';r.innerHTML=`<button class="btn sm Lfs" aria-label="Pantalla completa">⛶ Pantalla completa</button><button class="btn sm Lfs rmExit" style="left:12px;right:auto" aria-label="Salir de la pantalla remota">✕ Salir</button><div class="rmMsg" role="status" style="position:fixed;left:50%;top:40%;transform:translateX(-50%);z-index:40;max-width:90vw;text-align:center;color:#f3d88a;font-size:18px">Conectando con el conductor…</div>`;
   r.appendChild(LIVEEL);document.body.appendChild(r);const app=$('#app');app&&app.remove();const msg=$('.rmMsg',r);
   let S=null,d=null,soundOn=false;const ds=[];
   const apply=(s,snd)=>{S=s;const o=s.orient;r.className=o==='auto'||!o?'':'frame'+(o==='h'?' h':'');paintLive(LIVEEL,S,{sound:snd&&soundOn})};
   const u=document.createElement('button');u.className='btn gold';u.style.cssText='position:fixed;left:50%;bottom:20px;transform:translateX(-50%);z-index:50';u.textContent='🔊 Toca para activar el sonido';u.onclick=()=>{Snd.resume();soundOn=true;u.remove()};r.appendChild(u);
-  const fs=$('.Lfs',r);fs.onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen()).catch(()=>{})}catch(e){}};
-  let hide;const show=()=>{fs.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>fs.classList.remove('show'),2500)};addEventListener('mousemove',show);addEventListener('touchstart',show);
+  const fs=$('.Lfs',r),ex=$('.rmExit',r);fs.onclick=()=>{try{(document.fullscreenElement?document.exitFullscreen():r.requestFullscreen()).catch(()=>{})}catch(e){}};ex.onclick=()=>{try{document.fullscreenElement&&document.exitFullscreen()}catch(e){}location.hash='';location.replace(location.pathname+location.search)};
+  let hide;const show=()=>{fs.classList.add('show');ex.classList.add('show');clearTimeout(hide);hide=setTimeout(()=>{fs.classList.remove('show');ex.classList.remove('show')},3500)};addEventListener('mousemove',show);addEventListener('touchstart',show);
   addEventListener('resize',()=>{if(S){LIVEEL._sig=null;paintLive(LIVEEL,S)}});
   (function f(){if(S)tickLive(LIVEEL,S);requestAnimationFrame(f)})();
   if(!Fb.cfg()){msg.textContent='Este enlace no trae la configuración de Firebase. Pide al conductor que lo copie otra vez desde «Pantalla LIVE → Otro celular».';return}
   Fb.init().then(()=>{const m=Fb.m;m.onSnapshot(m.doc(Fb.fs,'live_remote',code),snap=>{
-    if(!snap.exists()){S=null;LIVEEL.innerHTML='';msg.style.display='';msg.textContent='El conductor desactivó esta pantalla o cambió el código. Pídele el enlace nuevo.';return}
+    if(!snap.exists()){S=null;LIVEEL.innerHTML='';msg.style.display='';msg.textContent='Todavía no hay pantalla con ese PIN. Revisa que el conductor la haya activado con el mismo PIN (LIVE → En otro celular). Toca la pantalla y «Salir» para cambiar el PIN.';return}
     const v=snap.data(),fc=!!(snap.metadata&&snap.metadata.fromCache);if(fc&&!S)return;let s;try{s=JSON.parse(v.j)}catch(e){return}
     if(!fc&&v.cl){ds.push(Date.now()-v.cl);if(ds.length>12)ds.shift();d=Math.min(...ds)}
     msg.style.display='none';apply(rmShift(s,d||0),true)},e=>{msg.style.display='';msg.textContent='❌ No se pudo conectar: '+(e.code==='permission-denied'?'las reglas de Firebase no lo permiten (el conductor debe publicar firestore.rules actualizado).':(e.code||e.message||e))})})
   .catch(e=>{msg.textContent='❌ No se pudo conectar con Firebase: '+((e.code?e.code+' · ':'')+(e.message||e))})}
+
+/* ---------- Pantalla para conectar este equipo como pantalla remota (con PIN) ---------- */
+V.remota=()=>{const has=!!Fb.cfg();return shell('Ver pantalla remota',`<section class="card" style="max-width:520px;margin:0 auto">
+  <h3 class="gold-t" style="margin-top:0">📺 Mostrar aquí la pantalla LIVE</h3>
+  <p class="small mut">Este equipo mostrará solo la pantalla LIVE, manejada desde la tablet o computadora del conductor. Escribe el mismo PIN que eligió el conductor en <b>LIVE → En otro celular</b>.</p>
+  ${has?`<label class="small" for="rvPin">PIN</label><input id="rvPin" inputmode="numeric" autocomplete="off" maxlength="8" value="${esc(localStorage.getItem('dbfe_rvpin')||'')}" placeholder="••••••" style="font-size:26px;letter-spacing:6px;text-align:center;margin-top:4px">
+  <p id="rvErr" class="small" style="color:#ff8a8a;margin:6px 0 0"></p><button class="btn gold" data-act="rvGo" style="width:100%;margin-top:10px">Conectar</button>`
+  :`<p>Primero configura Firebase en este equipo (<b>Configuración → Sala interactiva</b>), con los mismos datos que el equipo del conductor.</p>`}
+  <p class="tiny mut" style="margin-bottom:0">Para salir de la pantalla remota, toca la pantalla y luego «Salir».</p></section>`)};
+var ACT_RM={async rvGo(){const i=$('#rvPin'),er=$('#rvErr');const v=(i&&i.value||'').trim();if(!rmPinOk(v)){er&&(er.textContent='El PIN debe tener de 4 a 8 números.');return}
+  try{localStorage.setItem('dbfe_rvpin',v)}catch(e){}const id=await rmPinId(v);location.hash='#remota='+id;location.reload()}};
 /* ===================== PARTICIPANTES ===================== */
 function addPlayer(name){name=String(name||'').trim().replace(/\s+/g,' ');if(!name){toast('Escribe un nombre.');return null}if(name.length>40){toast('Máximo 40 caracteres.');return null}
   if(db.players.some(p=>p.name.toLowerCase()===name.toLowerCase())){toast('Ya existe un participante con ese nombre.');return null}
@@ -4677,7 +4694,7 @@ const ACT={
   resetLib(){ask('¿Restaurar la biblioteca inicial? Se conservan las preguntas que creaste o importaste.',()=>{const mine=db.questions.filter(q=>q.custom);db.questions=[...mine,...seedQuestions()];commit();toast('Biblioteca restaurada.')},{okLbl:'Restaurar'})},
   wipe(){ask('¿Borrar TODOS los datos (preguntas propias, participantes, historial y partida)? No se puede deshacer.',()=>{db=freshDB();UI.setup=null;UI.screen='menu';commit();toast('Datos borrados.')},{okLbl:'Borrar todo',danger:true})}
 };
-Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
+Object.assign(ACT,ACT_T,ACT_F,ACT_D,ACT_W,ACT_A,ACT_I,ACT_S,ACT_AI,ACT_E,ACT_FAM,ACT_X,ACT_RM,{pinOff(){ask('¿Quitar el PIN del conductor?',()=>{delete db.settings.pin;commit();toast('PIN quitado.')},{okLbl:'Quitar',danger:true})},lockNow(){try{sessionStorage.removeItem('dbfe_unlock')}catch(e){}UI.unlocked=null;UI.screen='menu';render()}});
 document.addEventListener('click',e=>{Snd.resume();const g=e.target.closest('[data-go]');if(g){e.preventDefault();const k=g.dataset.go;if(k==='ruleta'){UI.setup=defSetup('ruleta');UI.screen='setup'}else{if(k==='setup'&&!UI.setup)UI.setup=defSetup();UI.screen=k}$$('.modal').forEach(m=>m.remove());render();scrollTo(0,0);return}
   const a=e.target.closest('[data-act]');if(a&&ACT[a.dataset.act]){e.preventDefault();ACT[a.dataset.act](a.dataset.arg)}});
 document.addEventListener('submit',e=>{const f=e.target.dataset.form;if(!f)return;e.preventDefault();if(f==='aiSend'){aiSend(e.target.elements.q.value);return}if(f==='pjoin'){Snd.resume();return pJoin(e.target.elements.code.value,e.target.elements.name.value)}
