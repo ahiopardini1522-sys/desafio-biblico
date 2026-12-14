@@ -813,8 +813,8 @@ html.a-light .dhero,html.a-light .whero,html.a-light .ahero,html.a-light .ihero,
 .dash>.dgrid:nth-of-type(1){animation-delay:.06s}.dash>.dgrid:nth-of-type(2){animation-delay:.12s}.dash>.card{animation-delay:.18s}
 @keyframes dUp{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .dash .xpb i{animation:xpIn 1s cubic-bezier(.2,.8,.2,1) both .25s}@keyframes xpIn{from{width:0}}
-.hero2 .btn.gold{position:relative;overflow:hidden}.hero2 .btn.gold::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:shine 4.5s ease-in-out 1.2s infinite}
-@keyframes shine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
+.hero2 .btn.gold{position:relative;overflow:hidden}.hero2 .btn.gold::after{content:'';position:absolute;inset:0;background:linear-gradient(110deg,transparent 35%,rgba(255,255,255,.55) 50%,transparent 65%);transform:translateX(-120%);animation:btnShine 4.5s ease-in-out 1.2s infinite}
+@keyframes btnShine{0%,70%{transform:translateX(-120%)}100%{transform:translateX(120%)}}
 .dhead .iconbtn .badge{animation:bPop .5s cubic-bezier(.2,.9,.3,1.4) both .4s}@keyframes bPop{from{transform:scale(0)}to{transform:scale(1)}}
 .tile:active,.qbtn:active,.bit:active{transform:scale(.97)}
 html.a-rm .hrays,html.a-rm .hglow,html.a-rm .hsp,html.a-rm .dash>*,html.a-rm .dash .xpb i,html.a-rm .hero2 .btn.gold::after,html.a-rm .badge{animation:none!important}
