@@ -805,9 +805,7 @@ html.a-light .dhero,html.a-light .whero,html.a-light .ahero,html.a-light .ihero,
 @media (max-width:700px){table.ftable,table.tbl{display:block;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}}
 
 /* Animaciones del inicio (se desactivan con «Reducir animaciones» o la preferencia del sistema) */
-.hrays{transform-origin:120px 98px;animation:hRay 9s ease-in-out infinite alternate}
-.hglow{transform-origin:120px 96px;animation:hGlow 4.5s ease-in-out infinite}
-.hsp{opacity:0;animation:hSp 4s ease-in infinite}
+/* Ilustración del inicio: quieta (pedido del usuario) */
 @keyframes hRay{from{transform:rotate(-4deg);opacity:.85}to{transform:rotate(4deg);opacity:1}}
 @keyframes hGlow{0%,100%{transform:scale(1);opacity:.9}50%{transform:scale(1.06);opacity:1}}
 @keyframes hSp{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(-46px)}}
@@ -8093,7 +8091,6 @@ V.secciones=()=>{const html=V_menuOld();return html.replace('<main class="wrap">
 function greet(){const h=new Date().getHours();return h<12?'Buenos días':h<20?'Buenas tardes':'Buenas noches'}
 const HERO_ART=`<svg class="heroart" viewBox="0 0 240 180" aria-hidden="true"><defs><radialGradient id="hgl" cx=".5" cy=".55" r=".6"><stop offset="0" stop-color="#E8D19B" stop-opacity=".75"/><stop offset="1" stop-color="#E8D19B" stop-opacity="0"/></radialGradient><linearGradient id="hpg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#FFFDF6"/><stop offset="1" stop-color="#EFE3C4"/></linearGradient></defs>
  <circle class="hglow" cx="120" cy="96" r="88" fill="url(#hgl)"/><g class="hrays">${Array.from({length:13},(_,i)=>`<line x1="120" y1="98" x2="${(120+Math.cos(Math.PI*(1.0+i*.0833))*112).toFixed(1)}" y2="${(98+Math.sin(Math.PI*(1.0+i*.0833))*112).toFixed(1)}" stroke="#E8D19B" stroke-opacity="${i%2?'.22':'.4'}" stroke-width="${i%2?1.5:2.2}"/>`).join('')}</g>
- ${[[70,120,0],[160,110,1.2],[100,95,2.1],[185,130,.6],[55,140,1.7],[140,85,2.8],[120,125,3.4]].map(([x,y,d])=>`<circle class="hsp" cx="${x}" cy="${y}" r="${d%1>.5?2.2:1.6}" fill="#F6E6B8" style="animation-delay:${d}s"/>`).join('')}
  <path d="M30 118 Q75 98 118 112 L118 160 Q75 146 30 164z" fill="url(#hpg)" stroke="#C9A45C" stroke-width="2"/><path d="M210 118 Q165 98 122 112 L122 160 Q165 146 210 164z" fill="url(#hpg)" stroke="#C9A45C" stroke-width="2"/><path d="M118 112 Q120 108 122 112 L122 160 Q120 157 118 160z" fill="#C9A45C"/>
  ${[0,1,2,3].map(i=>`<path d="M${44+i*4} ${124+i*8} Q75 ${112+i*8} ${108} ${122+i*8}" stroke="#C9A45C" stroke-opacity=".45" fill="none"/><path d="M${196-i*4} ${124+i*8} Q165 ${112+i*8} ${132} ${122+i*8}" stroke="#C9A45C" stroke-opacity=".45" fill="none"/>`).join('')}
  <path d="M120 40v34M106 54h28" stroke="#C9A45C" stroke-width="5" stroke-linecap="round"/></svg>`;
